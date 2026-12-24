@@ -94,3 +94,12 @@
 - **Checks and results** — evaluated current robots files and retrieved all 25 pages at a minimum two-second delay per origin. All produced HTML HTTP 200. Ruff, formatting, mypy, and 12 tests passed, with the existing opt-in PostgreSQL test skipped. Reviewed the staged diff.
 - **Limits** — browser rendering, publisher permissions for retained live copies and fact-level scope remain separate work. York provided validators on these checks. Leeds and Birmingham did not.
 - **Related commit** — `feat: qualify official university source registry`.
+
+## 24 December 2026 · HTTP and HTML ingestion primitives
+
+- **Objective** — retrieve reviewed pages with bounded HTTP behavior and identify meaningful changes in their main content.
+- **Changes** — added a Protego-based robots check, origin pacing, capped retries, conditional request handling, media and size checks, and template-aware Beautiful Soup parsing with table locators and separate byte and content hashes.
+- **Reasoning** — parsers and HTTP retries solve separate problems. Test transport with deterministic responses and a fake clock. Use visible text, section order, table structure and links for the normalized fingerprint.
+- **Checks and results** — Ruff, formatting, strict mypy and 23 tests passed, with the existing opt-in PostgreSQL integration test skipped. Representative current Leeds, Birmingham and York pages and the historical Leeds catalogue parsed live in memory. Reviewed the diff.
+- **Failure and resolution** — one transport smoke request received HTTP 406 for robots and failed closed. The original qualification transport settings succeeded on the representative checks. Both modes use the declared crawler identity and reject an unavailable robots policy.
+- **Related commit** — `feat: fetch and parse official university pages`.
