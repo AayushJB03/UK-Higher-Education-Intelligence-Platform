@@ -1,6 +1,7 @@
 """Relational source identity and immutable observations."""
 
 import sqlalchemy as sa
+from pgvector.sqlalchemy import Vector
 from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR
 
 metadata = sa.MetaData(
@@ -147,4 +148,28 @@ sa.Index(
     "ix_lexical_passage_search_vector",
     lexical_passage.c.search_vector,
     postgresql_using="gin",
+)
+
+EMBEDDING_DIMENSIONS = 384
+dense_collection = sa.Table(
+    "dense_collection",
+    metadata,
+    sa.Column("corpus_id", sa.ForeignKey("lexical_corpus.id"), primary_key=True),
+    sa.Column("encoder_id", sa.String(160), primary_key=True),
+)
+dense_embedding = sa.Table(
+    "dense_embedding",
+    metadata,
+    sa.Column("corpus_id", sa.String(64), primary_key=True),
+    sa.Column("encoder_id", sa.String(160), primary_key=True),
+    sa.Column("passage_id", sa.String(160), primary_key=True),
+    sa.Column("embedding", Vector(EMBEDDING_DIMENSIONS), nullable=False),
+    sa.ForeignKeyConstraint(
+        ["corpus_id", "encoder_id"],
+        ["dense_collection.corpus_id", "dense_collection.encoder_id"],
+    ),
+    sa.ForeignKeyConstraint(
+        ["corpus_id", "passage_id"],
+        ["lexical_passage.corpus_id", "lexical_passage.passage_id"],
+    ),
 )

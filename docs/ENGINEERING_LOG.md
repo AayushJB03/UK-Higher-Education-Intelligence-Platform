@@ -163,3 +163,11 @@
 - **Reasoning** — complete evidence exposes missed slots in comparisons that hit rate hides. The report separates questions without any gold passage from the scored set.
 - **Checks and results** — evaluated commit `123cb7c` in a fresh isolated PostgreSQL database. Across 26 scored development questions, recall@5 was 98.7%, complete evidence@5 was 25/26, and MRR@5 was 0.923. All four wholly unanswerable questions returned results. Recomputed aggregate metrics independently from the recorded ranks and validated corpus and dataset hashes, split exclusion and local documentation links. The held-out set remains unscored.
 - **Related commit** — `docs: report initial lexical retrieval results`.
+
+## 24 December 2026 · Exact pgvector storage and ranking
+
+- **Objective** — add a dense counterpart to PostgreSQL lexical search over the same passage IDs.
+- **Changes** — added the vector extension migration and corpus/encoder-keyed 384-dimensional embeddings with exact cosine ranking. Database tests now isolate the extension in disposable databases.
+- **Reasoning** — a composite foreign key protects corpus identity and provenance. A collection is published atomically after every vector is validated. Exact scans are appropriate for 17 passages and provide the comparison point for eventual ANN experiments.
+- **Checks and results** — all 49 tests passed against PostgreSQL, including migration round trips, cosine ranking, scope filtering, duplicate indexing and rejected incomplete writes. Ruff, formatting and strict mypy passed. Reviewed the staged changes.
+- **Related commit** — `feat: add exact pgvector retrieval storage`.
