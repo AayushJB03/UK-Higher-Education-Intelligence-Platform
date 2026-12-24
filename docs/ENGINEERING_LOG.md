@@ -45,3 +45,13 @@
 - **Failure and resolution** — direct robots requests supplied the status and available directives after the research browser could not open those URLs. The catalogue origin responded 404.
 - **Remaining limits** — Phase 2 still qualifies each registered path and the terms of collection and reuse. Implementation, package pins and measured thresholds await the appropriate phases and the Phase 1 approval.
 - **Related commit** — `docs: set delivery roadmap and learning milestones`.
+
+
+## 24 December 2026 · Python project foundation
+
+- **Objective** — establish a repeatable Python 3.12 development environment and validate configuration at startup.
+- **Changes** — added uv metadata and lockfile, Ruff and strict mypy configuration, a Pydantic settings contract, and Pytest coverage for valid and invalid settings.
+- **Reasoning** — the dependency lock records transitive versions and platform artifacts. Settings validation catches invalid inputs before a request needs the database.
+- **Checks and results** — Python 3.12.14 on Windows resolved the locked environment. Ruff, formatting, mypy and all three tests passed. Reviewed the staged diff and whitespace.
+- **Failure and resolution** — Ruff identified a long fixture line, and mypy rejected the settings constructor's private env-file argument. The tests now run in an isolated directory using the public constructor.
+- **Related commit** — `chore: initialise locked Python development environment`.

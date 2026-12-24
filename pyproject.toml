@@ -1,0 +1,27 @@
+[project]
+name = "uk-higher-education-intelligence"
+version = "0.1.0"
+description = "Evidence-grounded UK postgraduate programme research"
+requires-python = ">=3.12,<3.13"
+dependencies = ["pydantic-settings>=2.10,<3"]
+
+[dependency-groups]
+dev = ["mypy>=1.18,<3", "pytest>=8.4,<10", "ruff>=0.13,<1"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["university_intelligence", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
