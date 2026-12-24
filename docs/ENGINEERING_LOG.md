@@ -10,3 +10,15 @@
 - **Failure and resolution** — default shell networking could not resolve GitHub. The authorized network check succeeded.
 - **Remaining limits** — Phase 1 requires explicit approval. Official source qualification and the benchmark are addressed by later planning entries and phase gates.
 - **Related commit** — `docs: define university intelligence platform scope`. Commit subjects identify the entries in Git history.
+
+
+## 24 December 2026 · Research and source reconnaissance
+
+- **Objective** — ground the proposed schema and retrieval experiments in current technical research and the official sites.
+- **Changes** — documented published findings, experiments, compatibility checks, access constraints and 22 source candidates.
+- **Reasoning** — source pages can mix years, applicant categories and fee types. Applicable scope must be captured at fact level.
+- **Commands and checks** — inspected official pages and documentation via web search and direct fetch where available, cross-checked examples, and ran the staged diff and whitespace review.
+- **Results** — Leeds, Birmingham and York showed different fee bases, publication layouts and policy scopes. An earlier Birmingham prospectus and current application page provide a useful historical-policy comparison.
+- **Failure and resolution** — some direct web-tool opens and robots reads failed. Search-index evidence is labelled where needed and automated source access remains gated on live origin checks.
+- **Remaining limits** — full package lock and source onboarding checks belong to later phases. No corpus or measured model results exist yet.
+- **Related commit** — `docs: review retrieval research and official university sources`.
