@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Evidence-grounded UK postgraduate programme research"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "alembic>=1.16,<2",
     "beautifulsoup4>=4.14,<5",
     "fastapi>=0.116,<1",
     "filelock>=3.20,<4",
@@ -12,6 +13,7 @@ dependencies = [
     "psycopg[binary]>=3.2,<4",
     "pydantic>=2.10,<3",
     "pydantic-settings>=2.10,<3",
+    "sqlalchemy>=2.0,<3",
     "uvicorn>=0.35,<1",
 ]
 

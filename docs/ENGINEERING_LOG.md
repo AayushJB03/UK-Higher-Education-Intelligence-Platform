@@ -112,3 +112,12 @@
 - **Checks and results** — Ruff, formatting, mypy and 26 local tests passed, with the existing opt-in PostgreSQL test skipped. The live CLI fetched 25 pages, wrote 25 metadata files, and recorded a subsequent York HTTP 304. Live state contained metadata and journals only. Tests confirmed repeated replay reuses a raw blob and a failed parse preserves the previous validator. Verified local documentation links and staged whitespace.
 - **Limits** — live retention is metadata-only. Fact extraction, database persistence, and user-facing change events belong to later phases.
 - **Related commit** — `feat: add ingestion CLI and private HTML replay`.
+
+## 24 December 2026 · PostgreSQL evidence schema
+
+- **Objective** — give source identity, versions, extraction batches, evidence, facts and publication pointers explicit database constraints.
+- **Changes** — added the SQLAlchemy core schema, the initial Alembic migration and isolated PostgreSQL migration verification.
+- **Reasoning** — stable source IDs identify registry representations. Version and batch keys allow exact re-ingestion, composite foreign keys bind evidence and scope to the corresponding batch, and publication pointers support transactional replacement.
+- **Checks and results** — all 28 tests passed with PostgreSQL, including upgrade, downgrade, re-upgrade and Alembic schema comparison. Ruff, formatting and strict mypy passed. Inspected the migration and staged whitespace.
+- **Failure and resolution** — Alembic created its version table while generating the migration in the draft schema. Verified that it was the schema's only table and cleaned up that draft schema.
+- **Related commit** — `feat: migrate PostgreSQL evidence schema`.
