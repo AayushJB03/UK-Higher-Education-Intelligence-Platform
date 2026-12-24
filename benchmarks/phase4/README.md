@@ -20,4 +20,6 @@ uv run --locked python -m university_intelligence.retrieval.evaluate benchmarks/
 
 The evaluator emits JSON with macro ranking metrics, counts, per-question ranked IDs, latency, index size, corpus hash and environment metadata. It makes one warm-up pass followed by five timed passes in one connection by default. Each run measures the SQL call and result materialisation, excluding corpus loading and connection checkout from per-query latency. It reports index load time when it inserts the corpus.
 
+See the [initial development report](REPORT.md) and [recorded run](development-run.json).
+
 The algorithm matches any distinct English-stemmed query term. PostgreSQL uses a generated `tsvector` with A-weighted headings and B-weighted bodies. The GIN index supports matching, and `ts_rank_cd` orders matched passages by cover density. Ties use the passage ID in the C collation. The evaluator supplies no metadata filters. A very small corpus may be faster to scan directly, which is a planner decision. [PostgreSQL ranking controls](https://www.postgresql.org/docs/17/textsearch-controls.html) · [PostgreSQL text-search indexes](https://www.postgresql.org/docs/17/textsearch-indexes.html)

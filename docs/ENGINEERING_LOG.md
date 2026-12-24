@@ -155,3 +155,11 @@
 - **Reasoning** — gold passage IDs pin relevance to concrete facts. Programme groups and gold passage sets are disjoint across splits. York's fee source is shared across splits through separate programme rows. Source-checking was performed during authoring and independent human review remains pending.
 - **Checks and results** — all 44 local tests passed with PostgreSQL. Checks covered corpus identity, labels, split separation, metric arithmetic and refusal to score the held-out split. The frozen export preserved all eight pound-sign amounts after switching CLI output to ASCII-safe JSON.
 - **Related commit** — `test: freeze Phase 4 corpus and retrieval benchmark`.
+
+## 24 December 2026 · Initial development retrieval results
+
+- **Objective** — measure the fixed PostgreSQL baseline and report rank quality, latency, and specific failures.
+- **Changes** — recorded the development run, results, limitations, and a lexical retrieval learning exercise.
+- **Reasoning** — complete evidence exposes missed slots in comparisons that hit rate hides. The report separates questions without any gold passage from the scored set.
+- **Checks and results** — evaluated commit `123cb7c` in a fresh isolated PostgreSQL database. Across 26 scored development questions, recall@5 was 98.7%, complete evidence@5 was 25/26, and MRR@5 was 0.923. All four wholly unanswerable questions returned results. Recomputed aggregate metrics independently from the recorded ranks and validated corpus and dataset hashes, split exclusion and local documentation links. The held-out set remains unscored.
+- **Related commit** — `docs: report initial lexical retrieval results`.
