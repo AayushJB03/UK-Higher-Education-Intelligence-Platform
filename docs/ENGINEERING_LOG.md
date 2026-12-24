@@ -103,3 +103,12 @@
 - **Checks and results** — Ruff, formatting, strict mypy and 23 tests passed, with the existing opt-in PostgreSQL integration test skipped. Representative current Leeds, Birmingham and York pages and the historical Leeds catalogue parsed live in memory. Reviewed the diff.
 - **Failure and resolution** — one transport smoke request received HTTP 406 for robots and failed closed. The original qualification transport settings succeeded on the representative checks. Both modes use the declared crawler identity and reject an unavailable robots policy.
 - **Related commit** — `feat: fetch and parse official university pages`.
+
+## 24 December 2026 · Ingestion CLI and replay
+
+- **Objective** — make the reviewed corpus independently fetchable and support repeatable, private local parsing.
+- **Changes** — added registry listing, scoped live fetch and authorised HTML replay. Added conditional validation, atomic latest metadata, a single-writer state lock, content-addressed replay artifacts and JSONL run journals.
+- **Reasoning** — successful retrieval and successful revalidation have distinct timestamps. Only accepted parses update metadata and validators. Offline replay uses the same parser and its own artifact namespace.
+- **Checks and results** — Ruff, formatting, mypy and 26 local tests passed, with the existing opt-in PostgreSQL test skipped. The live CLI fetched 25 pages, wrote 25 metadata files, and recorded a subsequent York HTTP 304. Live state contained metadata and journals only. Tests confirmed repeated replay reuses a raw blob and a failed parse preserves the previous validator. Verified local documentation links and staged whitespace.
+- **Limits** — live retention is metadata-only. Fact extraction, database persistence, and user-facing change events belong to later phases.
+- **Related commit** — `feat: add ingestion CLI and private HTML replay`.
