@@ -33,3 +33,15 @@
 - **Results** — agreed within the draft on a relational store, direct rendering path and distinct retrieval baselines. The diagrams and local documentation links receive a final validation pass before the last commit.
 - **Remaining limits** — thresholds need owner review and a measured baseline. Runtime and migrations are Phase 1+ work.
 - **Related commit** — `docs: design evidence architecture and evaluation protocol`.
+
+
+## 24 December 2026 · Roadmap, curriculum and final checks
+
+- **Objective** — make the approval decision and the engineering learning path concrete.
+- **Changes** — defined phase exits, the four proposed Phase 1 changes, exercises, a Phase 0 knowledge check and initial robots observations.
+- **Reasoning** — each phase needs visible evidence of completion, while education and evaluation should follow the same changes the project ships.
+- **Commands and checks** — used curl for direct robots checks, Python for the Markdown inventory and local links, and Mermaid's parser from a temporary install for the diagrams. Reviewed staged changes and whitespace with Git before committing.
+- **Results** — nine Markdown files, 22 candidate source IDs, all 14 roadmap phases and three Mermaid diagrams passed structural checks. Direct requests obtained robots responses for all five reviewed origins.
+- **Failure and resolution** — direct robots requests supplied the status and available directives after the research browser could not open those URLs. The catalogue origin responded 404.
+- **Remaining limits** — Phase 2 still qualifies each registered path and the terms of collection and reuse. Implementation, package pins and measured thresholds await the appropriate phases and the Phase 1 approval.
+- **Related commit** — `docs: set delivery roadmap and learning milestones`.
