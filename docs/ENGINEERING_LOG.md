@@ -130,3 +130,12 @@
 - **Checks and results** — all 36 local tests, Ruff, formatting and mypy passed with PostgreSQL running. Inspected 17 extracted facts from the seven live pages and checked selected amounts, deadlines, qualifiers and scope against the official sections. Reviewed the staged changes.
 - **Failure and resolution** — one live probe deferred Birmingham on a 406 robots response. A later check with the same crawler identity obtained the policy and verified the pages.
 - **Related commit** — `feat: extract scoped facts from official evidence`.
+
+## 24 December 2026 · Transactional import and read CLI
+
+- **Objective** — persist extracted facts through an independently usable command and keep the current publication consistent.
+- **Changes** — added atomic PostgreSQL imports, per-source locking, observation ordering, current-fact inspection and separate offline replay scope. Added startup instructions, a learning exercise and migration linting in CI.
+- **Reasoning** — the version and batch keys deduplicate repeated input. One transaction binds facts and evidence and then updates the publication pointer. Older observations are retained without replacing current facts. Live evidence references keep locators and hashes while discarding document bodies.
+- **Checks and results** — upgraded local PostgreSQL, verified no Alembic schema drift, imported seven official pages and read 17 facts back through the CLI with source versions and evidence. All 40 local tests passed, including duplicate, out-of-order, concurrent and rollback cases. Ruff, formatting, strict mypy and documentation link checks passed. Reviewed the staged changes.
+- **Limits** — the rules cover seven registered pages and mark outputs as extracted. No ranking or cross-source verification is performed in this phase.
+- **Related commit** — `feat: publish extracted facts transactionally`.

@@ -1,6 +1,6 @@
 # UK Higher Education Intelligence Platform
 
-An evidence-grounded research platform for UK postgraduate programmes. The initial scope is AI-related taught MSc offerings at Leeds, Birmingham and York. The application reports service readiness and includes a command-line tool for ingesting official-source metadata.
+An evidence-grounded research platform for UK postgraduate programmes. The initial scope is AI-related taught MSc offerings at Leeds, Birmingham and York. The project includes service readiness, official-source ingestion, and PostgreSQL storage for evidence-backed facts.
 
 ## Start locally
 
@@ -61,3 +61,24 @@ uv run --locked python -m university_intelligence.ingestion replay Y03 /path/to/
 ```
 
 Live collection keeps metadata and fingerprints. Replay keeps private raw and parsed copies under `blobs/` and `replays/`, with no site requests. Use the [source registry](docs/SOURCE_REGISTRY.md) for access and retention decisions and the [Phase 2 learning note](docs/learning/02-ingestion.md) for a synthetic example.
+
+## Store structured facts in PostgreSQL
+
+With the local PostgreSQL service running, apply migrations and import the seven supported sources. Add `--source L01 --source B01 --source Y03` to the fetch command to try one source per university.
+
+```sh
+uv run --locked alembic upgrade head
+uv run --locked python -m university_intelligence.persistence fetch
+uv run --locked python -m university_intelligence.persistence show --source Y03
+```
+
+Imports preserve the source URL, title, version, observation time, typed value, applicable scope and evidence locators. The output is JSON Lines. A successful read reflects the current accepted observation for each source. An unexpected source layout produces a failed outcome while the earlier accepted batch remains queryable. Live imports fetch the reviewed pages into memory and retain facts and fingerprints in PostgreSQL.
+
+To test a local document, provide an authorised HTML file and its ISO 8601 observation time. Replay facts are available under their own mode.
+
+```sh
+uv run --locked python -m university_intelligence.persistence replay Y03 /path/to/authorised.html --observed-at 2026-12-24T00:00:00Z
+uv run --locked python -m university_intelligence.persistence show --mode replay --source Y03
+```
+
+Run `uv run --locked alembic check` after upgrading to check for schema drift. Setting `UKHE_TEST_POSTGRES=1` includes the migration, concurrent import and rollback tests. The [Phase 3 learning note](docs/learning/03-evidence-persistence.md) describes the tables, coverage and a replay exercise.

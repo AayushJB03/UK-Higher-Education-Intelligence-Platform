@@ -24,8 +24,8 @@ jobs:
           version: "0.12.6"
           enable-cache: true
       - run: uv sync --locked
-      - run: uv run --locked ruff check university_intelligence tests
-      - run: uv run --locked ruff format --check university_intelligence tests
+      - run: uv run --locked ruff check university_intelligence tests migrations
+      - run: uv run --locked ruff format --check university_intelligence tests migrations
       - run: uv run --locked mypy
       - name: Start PostgreSQL
         if: runner.os == 'Linux'
