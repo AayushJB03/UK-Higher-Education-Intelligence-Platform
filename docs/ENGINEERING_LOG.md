@@ -121,3 +121,12 @@
 - **Checks and results** — all 28 tests passed with PostgreSQL, including upgrade, downgrade, re-upgrade and Alembic schema comparison. Ruff, formatting and strict mypy passed. Inspected the migration and staged whitespace.
 - **Failure and resolution** — Alembic created its version table while generating the migration in the draft schema. Verified that it was the schema's only table and cleaned up that draft schema.
 - **Related commit** — `feat: migrate PostgreSQL evidence schema`.
+
+## 24 December 2026 · Scoped extraction rules
+
+- **Objective** — produce typed facts and evidence references from seven reviewed Leeds, Birmingham and York pages.
+- **Changes** — added deterministic rules for published tuition, IELTS thresholds, application deadlines and an explicit application-fee waiver. Values carry a programme, year and audience where the source establishes them.
+- **Reasoning** — use publisher labels and adjacent evidence to establish scope. Leeds total fees, Birmingham annual fees and York's separate fee schedule exercise different layouts. Unsupported or ambiguous input fails the source batch.
+- **Checks and results** — all 36 local tests, Ruff, formatting and mypy passed with PostgreSQL running. Inspected 17 extracted facts from the seven live pages and checked selected amounts, deadlines, qualifiers and scope against the official sections. Reviewed the staged changes.
+- **Failure and resolution** — one live probe deferred Birmingham on a 406 robots response. A later check with the same crawler identity obtained the policy and verified the pages.
+- **Related commit** — `feat: extract scoped facts from official evidence`.
