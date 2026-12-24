@@ -1,0 +1,298 @@
+"""Measure one retrieval method per fresh process on the Phase 4 development split."""
+
+import argparse
+import json
+import os
+import platform
+import re
+import sys
+from datetime import UTC, datetime
+from hashlib import sha256
+from pathlib import Path
+from time import perf_counter
+from typing import Literal
+
+import psutil
+from sqlalchemy import Connection, Engine, text
+from sqlalchemy.exc import SQLAlchemyError
+
+from university_intelligence.config import Settings
+from university_intelligence.persistence.db import make_engine
+from university_intelligence.retrieval.corpus import Corpus
+from university_intelligence.retrieval.dense import (
+    Encoder,
+    embed_query,
+    index_dense,
+    search_vector,
+)
+from university_intelligence.retrieval.evaluate import Dataset, percentile, summary
+from university_intelligence.retrieval.search import index_corpus, search
+
+Method = Literal["fts", "dense"]
+STORAGE = """
+SELECT pg_relation_size('ix_lexical_passage_search_vector') AS lexical_gin_bytes,
+       pg_total_relation_size('lexical_passage') AS lexical_passage_total_bytes,
+       pg_total_relation_size('dense_embedding') AS dense_embedding_total_bytes,
+       pg_indexes_size('dense_embedding') AS dense_embedding_index_bytes,
+       pg_total_relation_size('dense_collection') AS dense_collection_total_bytes,
+       pg_indexes_size('dense_collection') AS dense_collection_index_bytes,
+       coalesce((SELECT sum(pg_column_size(embedding)) FROM dense_embedding), 0)
+           AS vector_column_bytes
+"""
+
+
+def peak_rss_bytes(process: psutil.Process) -> int | None:
+    if sys.platform == "win32":
+        value = getattr(process.memory_info(), "peak_wset", None)
+        return int(value) if value is not None else None
+    if sys.platform in {"linux", "darwin"}:
+        from resource import RUSAGE_SELF, getrusage
+
+        high_water = getrusage(RUSAGE_SELF).ru_maxrss
+        return int(high_water) * (1024 if sys.platform == "linux" else 1)
+    return None
+
+
+def backend_allocations(connection: Connection) -> int:
+    return int(
+        connection.execute(
+            text("SELECT sum(total_bytes) FROM pg_backend_memory_contexts")
+        ).scalar_one()
+    )
+
+
+def lookup(
+    connection: Connection,
+    corpus_id: str,
+    query: str,
+    encoder: Encoder | None,
+) -> tuple[list[str], float, float]:
+    start = perf_counter()
+    if encoder is None:
+        encoded_at = start
+        rows = search(connection, corpus_id, query)
+    else:
+        vector = embed_query(encoder, query)
+        encoded_at = perf_counter()
+        rows = (
+            search_vector(connection, corpus_id, encoder.id, vector) if vector else []
+        )
+    end = perf_counter()
+    return (
+        [str(row["passage_id"]) for row in rows],
+        (encoded_at - start) * 1000,
+        (end - encoded_at) * 1000,
+    )
+
+
+def timing(samples: list[float]) -> dict[str, float]:
+    return {
+        "p50": round(percentile(samples, 0.50), 3),
+        "p95": round(percentile(samples, 0.95), 3),
+    }
+
+
+def measure(
+    engine: Engine,
+    corpus: Corpus,
+    dataset: Dataset,
+    *,
+    method: Method,
+    model_dir: Path | None,
+    commit: str,
+    repeats: int,
+) -> dict[str, object]:
+    if dataset.split != "development":
+        raise ValueError("Phase 5 measures only development questions")
+    if repeats < 1 or (method == "dense" and model_dir is None):
+        raise ValueError("require positive repeats and a model directory for dense")
+    dataset.check_corpus(corpus)
+    started = datetime.now(UTC)
+    process = psutil.Process()
+    initial = process.memory_info().rss
+    encoder: Encoder | None = None
+    model: dict[str, object] = {}
+    start = perf_counter()
+    if method == "dense" and model_dir is not None:
+        import onnxruntime
+
+        from university_intelligence.retrieval.encoder import (
+            BATCH_SIZE,
+            MAX_TOKENS,
+            MODEL,
+            MODEL_SHA256,
+            QUERY_PREFIX,
+            REVISION,
+            TOKENIZER_SHA256,
+            BGEEncoder,
+        )
+
+        encoder = BGEEncoder(model_dir)
+        model = {
+            "repository": MODEL,
+            "revision": REVISION,
+            "encoder_id": encoder.id,
+            "onnxruntime": onnxruntime.__version__,
+            "provider": "CPUExecutionProvider",
+            "precision": "float32",
+            "pooling": "CLS",
+            "normalization": "L2",
+            "threads": 1,
+            "query_prefix": QUERY_PREFIX,
+            "max_tokens": MAX_TOKENS,
+            "passage_batch_size": BATCH_SIZE,
+            "dimensions": 384,
+            "model_sha256": MODEL_SHA256,
+            "tokenizer_sha256": TOKENIZER_SHA256,
+        }
+    model_ms = (perf_counter() - start) * 1000 if encoder is not None else None
+    after_model = process.memory_info().rss
+    start = perf_counter()
+    if encoder is None:
+        created = index_corpus(engine, corpus)
+        build = {
+            "created": created,
+            "write_ms": round((perf_counter() - start) * 1000, 3),
+        }
+    else:
+        build_result = index_dense(engine, corpus, encoder)
+        build = {
+            "created": build_result.created,
+            "encode_ms": round(build_result.encode_ms, 3),
+            "write_ms": round(build_result.write_ms, 3),
+        }
+    build["total_ms"] = round((perf_counter() - start) * 1000, 3)
+    after_index = process.memory_info().rss
+
+    rankings: dict[str, list[str]] = {}
+    encoding, sql = [], []
+    corpus_id = corpus.id
+    with engine.connect() as connection:
+        postgres = connection.execute(text("SELECT version()")).scalar_one()
+        pgvector = connection.execute(
+            text("SELECT extversion FROM pg_extension WHERE extname = 'vector'")
+        ).scalar_one()
+        storage = dict(connection.execute(text(STORAGE)).mappings().one())
+        before_backend = backend_allocations(connection)
+        for question in dataset.questions:
+            rankings[question.id] = lookup(
+                connection, corpus_id, question.query, encoder
+            )[0]
+        for _ in range(repeats):
+            for question in dataset.questions:
+                ids, encode_ms, query_ms = lookup(
+                    connection, corpus_id, question.query, encoder
+                )
+                if ids != rankings[question.id]:
+                    raise RuntimeError(f"unstable ranking on {question.id}")
+                encoding.append(encode_ms)
+                sql.append(query_ms)
+        after_backend = backend_allocations(connection)
+    return {
+        "experiment": "phase5-dense-vs-fts-v1",
+        "method": method,
+        "code_commit": commit,
+        "started_at": started.isoformat(),
+        "corpus_id": corpus_id,
+        "passages": len(corpus.passages),
+        "development_sha256": sha256(
+            dataset.model_dump_json().encode("utf-8")
+        ).hexdigest(),
+        "model": model,
+        "model_load_ms": round(model_ms, 3) if model_ms is not None else None,
+        "algorithm": "exact pgvector cosine distance"
+        if encoder
+        else "PostgreSQL ts_rank_cd",
+        "configuration": {
+            "filters": None,
+            "top_k": 5,
+            "warmup_passes": 1,
+            "repeats": repeats,
+        },
+        "environment": {
+            "host": platform.platform(),
+            "cpu": platform.processor(),
+            "logical_cpus": os.cpu_count(),
+            "python": platform.python_version(),
+            "postgres": postgres,
+            "pgvector": pgvector,
+        },
+        "storage_bytes": storage,
+        "build": build,
+        "latency_ms": {
+            "samples": len(sql),
+            "end_to_end": timing([a + b for a, b in zip(encoding, sql, strict=True)]),
+            "embedding": timing(encoding) if encoder is not None else None,
+            "sql_and_materialization": timing(sql),
+        },
+        "memory_bytes": {
+            "process_initial_rss": initial,
+            "process_post_model_rss": after_model,
+            "process_post_index_rss": after_index,
+            "process_warm_rss": process.memory_info().rss,
+            "process_peak_rss": peak_rss_bytes(process),
+            "postgres_backend_contexts_before": before_backend,
+            "postgres_backend_contexts_after": after_backend,
+        },
+        "overall": summary(dataset.questions, rankings),
+        "by_category": {
+            key: summary(
+                [
+                    question
+                    for question in dataset.questions
+                    if question.category == key
+                ],
+                rankings,
+            )
+            for key in sorted({question.category for question in dataset.questions})
+        },
+        "ranked_ids": rankings,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("method", choices=("fts", "dense"))
+    parser.add_argument("corpus", type=Path)
+    parser.add_argument("development", type=Path)
+    parser.add_argument("--model-dir", type=Path)
+    parser.add_argument("--commit", required=True)
+    parser.add_argument("--repeats", type=int, default=5)
+    args = parser.parse_args()
+    if not re.fullmatch(r"[a-f0-9]{40}", args.commit):
+        parser.error("--commit requires the full lowercase SHA")
+    engine = None
+    try:
+        corpus = Corpus.model_validate_json(args.corpus.read_bytes())
+        dataset = Dataset.model_validate_json(args.development.read_bytes())
+        engine = make_engine(Settings())
+        print(
+            json.dumps(
+                measure(
+                    engine,
+                    corpus,
+                    dataset,
+                    method=args.method,
+                    model_dir=args.model_dir,
+                    commit=args.commit,
+                    repeats=args.repeats,
+                ),
+                indent=2,
+                ensure_ascii=True,
+            )
+        )
+        return 0
+    except (OSError, ValueError, SQLAlchemyError, RuntimeError) as exc:
+        print(
+            f"Comparison failed ({type(exc).__name__}). "
+            "Check corpus, model and migrations.",
+            file=sys.stderr,
+        )
+    finally:
+        if engine is not None:
+            engine.dispose()
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

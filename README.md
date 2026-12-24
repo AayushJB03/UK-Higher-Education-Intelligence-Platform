@@ -94,3 +94,16 @@ uv run --locked python -m university_intelligence.retrieval search <corpus-id> "
 ```
 
 The search command emits JSON Lines with ranked passages and evidence references. The `freeze` subcommand exports a new snapshot from current live facts. See the [benchmark guide](benchmarks/phase4/README.md) for the development and held-out questions and the reproduction command.
+
+## Search with dense embeddings
+
+Install the [pinned model files](benchmarks/phase5/README.md#reproduce) in a local directory, sync the dense group and apply migrations.
+
+```sh
+uv sync --locked --group dense
+uv run --locked --group dense alembic upgrade head
+uv run --locked --group dense python -m university_intelligence.retrieval dense-index benchmarks/phase4/corpus.json --model-dir <local-model-dir>
+uv run --locked --group dense python -m university_intelligence.retrieval dense-search <corpus-id> "York AI tuition" --model-dir <local-model-dir>
+```
+
+Use the corpus ID from the index output. The [Phase 5 benchmark guide](benchmarks/phase5/README.md) explains the CPU encoder and how to reproduce the dense and lexical measurements.

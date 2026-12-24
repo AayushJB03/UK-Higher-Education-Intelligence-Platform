@@ -23,17 +23,17 @@ jobs:
         with:
           version: "0.12.6"
           enable-cache: true
-      - run: uv sync --locked
-      - run: uv run --locked ruff check university_intelligence tests migrations
-      - run: uv run --locked ruff format --check university_intelligence tests migrations
-      - run: uv run --locked mypy
+      - run: uv sync --locked --group dense
+      - run: uv run --locked --group dense ruff check university_intelligence tests migrations
+      - run: uv run --locked --group dense ruff format --check university_intelligence tests migrations
+      - run: uv run --locked --group dense mypy
       - name: Start PostgreSQL
         if: runner.os == 'Linux'
         run: docker compose up -d --wait --wait-timeout 90 postgres
       - name: Test backend
         env:
           UKHE_TEST_POSTGRES: ${{ runner.os == 'Linux' && '1' || '0' }}
-        run: uv run --locked pytest
+        run: uv run --locked --group dense pytest
       - name: Collect PostgreSQL logs on failure
         if: failure() && runner.os == 'Linux'
         run: docker compose logs postgres

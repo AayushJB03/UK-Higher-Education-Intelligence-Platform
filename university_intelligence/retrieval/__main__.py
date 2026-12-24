@@ -2,6 +2,7 @@
 
 import argparse
 import sys
+from dataclasses import asdict
 from pathlib import Path
 
 from sqlalchemy.exc import SQLAlchemyError
@@ -21,44 +22,79 @@ def main() -> int:
     )
     load = commands.add_parser("index", help="load a frozen corpus into PostgreSQL")
     load.add_argument("file", type=Path)
-    lookup = commands.add_parser("search", help="rank passages in an indexed corpus")
-    lookup.add_argument("corpus")
-    lookup.add_argument("query")
-    lookup.add_argument("--limit", type=int, default=5)
-    lookup.add_argument("--university", choices=("leeds", "birmingham", "york"))
-    lookup.add_argument("--entry-year", type=int)
+    dense_index = commands.add_parser(
+        "dense-index", help="store BGE passage embeddings"
+    )
+    dense_index.add_argument("file", type=Path)
+    dense_index.add_argument("--model-dir", type=Path, required=True)
+    lookup = commands.add_parser("search", help="rank passages with full-text search")
+    dense_lookup = commands.add_parser(
+        "dense-search", help="rank passages by exact cosine"
+    )
+    dense_lookup.add_argument("--model-dir", type=Path, required=True)
+    for command in (lookup, dense_lookup):
+        command.add_argument("corpus")
+        command.add_argument("query")
+        command.add_argument("--limit", type=int, default=5)
+        command.add_argument("--university", choices=("leeds", "birmingham", "york"))
+        command.add_argument("--entry-year", type=int)
     args = parser.parse_args()
     engine = None
     try:
         engine = make_engine(Settings())
         if args.command == "freeze":
             print(freeze(engine).model_dump_json(indent=2, ensure_ascii=True))
-        elif args.command == "index":
+        elif args.command in ("index", "dense-index"):
             corpus = Corpus.model_validate_json(args.file.read_bytes())
-            created = index_corpus(engine, corpus)
-            emit(
-                {
-                    "corpus_id": corpus.id,
-                    "passages": len(corpus.passages),
-                    "created": created,
+            if args.command == "dense-index":
+                from university_intelligence.retrieval.dense import index_dense
+                from university_intelligence.retrieval.encoder import BGEEncoder
+
+                encoder = BGEEncoder(args.model_dir)
+                status = {
+                    **asdict(index_dense(engine, corpus, encoder)),
+                    "encoder_id": encoder.id,
                 }
-            )
+            else:
+                status = {"created": index_corpus(engine, corpus)}
+            emit({"corpus_id": corpus.id, "passages": len(corpus.passages), **status})
         else:
+            scope = {
+                "limit": args.limit,
+                "university": args.university,
+                "entry_year": args.entry_year,
+            }
             with engine.connect() as connection:
-                for hit in search(
-                    connection,
-                    args.corpus,
-                    args.query,
-                    limit=args.limit,
-                    university=args.university,
-                    entry_year=args.entry_year,
-                ):
+                if args.command == "dense-search":
+                    from university_intelligence.retrieval.dense import (
+                        embed_query,
+                        has_collection,
+                        search_vector,
+                    )
+                    from university_intelligence.retrieval.encoder import BGEEncoder
+
+                    encoder = BGEEncoder(args.model_dir)
+                    if not has_collection(connection, args.corpus, encoder.id):
+                        raise ValueError(
+                            "Index this corpus with the selected encoder first"
+                        )
+                    vector = embed_query(encoder, args.query)
+                    hits = (
+                        search_vector(
+                            connection, args.corpus, encoder.id, vector, **scope
+                        )
+                        if vector is not None
+                        else []
+                    )
+                else:
+                    hits = search(connection, args.corpus, args.query, **scope)
+                for hit in hits:
                     emit(hit)
         return 0
-    except (SQLAlchemyError, OSError, ValueError) as exc:
+    except (SQLAlchemyError, OSError, ValueError, ImportError) as exc:
         print(
             f"Retrieval command failed ({type(exc).__name__}). "
-            "Check inputs and migrations.",
+            "Check inputs, migrations, and installed dependency groups.",
             file=sys.stderr,
         )
         return 1

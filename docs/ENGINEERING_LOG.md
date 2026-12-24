@@ -171,3 +171,11 @@
 - **Reasoning** — a composite foreign key protects corpus identity and provenance. A collection is published atomically after every vector is validated. Exact scans are appropriate for 17 passages and provide the comparison point for eventual ANN experiments.
 - **Checks and results** — all 49 tests passed against PostgreSQL, including migration round trips, cosine ranking, scope filtering, duplicate indexing and rejected incomplete writes. Ruff, formatting and strict mypy passed. Reviewed the staged changes.
 - **Related commit** — `feat: add exact pgvector retrieval storage`.
+
+## 24 December 2026 · Pinned CPU encoder and comparison runner
+
+- **Objective** — produce reproducible vectors from the same fact passages and measure both retrieval methods on one protocol.
+- **Changes** — added pinned BGE Small float32 ONNX inference, retrieval CLI commands, and fresh-process measurement of quality, query encoding, SQL latency, memory and storage.
+- **Reasoning** — ONNX runs the chosen encoder on CPU without loading a training framework. Artifact hashes, CLS pooling, L2 normalisation and distinct query formatting identify the encoding recipe. The comparison reuses the Phase 4 scorer and excludes held-out questions.
+- **Checks and results** — verified both downloaded model artifacts against the upstream revision. All 52 local tests passed with the real model and PostgreSQL. Applied the migration, observed no schema drift, and indexed and queried all 17 passages through the normal CLI. Reviewed the staged changes.
+- **Related commit** — `feat: add pinned BGE encoder and retrieval comparison runner`.
