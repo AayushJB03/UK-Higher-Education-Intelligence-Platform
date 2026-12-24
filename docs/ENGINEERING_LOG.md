@@ -65,3 +65,13 @@
 - **Checks and results** — Compose configuration validated and the database container became healthy. Ruff, formatting, mypy and seven tests passed on Windows, including real PostgreSQL, available pgvector, a closed port and a simulated driver error. Reviewed the staged diff and whitespace.
 - **Failure and resolution** — Docker Desktop was initially stopped. Started it and pulled the pinned image. Switched API tests to HTTPX ASGI transport after the installed Starlette TestClient emitted a deprecation warning.
 - **Related commit** — `feat: add API and PostgreSQL readiness checks`.
+
+
+## 24 December 2026 · React service status
+
+- **Objective** — make local service health visible through the application's normal browser entry point.
+- **Changes** — added a minimal React and TypeScript status screen, Vite's same-origin readiness proxy, a Node 24 version contract and an npm lockfile.
+- **Reasoning** — the page consumes the API's public status contract and distinguishes a structured 503 from a failed request. Its request timeout and cleanup keep retries responsive.
+- **Checks and results** — clean npm install, TypeScript and Vite production build passed on Windows. Headless Edge loaded the production preview with live API and PostgreSQL, then exercised loading, injected outage and network failure, successful retry and a 360px viewport. Reviewed the staged diff and whitespace.
+- **Failure and resolution** — package-lock generation resolved the wrong manifest when invoked with a relative npm prefix on this host. Running npm directly in the web directory resolved it.
+- **Related commit** — `feat: add React service status shell`.
