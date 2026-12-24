@@ -85,3 +85,12 @@
 - **Checks and results** — actionlint accepted the workflow. The final local Windows pass verified Compose configuration, the uv lock, Ruff, formatting, strict mypy and all seven tests against a running database. TypeScript and the Vite production build passed. The hosted checks publish results under the repository's CI workflow.
 - **Failure and resolution** — the default shell sandbox stalled the local ASGI test run before output. The authorized local run finished in under three seconds with all tests passing.
 - **Related commit** — `ci: verify Phase 1 foundation on Windows and Linux`.
+
+## 24 December 2026 · Official source qualification
+
+- **Objective** — verify the Phase 2 seed corpus with the actual crawler identity and record source and access decisions.
+- **Changes** — added 25 source IDs, exact fetch representations, canonical hints, and main-content selectors. Included the Leeds India qualifications route, a 2027/28 Leeds catalogue entry and a Birmingham default-country control.
+- **Reasoning** — canonical URLs can conflate distinct representations. The initial live collection keeps metadata and fingerprints because website access and reproduction rights are separate.
+- **Checks and results** — evaluated current robots files and retrieved all 25 pages at a minimum two-second delay per origin. All produced HTML HTTP 200. Ruff, formatting, mypy, and 12 tests passed, with the existing opt-in PostgreSQL test skipped. Reviewed the staged diff.
+- **Limits** — browser rendering, publisher permissions for retained live copies and fact-level scope remain separate work. York provided validators on these checks. Leeds and Birmingham did not.
+- **Related commit** — `feat: qualify official university source registry`.

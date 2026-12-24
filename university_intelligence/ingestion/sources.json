@@ -1,0 +1,159 @@
+[
+  {
+    "id": "L01",
+    "kind": "programme",
+    "fetch_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+    "selector": "main#main"
+  },
+  {
+    "id": "L02",
+    "kind": "programme",
+    "fetch_url": "https://courses.leeds.ac.uk/k300/computer-science-with-artificial-intelligence-msc",
+    "selector": "main#main"
+  },
+  {
+    "id": "L03",
+    "kind": "application",
+    "fetch_url": "https://www.leeds.ac.uk/pgthowtoapply",
+    "selector": "main#main",
+    "canonical_url": "https://www.leeds.ac.uk/masters-applying/doc/apply-masters-courses"
+  },
+  {
+    "id": "L04",
+    "kind": "country",
+    "fetch_url": "https://www.leeds.ac.uk/dir-record/profiles/21864/india",
+    "selector": "main#main"
+  },
+  {
+    "id": "L05",
+    "kind": "english",
+    "fetch_url": "https://www.leeds.ac.uk/international-entry-requirements",
+    "selector": "main#main",
+    "canonical_url": "https://www.leeds.ac.uk/international-applying/doc/entry-requirements"
+  },
+  {
+    "id": "L06",
+    "kind": "fees",
+    "fetch_url": "https://www.leeds.ac.uk/mastersfees",
+    "selector": "main#main",
+    "canonical_url": "https://www.leeds.ac.uk/masters-fees/doc/fees-masters-fees"
+  },
+  {
+    "id": "L07",
+    "kind": "scholarship",
+    "fetch_url": "https://www.leeds.ac.uk/scholarship/12/masters-international-excellence-scholarships",
+    "selector": "main#main",
+    "canonical_url": "https://www.leeds.ac.uk/scholarship/12/masters-international-excellence-scholarships-2027"
+  },
+  {
+    "id": "L08",
+    "kind": "modules",
+    "fetch_url": "https://catalogue.leeds.ac.uk/programme/detail/202425/1/?C=1&P=MSC-ACS%2FAI-F",
+    "selector": "body"
+  },
+  {
+    "id": "L09",
+    "kind": "country",
+    "fetch_url": "https://www.leeds.ac.uk/admissions-qualifications/21864/india",
+    "selector": "main#main",
+    "canonical_url": "https://www.leeds.ac.uk/dir-record/profiles/21864/india"
+  },
+  {
+    "id": "L10",
+    "kind": "modules",
+    "fetch_url": "https://catalogue.leeds.ac.uk/Programme/202728?code=MSC-CS%2FAI",
+    "selector": "body"
+  },
+  {
+    "id": "B01",
+    "kind": "programme",
+    "fetch_url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/artificial-intelligence-machine-learning-msc?location=India",
+    "selector": "#main",
+    "canonical_url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/artificial-intelligence-machine-learning-msc"
+  },
+  {
+    "id": "B02",
+    "kind": "programme",
+    "fetch_url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/artificial-intelligence-msc?location=India",
+    "selector": "#main",
+    "canonical_url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/artificial-intelligence-msc"
+  },
+  {
+    "id": "B03",
+    "kind": "application",
+    "fetch_url": "https://www.birmingham.ac.uk/study/postgraduate/taught/apply",
+    "selector": "#main"
+  },
+  {
+    "id": "B04",
+    "kind": "country",
+    "fetch_url": "https://www.birmingham.ac.uk/International/students/country/India/index.aspx/1000",
+    "selector": "main#maincontent"
+  },
+  {
+    "id": "B05",
+    "kind": "english",
+    "fetch_url": "https://www.birmingham.ac.uk/study/postgraduate/taught/apply/international-entry-requirements",
+    "selector": "main"
+  },
+  {
+    "id": "B06",
+    "kind": "application",
+    "fetch_url": "https://www.birmingham.ac.uk/study/postgraduate/taught/apply/your-offer",
+    "selector": "#main"
+  },
+  {
+    "id": "B07",
+    "kind": "scholarship",
+    "fetch_url": "https://www.birmingham.ac.uk/study/scholarships-funding/india-postgraduate-chancellors-scholarship",
+    "selector": "#main"
+  },
+  {
+    "id": "B08",
+    "kind": "programme",
+    "fetch_url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/artificial-intelligence-machine-learning-msc",
+    "selector": "#main"
+  },
+  {
+    "id": "Y01",
+    "kind": "programme",
+    "fetch_url": "https://www.york.ac.uk/study/postgraduate-taught/courses/msc-artificial-intelligence/",
+    "selector": "main#main"
+  },
+  {
+    "id": "Y02",
+    "kind": "programme",
+    "fetch_url": "https://www.york.ac.uk/study/postgraduate-taught/courses/ai-llm/",
+    "selector": "main#main"
+  },
+  {
+    "id": "Y03",
+    "kind": "fees",
+    "fetch_url": "https://www.york.ac.uk/study/postgraduate-taught/fees/international/",
+    "selector": "main#main"
+  },
+  {
+    "id": "Y04",
+    "kind": "application",
+    "fetch_url": "https://www.york.ac.uk/study/postgraduate-taught/apply/",
+    "selector": "main#main"
+  },
+  {
+    "id": "Y05",
+    "kind": "country",
+    "fetch_url": "https://www.york.ac.uk/study/international/your-country/india/",
+    "selector": "main#main"
+  },
+  {
+    "id": "Y06",
+    "kind": "english",
+    "fetch_url": "https://www.york.ac.uk/study/postgraduate-taught/apply/international/english/",
+    "selector": "main#main"
+  },
+  {
+    "id": "Y07",
+    "kind": "scholarship",
+    "fetch_url": "https://www.york.ac.uk/study/postgraduate-taught/funding/international/york-international-masters-scholarship/",
+    "selector": "main#main"
+  }
+]
