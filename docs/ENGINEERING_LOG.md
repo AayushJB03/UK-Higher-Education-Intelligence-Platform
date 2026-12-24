@@ -55,3 +55,13 @@
 - **Checks and results** — Python 3.12.14 on Windows resolved the locked environment. Ruff, formatting, mypy and all three tests passed. Reviewed the staged diff and whitespace.
 - **Failure and resolution** — Ruff identified a long fixture line, and mypy rejected the settings constructor's private env-file argument. The tests now run in an isolated directory using the public constructor.
 - **Related commit** — `chore: initialise locked Python development environment`.
+
+
+## 24 December 2026 · API and PostgreSQL readiness
+
+- **Objective** — distinguish a running API process from a usable database connection.
+- **Changes** — added FastAPI liveness and readiness endpoints, a loopback-only Compose PostgreSQL service with pgvector available, and connection and statement timeouts for the readiness probe.
+- **Reasoning** — Compose checks whether the database is accepting connections. The API checks an authenticated SQL round trip with the actual configured DSN. A short-lived psycopg connection is sufficient for this small probe. SQLAlchemy and migrations belong to the persistence phase.
+- **Checks and results** — Compose configuration validated and the database container became healthy. Ruff, formatting, mypy and seven tests passed on Windows, including real PostgreSQL, available pgvector, a closed port and a simulated driver error. Reviewed the staged diff and whitespace.
+- **Failure and resolution** — Docker Desktop was initially stopped. Started it and pulled the pinned image. Switched API tests to HTTPX ASGI transport after the installed Starlette TestClient emitted a deprecation warning.
+- **Related commit** — `feat: add API and PostgreSQL readiness checks`.
