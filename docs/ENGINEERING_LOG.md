@@ -75,3 +75,13 @@
 - **Checks and results** — clean npm install, TypeScript and Vite production build passed on Windows. Headless Edge loaded the production preview with live API and PostgreSQL, then exercised loading, injected outage and network failure, successful retry and a 360px viewport. Reviewed the staged diff and whitespace.
 - **Failure and resolution** — package-lock generation resolved the wrong manifest when invoked with a relative npm prefix on this host. Running npm directly in the web directory resolved it.
 - **Related commit** — `feat: add React service status shell`.
+
+
+## 24 December 2026 · Continuous integration and developer walkthrough
+
+- **Objective** — verify clean installs and the Phase 1 foundation on Windows and Linux.
+- **Changes** — added GitHub Actions for Windows and Linux backend checks, real PostgreSQL integration on Linux and the frontend build. Documented startup, test commands and a short practical exercise.
+- **Reasoning** — the workflow uses the same lockfiles and Compose database as local development. Pinning action revisions keeps workflow dependencies reviewable.
+- **Checks and results** — actionlint accepted the workflow. The final local Windows pass verified Compose configuration, the uv lock, Ruff, formatting, strict mypy and all seven tests against a running database. TypeScript and the Vite production build passed. The hosted checks publish results under the repository's CI workflow.
+- **Failure and resolution** — the default shell sandbox stalled the local ASGI test run before output. The authorized local run finished in under three seconds with all tests passing.
+- **Related commit** — `ci: verify Phase 1 foundation on Windows and Linux`.
