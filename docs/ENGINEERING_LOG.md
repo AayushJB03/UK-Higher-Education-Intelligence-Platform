@@ -147,3 +147,11 @@
 - **Reasoning** — the index uses approved structured values and provenance while publisher bodies stay outside the database. OR matching over distinct English lexemes gives a permissive baseline. PostgreSQL cover-density ranks the matches with a stable passage-ID tie break.
 - **Checks and results** — all 41 local tests passed with PostgreSQL, including GIN inspection, stemming, ordering, scoped filters, stop-word queries and idempotent indexing. Alembic reported no drift. A live corpus of 17 current facts was indexed and queried. The York smoke query illustrated that an unfiltered OR match can rank Birmingham tuition first.
 - **Related commit** — `feat: add PostgreSQL full-text retrieval baseline`.
+
+## 24 December 2026 · Frozen lexical benchmark and scorer
+
+- **Objective** — define fixed evidence and question labels before measuring the baseline.
+- **Changes** — froze 17 source-backed passages, authored 30 development and 15 held-out questions, and added a development-only metric runner with corpus and split validation.
+- **Reasoning** — gold passage IDs pin relevance to concrete facts. Programme groups and gold passage sets are disjoint across splits. York's fee source is shared across splits through separate programme rows. Source-checking was performed during authoring and independent human review remains pending.
+- **Checks and results** — all 44 local tests passed with PostgreSQL. Checks covered corpus identity, labels, split separation, metric arithmetic and refusal to score the held-out split. The frozen export preserved all eight pound-sign amounts after switching CLI output to ASCII-safe JSON.
+- **Related commit** — `test: freeze Phase 4 corpus and retrieval benchmark`.

@@ -33,9 +33,9 @@ TITLES = {
     **{key: title for title, key in YORK_TITLES.items()},
 }
 AUDIENCES = {
-    "home": "UK home",
-    "international": "international",
-    "international_incl_eu": "international including EU",
+    "home": "UK home applicants",
+    "international": "international applicants",
+    "international_incl_eu": "international including EU applicants",
     "home_or_online": "home applicants and online courses",
 }
 LABELS = {
@@ -142,7 +142,7 @@ def build_passage(row: Observation) -> Passage:
     audience = AUDIENCES[row.audience] if row.audience else ""
     year = f"Entry year {row.entry_year}." if row.entry_year else ""
     heading = f"{UNIVERSITIES[row.university]} {entity} {LABELS[row.kind]}"
-    scope = f"{audience} applicants." if audience else ""
+    scope = f"{audience}." if audience else ""
     identity = "/".join(
         (
             row.source_id,

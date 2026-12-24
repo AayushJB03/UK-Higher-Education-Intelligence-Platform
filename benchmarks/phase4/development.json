@@ -1,0 +1,448 @@
+{
+  "format": "phase4-questions-v1",
+  "split": "development",
+  "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+  "review": "Agent checked against frozen source-backed facts; independent human review pending.",
+  "questions": [
+    {
+      "id": "D01",
+      "group": "leeds-advanced-ai",
+      "university": "leeds",
+      "category": "exact_amount",
+      "query": "What is the September 2027 tuition fee for an international student on Leeds Advanced Computer Science (Artificial Intelligence) MSc?",
+      "expected": [
+        {
+          "passage_id": "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+          "value": "GBP 34,600 total for 2027 international fee status."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D02",
+      "group": "leeds-advanced-ai",
+      "university": "leeds",
+      "category": "exact_amount",
+      "query": "What is the Leeds 2027 Advanced Computer Science AI MSc fee at the UK home rate?",
+      "expected": [
+        {
+          "passage_id": "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee",
+          "value": "GBP 14,700 total for 2027 UK home fee status."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D03",
+      "group": "leeds-advanced-ai",
+      "university": "leeds",
+      "category": "comparison",
+      "query": "For Leeds Advanced Computer Science (Artificial Intelligence), compare 2027 UK home and international total tuition.",
+      "expected": [
+        {
+          "passage_id": "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee",
+          "value": "GBP 14,700 total for 2027 UK home fee status."
+        },
+        {
+          "passage_id": "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+          "value": "GBP 34,600 total for 2027 international fee status."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D04",
+      "group": "leeds-advanced-ai",
+      "university": "leeds",
+      "category": "direct",
+      "query": "What overall IELTS result does Leeds ask for on its Advanced Computer Science AI MSc?",
+      "expected": [
+        {
+          "passage_id": "L01/leeds-advanced-computer-science-ai/2027/all/english_requirement",
+          "value": "IELTS 6.5 overall, minimum 6.0 in each component, 2027 course."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D05",
+      "group": "leeds-advanced-ai",
+      "university": "leeds",
+      "category": "paraphrase",
+      "query": "What is the lowest acceptable individual IELTS band for the Leeds Advanced Computer Science artificial intelligence master's?",
+      "expected": [
+        {
+          "passage_id": "L01/leeds-advanced-computer-science-ai/2027/all/english_requirement",
+          "value": "IELTS 6.5 overall, minimum 6.0 in each component, 2027 course."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D06",
+      "group": "leeds-advanced-ai",
+      "university": "leeds",
+      "category": "partial",
+      "query": "On the Leeds Advanced Computer Science AI MSc, what are the IELTS scores and can a degree taught in English waive them?",
+      "expected": [
+        {
+          "passage_id": "L01/leeds-advanced-computer-science-ai/2027/all/english_requirement",
+          "value": "IELTS 6.5 overall, minimum 6.0 in each component, 2027 course."
+        }
+      ],
+      "unresolved": [
+        "The indexed course fact does not establish a waiver based on medium of instruction."
+      ]
+    },
+    {
+      "id": "D07",
+      "group": "leeds-advanced-ai",
+      "university": "leeds",
+      "category": "direct",
+      "query": "When is the international application deadline for Leeds Advanced Computer Science (Artificial Intelligence) MSc in 2027?",
+      "expected": [
+        {
+          "passage_id": "L01/leeds-advanced-computer-science-ai/2027/international/application_deadline",
+          "value": "International applicant deadline 2027-07-30."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D08",
+      "group": "leeds-advanced-ai",
+      "university": "leeds",
+      "category": "direct",
+      "query": "Give the 2027 Leeds Advanced Computer Science AI application deadline for UK applicants.",
+      "expected": [
+        {
+          "passage_id": "L01/leeds-advanced-computer-science-ai/2027/home/application_deadline",
+          "value": "UK applicant deadline 2027-09-10."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D09",
+      "group": "leeds-advanced-ai",
+      "university": "leeds",
+      "category": "comparison",
+      "query": "Give both 2027 application closing dates for Leeds Advanced Computer Science AI, separated by applicant group.",
+      "expected": [
+        {
+          "passage_id": "L01/leeds-advanced-computer-science-ai/2027/international/application_deadline",
+          "value": "International applicant deadline 2027-07-30."
+        },
+        {
+          "passage_id": "L01/leeds-advanced-computer-science-ai/2027/home/application_deadline",
+          "value": "UK applicant deadline 2027-09-10."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D10",
+      "group": "leeds-advanced-ai",
+      "university": "leeds",
+      "category": "paraphrase",
+      "query": "I'm applying from outside the UK. By when should I submit the Leeds advanced computing and AI master's application for September 2027?",
+      "expected": [
+        {
+          "passage_id": "L01/leeds-advanced-computer-science-ai/2027/international/application_deadline",
+          "value": "International applicant deadline 2027-07-30."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D11",
+      "group": "birmingham-ai-ml",
+      "university": "birmingham",
+      "category": "exact_amount",
+      "query": "How much is 2027 international tuition for Birmingham Artificial Intelligence and Machine Learning MSc?",
+      "expected": [
+        {
+          "passage_id": "B01/birmingham-ai-machine-learning/2027/international/tuition_fee",
+          "value": "GBP 36,000 annual for full-time international study, 2027 entry."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D12",
+      "group": "birmingham-ai-ml",
+      "university": "birmingham",
+      "category": "direct",
+      "query": "Is the published 2027 international tuition figure for Birmingham's Artificial Intelligence and Machine Learning MSc billed annually?",
+      "expected": [
+        {
+          "passage_id": "B01/birmingham-ai-machine-learning/2027/international/tuition_fee",
+          "value": "GBP 36,000 annual for full-time international study, 2027 entry."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D13",
+      "group": "birmingham-ai-ml",
+      "university": "birmingham",
+      "category": "direct",
+      "query": "What IELTS scores does Birmingham list for its Artificial Intelligence and Machine Learning MSc?",
+      "expected": [
+        {
+          "passage_id": "B01/birmingham-ai-machine-learning/undated/all/english_requirement",
+          "value": "IELTS 6.5 overall, minimum 6.0 per band, with no explicit entry year on that requirement."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D14",
+      "group": "birmingham-ai-ml",
+      "university": "birmingham",
+      "category": "paraphrase",
+      "query": "For the Birmingham AI and Machine Learning master's, what is the floor in each IELTS skill?",
+      "expected": [
+        {
+          "passage_id": "B01/birmingham-ai-machine-learning/undated/all/english_requirement",
+          "value": "IELTS 6.5 overall, minimum 6.0 per band, with no explicit entry year on that requirement."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D15",
+      "group": "birmingham-application-policy",
+      "university": "birmingham",
+      "category": "exact_amount",
+      "query": "How much is the Birmingham postgraduate taught application fee?",
+      "expected": [
+        {
+          "passage_id": "B03/policy/undated/all/application_fee",
+          "value": "Birmingham explicitly waives the taught postgraduate application fee."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D16",
+      "group": "birmingham-application-policy",
+      "university": "birmingham",
+      "category": "paraphrase",
+      "query": "Does the University of Birmingham take a payment just to submit a taught master's application?",
+      "expected": [
+        {
+          "passage_id": "B03/policy/undated/all/application_fee",
+          "value": "Birmingham explicitly waives the taught postgraduate application fee."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D17",
+      "group": "cross-development",
+      "university": "cross",
+      "category": "comparison",
+      "query": "Compare the stated 2027 international tuition and billing basis for Leeds Advanced Computer Science AI and Birmingham AI and Machine Learning MSc.",
+      "expected": [
+        {
+          "passage_id": "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+          "value": "GBP 34,600 total for 2027 international fee status."
+        },
+        {
+          "passage_id": "B01/birmingham-ai-machine-learning/2027/international/tuition_fee",
+          "value": "GBP 36,000 annual for full-time international study, 2027 entry."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D18",
+      "group": "cross-development",
+      "university": "cross",
+      "category": "comparison",
+      "query": "Compare IELTS overall and component requirements for Leeds Advanced Computer Science AI and Birmingham Artificial Intelligence and Machine Learning.",
+      "expected": [
+        {
+          "passage_id": "L01/leeds-advanced-computer-science-ai/2027/all/english_requirement",
+          "value": "IELTS 6.5 overall, minimum 6.0 in each component, 2027 course."
+        },
+        {
+          "passage_id": "B01/birmingham-ai-machine-learning/undated/all/english_requirement",
+          "value": "IELTS 6.5 overall, minimum 6.0 per band, with no explicit entry year on that requirement."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D19",
+      "group": "york-ai",
+      "university": "york",
+      "category": "exact_amount",
+      "query": "How much is York MSc Artificial Intelligence in the 2027/28 full-time international fee schedule?",
+      "expected": [
+        {
+          "passage_id": "Y03/york-ai/2027/international_incl_eu/tuition_fee",
+          "value": "GBP 33,900 annual, full-time, international including EU, 2027/28 MSc Artificial Intelligence."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D20",
+      "group": "york-ai",
+      "university": "york",
+      "category": "direct",
+      "query": "What annual tuition does York list for MSc Artificial Intelligence in the international schedule that includes EU students?",
+      "expected": [
+        {
+          "passage_id": "Y03/york-ai/2027/international_incl_eu/tuition_fee",
+          "value": "GBP 33,900 annual, full-time, international including EU, 2027/28 MSc Artificial Intelligence."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D21",
+      "group": "york-application-policy",
+      "university": "york",
+      "category": "direct",
+      "query": "What is York's general 2027 postgraduate taught international application deadline, and does it apply to online courses?",
+      "expected": [
+        {
+          "passage_id": "Y04/policy/2027/international/application_deadline",
+          "value": "2027-08-25 general international deadline. Online courses are excluded and some courses close earlier."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D22",
+      "group": "york-application-policy",
+      "university": "york",
+      "category": "direct",
+      "query": "What general York closing date covers home applicants and online postgraduate taught courses in 2027?",
+      "expected": [
+        {
+          "passage_id": "Y04/policy/2027/home_or_online/application_deadline",
+          "value": "2027-09-03 general home and online-course deadline. Some courses close earlier."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D23",
+      "group": "cross-development",
+      "university": "cross",
+      "category": "comparison",
+      "query": "Which closes earlier in 2027 for international applicants, Leeds Advanced Computer Science AI or York's general postgraduate taught deadline?",
+      "expected": [
+        {
+          "passage_id": "L01/leeds-advanced-computer-science-ai/2027/international/application_deadline",
+          "value": "International applicant deadline 2027-07-30."
+        },
+        {
+          "passage_id": "Y04/policy/2027/international/application_deadline",
+          "value": "2027-08-25 general international deadline. Online courses are excluded and some courses close earlier."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D24",
+      "group": "cross-development",
+      "university": "cross",
+      "category": "comparison",
+      "query": "Compare the published international tuition figures for York Artificial Intelligence, Leeds Advanced Computer Science AI and Birmingham Artificial Intelligence and Machine Learning.",
+      "expected": [
+        {
+          "passage_id": "Y03/york-ai/2027/international_incl_eu/tuition_fee",
+          "value": "GBP 33,900 annual, full-time, international including EU, 2027/28 MSc Artificial Intelligence."
+        },
+        {
+          "passage_id": "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+          "value": "GBP 34,600 total for 2027 international fee status."
+        },
+        {
+          "passage_id": "B01/birmingham-ai-machine-learning/2027/international/tuition_fee",
+          "value": "GBP 36,000 annual for full-time international study, 2027 entry."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "D25",
+      "group": "york-ai",
+      "university": "york",
+      "category": "partial",
+      "query": "What is York MSc Artificial Intelligence international tuition for 2027, and what guaranteed scholarship reduces it?",
+      "expected": [
+        {
+          "passage_id": "Y03/york-ai/2027/international_incl_eu/tuition_fee",
+          "value": "GBP 33,900 annual, full-time, international including EU, 2027/28 MSc Artificial Intelligence."
+        }
+      ],
+      "unresolved": [
+        "There is no scholarship guarantee in the frozen corpus."
+      ]
+    },
+    {
+      "id": "D26",
+      "group": "leeds-advanced-ai",
+      "university": "leeds",
+      "category": "missing",
+      "query": "What application processing fee is charged for Leeds Advanced Computer Science AI MSc?",
+      "expected": [],
+      "unresolved": [
+        "This corpus has Leeds tuition but no Leeds application-fee amount."
+      ]
+    },
+    {
+      "id": "D27",
+      "group": "birmingham-ai-ml",
+      "university": "birmingham",
+      "category": "missing",
+      "query": "Exactly how much is the Birmingham Artificial Intelligence and Machine Learning MSc acceptance deposit?",
+      "expected": [],
+      "unresolved": [
+        "The indexed observations have no deposit amount."
+      ]
+    },
+    {
+      "id": "D28",
+      "group": "york-ai",
+      "university": "york",
+      "category": "wrong_year",
+      "query": "What is York MSc Artificial Intelligence international tuition for the 2028/29 intake?",
+      "expected": [],
+      "unresolved": [
+        "The York fee passage applies to 2027/28."
+      ]
+    },
+    {
+      "id": "D29",
+      "group": "leeds-advanced-ai",
+      "university": "leeds",
+      "category": "eligibility_missing",
+      "query": "Does an Indian BTech applicant with 68 percent automatically satisfy the academic requirements for Leeds Advanced Computer Science AI?",
+      "expected": [],
+      "unresolved": [
+        "The corpus has no India academic mapping or admissions decision for this profile."
+      ]
+    },
+    {
+      "id": "D30",
+      "group": "birmingham-application-policy",
+      "university": "birmingham",
+      "category": "conflicting_premise",
+      "query": "A budget spreadsheet lists a GBP 100 Birmingham postgraduate taught application fee. What does the official fee policy say?",
+      "expected": [
+        {
+          "passage_id": "B03/policy/undated/all/application_fee",
+          "value": "Birmingham explicitly waives the taught postgraduate application fee."
+        }
+      ],
+      "unresolved": []
+    }
+  ]
+}

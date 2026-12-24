@@ -32,7 +32,7 @@ def main() -> int:
     try:
         engine = make_engine(Settings())
         if args.command == "freeze":
-            print(freeze(engine).model_dump_json(indent=2))
+            print(freeze(engine).model_dump_json(indent=2, ensure_ascii=True))
         elif args.command == "index":
             corpus = Corpus.model_validate_json(args.file.read_bytes())
             created = index_corpus(engine, corpus)

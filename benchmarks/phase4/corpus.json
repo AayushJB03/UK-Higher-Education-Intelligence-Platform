@@ -1,0 +1,533 @@
+{
+  "format": "structured-facts-v1",
+  "passages": [
+    {
+      "id": "B01/birmingham-ai-machine-learning/2027/international/tuition_fee",
+      "university": "birmingham",
+      "entry_year": 2027,
+      "heading": "University of Birmingham Artificial Intelligence (AI) and Machine Learning MSc tuition fee",
+      "body": "international applicants. Entry year 2027. GBP 36000.00 \u00a336,000.00 per year annual. Full-time study.",
+      "provenance": {
+        "source_id": "B01",
+        "title": "Artificial Intelligence (AI) and Machine Learning MSc",
+        "fetch_url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/artificial-intelligence-machine-learning-msc?location=India",
+        "citation_url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/artificial-intelligence-machine-learning-msc",
+        "observed_at": "2026-12-24T16:09:20.761866Z",
+        "raw_sha256": "0df42aaab43389f7969a3f298f22f0fc901e70df716056fde06fdbc777d003a9",
+        "content_sha256": "7ab09cf2a8ce613ae3e9591910f6806581d0624d29e290120f35228c53a282d8",
+        "parser_version": "html-v1",
+        "extractor_version": "rules-v1",
+        "evidence": [
+          {
+            "locator": ".course-tile__top [international]",
+            "excerpt_sha256": "7bb4a8c19fe6a736ecbdfc0260e4c8163057eabbd9aac6d2538e2921b64a4da9"
+          },
+          {
+            "locator": "#main li [block 102]",
+            "excerpt_sha256": "f8fe810a46d2cfc9539b9b8fbf139da45efa8505386576f268a9c8b5b09130f8"
+          },
+          {
+            "locator": "#main p [block 103]",
+            "excerpt_sha256": "6c932475786b26c0cf2af6336c1051a115369b4cf171114888f6b3030ff35a8c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B01/birmingham-ai-machine-learning/undated/all/english_requirement",
+      "university": "birmingham",
+      "entry_year": null,
+      "heading": "University of Birmingham Artificial Intelligence (AI) and Machine Learning MSc IELTS English language requirement",
+      "body": "IELTS overall 6.5. Minimum component score 6.0 in each band.",
+      "provenance": {
+        "source_id": "B01",
+        "title": "Artificial Intelligence (AI) and Machine Learning MSc",
+        "fetch_url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/artificial-intelligence-machine-learning-msc?location=India",
+        "citation_url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/artificial-intelligence-machine-learning-msc",
+        "observed_at": "2026-12-24T16:09:20.761866Z",
+        "raw_sha256": "0df42aaab43389f7969a3f298f22f0fc901e70df716056fde06fdbc777d003a9",
+        "content_sha256": "7ab09cf2a8ce613ae3e9591910f6806581d0624d29e290120f35228c53a282d8",
+        "parser_version": "html-v1",
+        "extractor_version": "rules-v1",
+        "evidence": [
+          {
+            "locator": "#main p [block 92]",
+            "excerpt_sha256": "11009e338624d9fe3f88b59f7920cbc17f60409efaba22a1ec17c9de25d91fa3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B02/birmingham-ai/2027/international/tuition_fee",
+      "university": "birmingham",
+      "entry_year": 2027,
+      "heading": "University of Birmingham Artificial Intelligence (AI) MSc tuition fee",
+      "body": "international applicants. Entry year 2027. GBP 36000.00 \u00a336,000.00 per year annual. Full-time study.",
+      "provenance": {
+        "source_id": "B02",
+        "title": "Artificial Intelligence (AI) MSc",
+        "fetch_url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/artificial-intelligence-msc?location=India",
+        "citation_url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/artificial-intelligence-msc",
+        "observed_at": "2026-12-24T16:09:22.765995Z",
+        "raw_sha256": "7b6e8056c8c8eff0709ef00b4a350013adbf4549923820e54a2b66d2d1d6225b",
+        "content_sha256": "e559d3c511abc32fbb850b48dd57d24ccc1339df6163821af74a40b8b8332b27",
+        "parser_version": "html-v1",
+        "extractor_version": "rules-v1",
+        "evidence": [
+          {
+            "locator": ".course-tile__top [international]",
+            "excerpt_sha256": "7bb4a8c19fe6a736ecbdfc0260e4c8163057eabbd9aac6d2538e2921b64a4da9"
+          },
+          {
+            "locator": "#main li [block 83]",
+            "excerpt_sha256": "f8fe810a46d2cfc9539b9b8fbf139da45efa8505386576f268a9c8b5b09130f8"
+          },
+          {
+            "locator": "#main p [block 84]",
+            "excerpt_sha256": "6c932475786b26c0cf2af6336c1051a115369b4cf171114888f6b3030ff35a8c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B02/birmingham-ai/undated/all/english_requirement",
+      "university": "birmingham",
+      "entry_year": null,
+      "heading": "University of Birmingham Artificial Intelligence (AI) MSc IELTS English language requirement",
+      "body": "IELTS overall 6.5. Minimum component score 6.0 in each band.",
+      "provenance": {
+        "source_id": "B02",
+        "title": "Artificial Intelligence (AI) MSc",
+        "fetch_url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/artificial-intelligence-msc?location=India",
+        "citation_url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/artificial-intelligence-msc",
+        "observed_at": "2026-12-24T16:09:22.765995Z",
+        "raw_sha256": "7b6e8056c8c8eff0709ef00b4a350013adbf4549923820e54a2b66d2d1d6225b",
+        "content_sha256": "e559d3c511abc32fbb850b48dd57d24ccc1339df6163821af74a40b8b8332b27",
+        "parser_version": "html-v1",
+        "extractor_version": "rules-v1",
+        "evidence": [
+          {
+            "locator": "#main p [block 73]",
+            "excerpt_sha256": "11009e338624d9fe3f88b59f7920cbc17f60409efaba22a1ec17c9de25d91fa3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B03/policy/undated/all/application_fee",
+      "university": "birmingham",
+      "entry_year": null,
+      "heading": "University of Birmingham Postgraduate taught application fee",
+      "body": "GBP 0 per application. The application fee is explicitly waived.",
+      "provenance": {
+        "source_id": "B03",
+        "title": "How to apply to our taught courses",
+        "fetch_url": "https://www.birmingham.ac.uk/study/postgraduate/taught/apply",
+        "citation_url": "https://www.birmingham.ac.uk/study/postgraduate/taught/apply",
+        "observed_at": "2026-12-24T16:09:24.753674Z",
+        "raw_sha256": "c21d6b1237c9db212c58c36b21dd6ed7048d27618ef5af1866fe6bb0a5b96a10",
+        "content_sha256": "48f7091b0bdc0a466c02f0cdebca3e8d0af4c0311712e243be883690d52bfb65",
+        "parser_version": "html-v1",
+        "extractor_version": "rules-v1",
+        "evidence": [
+          {
+            "locator": "#main p [block 42]",
+            "excerpt_sha256": "6c2a2672f943a4a3353f167c9e1e592b9562596d98ca8a66c7f189deea2a23da"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L01/leeds-advanced-computer-science-ai/2027/all/english_requirement",
+      "university": "leeds",
+      "entry_year": 2027,
+      "heading": "University of Leeds Advanced Computer Science (Artificial Intelligence) MSc IELTS English language requirement",
+      "body": "Entry year 2027. IELTS overall 6.5. Minimum component score 6.0 in each band.",
+      "provenance": {
+        "source_id": "L01",
+        "title": "Advanced Computer Science (Artificial Intelligence) MSc",
+        "fetch_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+        "citation_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+        "observed_at": "2026-12-24T16:09:27.775514Z",
+        "raw_sha256": "8cacc6484f62e7541531e791c8d56407cde28bbbdb74c524aa5ffd6f11ac6d9f",
+        "content_sha256": "af8c36b076875d185d6ee43a951ca859e3a68eecea5e5eb79c8855632ae6bd1d",
+        "parser_version": "html-v1",
+        "extractor_version": "rules-v1",
+        "evidence": [
+          {
+            "locator": "dl.uol-key-facts__list [term 1: Start date]",
+            "excerpt_sha256": "24e27f6b280973ea83f0c0777c9f90fd584d3aa12fb6ec22c4dbe5d304d4d10c"
+          },
+          {
+            "locator": "dl.uol-key-facts__list [term 2: Delivery type]",
+            "excerpt_sha256": "e447deb4291d39cf3c043ceb47a73a50afc98e427b66dc8431d0139c65454c1c"
+          },
+          {
+            "locator": "dl.uol-key-facts__list [term 5: English language requirements]",
+            "excerpt_sha256": "243303708af5e0d2890e1df3cc9376ff3a6edb494600c901ff3e68c471587ed9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L01/leeds-advanced-computer-science-ai/2027/home/application_deadline",
+      "university": "leeds",
+      "entry_year": 2027,
+      "heading": "University of Leeds Advanced Computer Science (Artificial Intelligence) MSc application deadline",
+      "body": "UK home applicants. Entry year 2027. Closing date 2027-09-10 (10 September 2027).",
+      "provenance": {
+        "source_id": "L01",
+        "title": "Advanced Computer Science (Artificial Intelligence) MSc",
+        "fetch_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+        "citation_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+        "observed_at": "2026-12-24T16:09:27.775514Z",
+        "raw_sha256": "8cacc6484f62e7541531e791c8d56407cde28bbbdb74c524aa5ffd6f11ac6d9f",
+        "content_sha256": "af8c36b076875d185d6ee43a951ca859e3a68eecea5e5eb79c8855632ae6bd1d",
+        "parser_version": "html-v1",
+        "extractor_version": "rules-v1",
+        "evidence": [
+          {
+            "locator": "dl.uol-key-facts__list [term 1: Start date]",
+            "excerpt_sha256": "24e27f6b280973ea83f0c0777c9f90fd584d3aa12fb6ec22c4dbe5d304d4d10c"
+          },
+          {
+            "locator": "dl.uol-key-facts__list [term 2: Delivery type]",
+            "excerpt_sha256": "e447deb4291d39cf3c043ceb47a73a50afc98e427b66dc8431d0139c65454c1c"
+          },
+          {
+            "locator": "main#main p [block 88]",
+            "excerpt_sha256": "b2a08c7ebe025dfac14b0b37493eff104ee6e0966745f605be730c70ef9b5e17"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee",
+      "university": "leeds",
+      "entry_year": 2027,
+      "heading": "University of Leeds Advanced Computer Science (Artificial Intelligence) MSc tuition fee",
+      "body": "UK home applicants. Entry year 2027. GBP 14700.00 \u00a314,700.00 total.",
+      "provenance": {
+        "source_id": "L01",
+        "title": "Advanced Computer Science (Artificial Intelligence) MSc",
+        "fetch_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+        "citation_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+        "observed_at": "2026-12-24T16:09:27.775514Z",
+        "raw_sha256": "8cacc6484f62e7541531e791c8d56407cde28bbbdb74c524aa5ffd6f11ac6d9f",
+        "content_sha256": "af8c36b076875d185d6ee43a951ca859e3a68eecea5e5eb79c8855632ae6bd1d",
+        "parser_version": "html-v1",
+        "extractor_version": "rules-v1",
+        "evidence": [
+          {
+            "locator": "dl.uol-key-facts__list [term 6: UK fees]",
+            "excerpt_sha256": "32b7b677fc63000f14e0d23552f65698c2770828ffcdec81a4bd439c3e4e3545"
+          },
+          {
+            "locator": "dl.uol-key-facts__list [term 1: Start date]",
+            "excerpt_sha256": "24e27f6b280973ea83f0c0777c9f90fd584d3aa12fb6ec22c4dbe5d304d4d10c"
+          },
+          {
+            "locator": "dl.uol-key-facts__list [term 2: Delivery type]",
+            "excerpt_sha256": "e447deb4291d39cf3c043ceb47a73a50afc98e427b66dc8431d0139c65454c1c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L01/leeds-advanced-computer-science-ai/2027/international/application_deadline",
+      "university": "leeds",
+      "entry_year": 2027,
+      "heading": "University of Leeds Advanced Computer Science (Artificial Intelligence) MSc application deadline",
+      "body": "international applicants. Entry year 2027. Closing date 2027-07-30 (30 July 2027).",
+      "provenance": {
+        "source_id": "L01",
+        "title": "Advanced Computer Science (Artificial Intelligence) MSc",
+        "fetch_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+        "citation_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+        "observed_at": "2026-12-24T16:09:27.775514Z",
+        "raw_sha256": "8cacc6484f62e7541531e791c8d56407cde28bbbdb74c524aa5ffd6f11ac6d9f",
+        "content_sha256": "af8c36b076875d185d6ee43a951ca859e3a68eecea5e5eb79c8855632ae6bd1d",
+        "parser_version": "html-v1",
+        "extractor_version": "rules-v1",
+        "evidence": [
+          {
+            "locator": "dl.uol-key-facts__list [term 1: Start date]",
+            "excerpt_sha256": "24e27f6b280973ea83f0c0777c9f90fd584d3aa12fb6ec22c4dbe5d304d4d10c"
+          },
+          {
+            "locator": "dl.uol-key-facts__list [term 2: Delivery type]",
+            "excerpt_sha256": "e447deb4291d39cf3c043ceb47a73a50afc98e427b66dc8431d0139c65454c1c"
+          },
+          {
+            "locator": "main#main p [block 87]",
+            "excerpt_sha256": "a9471ec10ee127d5436d8972b94883d2d2a4b16a565fdc40fcf90280460ed36c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+      "university": "leeds",
+      "entry_year": 2027,
+      "heading": "University of Leeds Advanced Computer Science (Artificial Intelligence) MSc tuition fee",
+      "body": "international applicants. Entry year 2027. GBP 34600.00 \u00a334,600.00 total.",
+      "provenance": {
+        "source_id": "L01",
+        "title": "Advanced Computer Science (Artificial Intelligence) MSc",
+        "fetch_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+        "citation_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+        "observed_at": "2026-12-24T16:09:27.775514Z",
+        "raw_sha256": "8cacc6484f62e7541531e791c8d56407cde28bbbdb74c524aa5ffd6f11ac6d9f",
+        "content_sha256": "af8c36b076875d185d6ee43a951ca859e3a68eecea5e5eb79c8855632ae6bd1d",
+        "parser_version": "html-v1",
+        "extractor_version": "rules-v1",
+        "evidence": [
+          {
+            "locator": "dl.uol-key-facts__list [term 1: Start date]",
+            "excerpt_sha256": "24e27f6b280973ea83f0c0777c9f90fd584d3aa12fb6ec22c4dbe5d304d4d10c"
+          },
+          {
+            "locator": "dl.uol-key-facts__list [term 2: Delivery type]",
+            "excerpt_sha256": "e447deb4291d39cf3c043ceb47a73a50afc98e427b66dc8431d0139c65454c1c"
+          },
+          {
+            "locator": "dl.uol-key-facts__list [term 7: International fees]",
+            "excerpt_sha256": "357f939c48daafc304e9ac72e9ba4e9429f5d5c0aadab9170c39f83c998eff62"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L02/leeds-computer-science-with-ai/2027/all/english_requirement",
+      "university": "leeds",
+      "entry_year": 2027,
+      "heading": "University of Leeds Computer Science with Artificial Intelligence MSc IELTS English language requirement",
+      "body": "Entry year 2027. IELTS overall 6.5. Minimum component score 6.0 in each band.",
+      "provenance": {
+        "source_id": "L02",
+        "title": "Computer Science with Artificial Intelligence MSc",
+        "fetch_url": "https://courses.leeds.ac.uk/k300/computer-science-with-artificial-intelligence-msc",
+        "citation_url": "https://courses.leeds.ac.uk/k300/computer-science-with-artificial-intelligence-msc",
+        "observed_at": "2026-12-24T16:09:29.827431Z",
+        "raw_sha256": "38c2a4d7c69e101bb551032b2d7f6abebf34c66307c3a0c12797c76c7b328ad8",
+        "content_sha256": "7113a32f857229155ecd9d9e7d42c93c2f6faa4349cdec08ab59b3bb46f12745",
+        "parser_version": "html-v1",
+        "extractor_version": "rules-v1",
+        "evidence": [
+          {
+            "locator": "dl.uol-key-facts__list [term 1: Start date]",
+            "excerpt_sha256": "24e27f6b280973ea83f0c0777c9f90fd584d3aa12fb6ec22c4dbe5d304d4d10c"
+          },
+          {
+            "locator": "dl.uol-key-facts__list [term 2: Delivery type]",
+            "excerpt_sha256": "e447deb4291d39cf3c043ceb47a73a50afc98e427b66dc8431d0139c65454c1c"
+          },
+          {
+            "locator": "dl.uol-key-facts__list [term 5: English language requirements]",
+            "excerpt_sha256": "243303708af5e0d2890e1df3cc9376ff3a6edb494600c901ff3e68c471587ed9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L02/leeds-computer-science-with-ai/2027/home/tuition_fee",
+      "university": "leeds",
+      "entry_year": 2027,
+      "heading": "University of Leeds Computer Science with Artificial Intelligence MSc tuition fee",
+      "body": "UK home applicants. Entry year 2027. GBP 14700.00 \u00a314,700.00 total.",
+      "provenance": {
+        "source_id": "L02",
+        "title": "Computer Science with Artificial Intelligence MSc",
+        "fetch_url": "https://courses.leeds.ac.uk/k300/computer-science-with-artificial-intelligence-msc",
+        "citation_url": "https://courses.leeds.ac.uk/k300/computer-science-with-artificial-intelligence-msc",
+        "observed_at": "2026-12-24T16:09:29.827431Z",
+        "raw_sha256": "38c2a4d7c69e101bb551032b2d7f6abebf34c66307c3a0c12797c76c7b328ad8",
+        "content_sha256": "7113a32f857229155ecd9d9e7d42c93c2f6faa4349cdec08ab59b3bb46f12745",
+        "parser_version": "html-v1",
+        "extractor_version": "rules-v1",
+        "evidence": [
+          {
+            "locator": "dl.uol-key-facts__list [term 6: UK fees]",
+            "excerpt_sha256": "32b7b677fc63000f14e0d23552f65698c2770828ffcdec81a4bd439c3e4e3545"
+          },
+          {
+            "locator": "dl.uol-key-facts__list [term 1: Start date]",
+            "excerpt_sha256": "24e27f6b280973ea83f0c0777c9f90fd584d3aa12fb6ec22c4dbe5d304d4d10c"
+          },
+          {
+            "locator": "dl.uol-key-facts__list [term 2: Delivery type]",
+            "excerpt_sha256": "e447deb4291d39cf3c043ceb47a73a50afc98e427b66dc8431d0139c65454c1c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L02/leeds-computer-science-with-ai/2027/international/tuition_fee",
+      "university": "leeds",
+      "entry_year": 2027,
+      "heading": "University of Leeds Computer Science with Artificial Intelligence MSc tuition fee",
+      "body": "international applicants. Entry year 2027. GBP 34600.00 \u00a334,600.00 total.",
+      "provenance": {
+        "source_id": "L02",
+        "title": "Computer Science with Artificial Intelligence MSc",
+        "fetch_url": "https://courses.leeds.ac.uk/k300/computer-science-with-artificial-intelligence-msc",
+        "citation_url": "https://courses.leeds.ac.uk/k300/computer-science-with-artificial-intelligence-msc",
+        "observed_at": "2026-12-24T16:09:29.827431Z",
+        "raw_sha256": "38c2a4d7c69e101bb551032b2d7f6abebf34c66307c3a0c12797c76c7b328ad8",
+        "content_sha256": "7113a32f857229155ecd9d9e7d42c93c2f6faa4349cdec08ab59b3bb46f12745",
+        "parser_version": "html-v1",
+        "extractor_version": "rules-v1",
+        "evidence": [
+          {
+            "locator": "dl.uol-key-facts__list [term 1: Start date]",
+            "excerpt_sha256": "24e27f6b280973ea83f0c0777c9f90fd584d3aa12fb6ec22c4dbe5d304d4d10c"
+          },
+          {
+            "locator": "dl.uol-key-facts__list [term 2: Delivery type]",
+            "excerpt_sha256": "e447deb4291d39cf3c043ceb47a73a50afc98e427b66dc8431d0139c65454c1c"
+          },
+          {
+            "locator": "dl.uol-key-facts__list [term 7: International fees]",
+            "excerpt_sha256": "357f939c48daafc304e9ac72e9ba4e9429f5d5c0aadab9170c39f83c998eff62"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Y03/york-ai-llm/2027/international_incl_eu/tuition_fee",
+      "university": "york",
+      "entry_year": 2027,
+      "heading": "University of York Artificial Intelligence with Large Language Models (MSc) tuition fee",
+      "body": "international including EU applicants. Entry year 2027. GBP 33900.00 \u00a333,900.00 per year annual. Full-time study.",
+      "provenance": {
+        "source_id": "Y03",
+        "title": "International (including EU) tuition fee rates 2027/28 entry",
+        "fetch_url": "https://www.york.ac.uk/study/postgraduate-taught/fees/international/",
+        "citation_url": "https://www.york.ac.uk/study/postgraduate-taught/fees/international/",
+        "observed_at": "2026-12-24T16:09:32.367405Z",
+        "raw_sha256": "720851fa4cb64a8ed495fd218f376a1d2bac4e315fb08ce7d733c4a0849097a4",
+        "content_sha256": "c15de1b37eb24f71be39971239ccca36b53ffd73771c3ae50f1aa7947cffbffd",
+        "parser_version": "html-v1",
+        "extractor_version": "rules-v1",
+        "evidence": [
+          {
+            "locator": "main#main h1 [block 1]",
+            "excerpt_sha256": "f10663aa962739c4ffd2cac2192bc93c78580b72578646ac9551975ca835d66e"
+          },
+          {
+            "locator": "main#main p [block 2]",
+            "excerpt_sha256": "2ab1d501907043b93242a9ba7f0bded4c57f4d1080ed0593eb72b7845d03a533"
+          },
+          {
+            "locator": "main#main p [block 43]",
+            "excerpt_sha256": "4458dfac05e126ac872befc3f7480bcefd60031546991b45f7f6e36cf5c0d980"
+          },
+          {
+            "locator": "main#main li [block 44]",
+            "excerpt_sha256": "9f05bd57f93f266c5d2b96f56ce886fe49fd8f66bd31f8511d47601825a08752"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Y03/york-ai/2027/international_incl_eu/tuition_fee",
+      "university": "york",
+      "entry_year": 2027,
+      "heading": "University of York Artificial Intelligence (MSc) tuition fee",
+      "body": "international including EU applicants. Entry year 2027. GBP 33900.00 \u00a333,900.00 per year annual. Full-time study.",
+      "provenance": {
+        "source_id": "Y03",
+        "title": "International (including EU) tuition fee rates 2027/28 entry",
+        "fetch_url": "https://www.york.ac.uk/study/postgraduate-taught/fees/international/",
+        "citation_url": "https://www.york.ac.uk/study/postgraduate-taught/fees/international/",
+        "observed_at": "2026-12-24T16:09:32.367405Z",
+        "raw_sha256": "720851fa4cb64a8ed495fd218f376a1d2bac4e315fb08ce7d733c4a0849097a4",
+        "content_sha256": "c15de1b37eb24f71be39971239ccca36b53ffd73771c3ae50f1aa7947cffbffd",
+        "parser_version": "html-v1",
+        "extractor_version": "rules-v1",
+        "evidence": [
+          {
+            "locator": "main#main h1 [block 1]",
+            "excerpt_sha256": "f10663aa962739c4ffd2cac2192bc93c78580b72578646ac9551975ca835d66e"
+          },
+          {
+            "locator": "main#main p [block 2]",
+            "excerpt_sha256": "2ab1d501907043b93242a9ba7f0bded4c57f4d1080ed0593eb72b7845d03a533"
+          },
+          {
+            "locator": "main#main p [block 36]",
+            "excerpt_sha256": "556aec6bd4794a7726797fa1c5f5703bb6e33087412e3061991980f06a9e1ad4"
+          },
+          {
+            "locator": "main#main li [block 37]",
+            "excerpt_sha256": "9f05bd57f93f266c5d2b96f56ce886fe49fd8f66bd31f8511d47601825a08752"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Y04/policy/2027/home_or_online/application_deadline",
+      "university": "york",
+      "entry_year": 2027,
+      "heading": "University of York Postgraduate taught application deadline",
+      "body": "home applicants and online courses. Entry year 2027. Closing date 2027-09-03 (3 September 2027). Some courses can close earlier.",
+      "provenance": {
+        "source_id": "Y04",
+        "title": "Apply for a postgraduate taught course",
+        "fetch_url": "https://www.york.ac.uk/study/postgraduate-taught/apply/",
+        "citation_url": "https://www.york.ac.uk/study/postgraduate-taught/apply/",
+        "observed_at": "2026-12-24T16:09:34.362667Z",
+        "raw_sha256": "74238c7bd3cfeeb0bf978e5c35fb8d7db5ff1d587270a788f2a93c4e1cf08ea7",
+        "content_sha256": "1ccaef3db79b2973215feb0b772d0551bea7f38c47d838395497223b87e86dee",
+        "parser_version": "html-v1",
+        "extractor_version": "rules-v1",
+        "evidence": [
+          {
+            "locator": "main#main p [block 17]",
+            "excerpt_sha256": "dd0066b7d6ff72860471299bdce436817be838b8fb20613aaa6eac61b9ea1d8e"
+          },
+          {
+            "locator": "main#main p [block 20]",
+            "excerpt_sha256": "4f9e33a8d0c8d579d21e76fd2e9befae4a3ed28ef691ab4f7fb5ce531312c319"
+          },
+          {
+            "locator": "main#main li [block 19]",
+            "excerpt_sha256": "c4f9539d2bf2dfe880f585ca3b96119bf58c69b3547d4ef998db4eb6b906d92a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Y04/policy/2027/international/application_deadline",
+      "university": "york",
+      "entry_year": 2027,
+      "heading": "University of York Postgraduate taught application deadline",
+      "body": "international applicants. Entry year 2027. Closing date 2027-08-25 (25 August 2027). Some courses can close earlier. Online courses excluded.",
+      "provenance": {
+        "source_id": "Y04",
+        "title": "Apply for a postgraduate taught course",
+        "fetch_url": "https://www.york.ac.uk/study/postgraduate-taught/apply/",
+        "citation_url": "https://www.york.ac.uk/study/postgraduate-taught/apply/",
+        "observed_at": "2026-12-24T16:09:34.362667Z",
+        "raw_sha256": "74238c7bd3cfeeb0bf978e5c35fb8d7db5ff1d587270a788f2a93c4e1cf08ea7",
+        "content_sha256": "1ccaef3db79b2973215feb0b772d0551bea7f38c47d838395497223b87e86dee",
+        "parser_version": "html-v1",
+        "extractor_version": "rules-v1",
+        "evidence": [
+          {
+            "locator": "main#main p [block 17]",
+            "excerpt_sha256": "dd0066b7d6ff72860471299bdce436817be838b8fb20613aaa6eac61b9ea1d8e"
+          },
+          {
+            "locator": "main#main li [block 18]",
+            "excerpt_sha256": "29682dea729607ecb2ebe0aadd9ce625388225b1c7d5f03a0c3ef08207926d8b"
+          },
+          {
+            "locator": "main#main p [block 20]",
+            "excerpt_sha256": "4f9e33a8d0c8d579d21e76fd2e9befae4a3ed28ef691ab4f7fb5ce531312c319"
+          }
+        ]
+      }
+    }
+  ]
+}

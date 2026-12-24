@@ -1,0 +1,221 @@
+{
+  "format": "phase4-questions-v1",
+  "split": "held_out",
+  "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+  "review": "Agent checked against frozen source-backed facts; independent human review pending.",
+  "questions": [
+    {
+      "id": "H01",
+      "group": "leeds-conversion",
+      "university": "leeds",
+      "category": "exact_amount",
+      "query": "What total tuition applies to 2027 international applicants for Leeds Computer Science with Artificial Intelligence MSc?",
+      "expected": [
+        {
+          "passage_id": "L02/leeds-computer-science-with-ai/2027/international/tuition_fee",
+          "value": "GBP 34,600 total for 2027 international fee status."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "H02",
+      "group": "leeds-conversion",
+      "university": "leeds",
+      "category": "exact_amount",
+      "query": "What is the UK home tuition figure for Leeds Computer Science with Artificial Intelligence in 2027?",
+      "expected": [
+        {
+          "passage_id": "L02/leeds-computer-science-with-ai/2027/home/tuition_fee",
+          "value": "GBP 14,700 total for 2027 UK home fee status."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "H03",
+      "group": "leeds-conversion",
+      "university": "leeds",
+      "category": "comparison",
+      "query": "List the two fees by fee status for Leeds Computer Science with Artificial Intelligence MSc, September 2027.",
+      "expected": [
+        {
+          "passage_id": "L02/leeds-computer-science-with-ai/2027/international/tuition_fee",
+          "value": "GBP 34,600 total for 2027 international fee status."
+        },
+        {
+          "passage_id": "L02/leeds-computer-science-with-ai/2027/home/tuition_fee",
+          "value": "GBP 14,700 total for 2027 UK home fee status."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "H04",
+      "group": "leeds-conversion",
+      "university": "leeds",
+      "category": "direct",
+      "query": "What IELTS overall score is posted for Leeds Computer Science with Artificial Intelligence MSc?",
+      "expected": [
+        {
+          "passage_id": "L02/leeds-computer-science-with-ai/2027/all/english_requirement",
+          "value": "IELTS 6.5 overall, minimum 6.0 in each component, 2027 course."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "H05",
+      "group": "leeds-conversion",
+      "university": "leeds",
+      "category": "paraphrase",
+      "query": "If I have IELTS 6.5 overall but 5.5 in writing, what published section threshold applies to Leeds Computer Science with Artificial Intelligence?",
+      "expected": [
+        {
+          "passage_id": "L02/leeds-computer-science-with-ai/2027/all/english_requirement",
+          "value": "IELTS 6.5 overall, minimum 6.0 in each component, 2027 course."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "H06",
+      "group": "birmingham-ai",
+      "university": "birmingham",
+      "category": "exact_amount",
+      "query": "What is the 2027 international fee for the full-time Birmingham Artificial Intelligence (AI) MSc?",
+      "expected": [
+        {
+          "passage_id": "B02/birmingham-ai/2027/international/tuition_fee",
+          "value": "GBP 36,000 annual for full-time international study, 2027 entry."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "H07",
+      "group": "birmingham-ai",
+      "university": "birmingham",
+      "category": "paraphrase",
+      "query": "How much should an overseas Birmingham Artificial Intelligence MSc student budget per academic year for tuition in 2027?",
+      "expected": [
+        {
+          "passage_id": "B02/birmingham-ai/2027/international/tuition_fee",
+          "value": "GBP 36,000 annual for full-time international study, 2027 entry."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "H08",
+      "group": "birmingham-ai",
+      "university": "birmingham",
+      "category": "direct",
+      "query": "What overall and minimum band scores does the Birmingham Artificial Intelligence MSc publish for IELTS?",
+      "expected": [
+        {
+          "passage_id": "B02/birmingham-ai/undated/all/english_requirement",
+          "value": "IELTS 6.5 overall, minimum 6.0 per band, with no explicit entry year on that requirement."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "H09",
+      "group": "york-ai-llm",
+      "university": "york",
+      "category": "exact_amount",
+      "query": "How much is York Artificial Intelligence with Large Language Models MSc tuition for international students in 2027/28?",
+      "expected": [
+        {
+          "passage_id": "Y03/york-ai-llm/2027/international_incl_eu/tuition_fee",
+          "value": "GBP 33,900 annual, full-time, international including EU, 2027/28 MSc AI with Large Language Models."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "H10",
+      "group": "york-ai-llm",
+      "university": "york",
+      "category": "direct",
+      "query": "What full-time annual rate does the 2027/28 York fee schedule including EU students list for Artificial Intelligence with Large Language Models?",
+      "expected": [
+        {
+          "passage_id": "Y03/york-ai-llm/2027/international_incl_eu/tuition_fee",
+          "value": "GBP 33,900 annual, full-time, international including EU, 2027/28 MSc AI with Large Language Models."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "H11",
+      "group": "cross-held-out",
+      "university": "cross",
+      "category": "comparison",
+      "query": "Compare the 2027 annual overseas tuition for Birmingham Artificial Intelligence MSc and York Artificial Intelligence with Large Language Models MSc.",
+      "expected": [
+        {
+          "passage_id": "B02/birmingham-ai/2027/international/tuition_fee",
+          "value": "GBP 36,000 annual for full-time international study, 2027 entry."
+        },
+        {
+          "passage_id": "Y03/york-ai-llm/2027/international_incl_eu/tuition_fee",
+          "value": "GBP 33,900 annual, full-time, international including EU, 2027/28 MSc AI with Large Language Models."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "H12",
+      "group": "cross-held-out",
+      "university": "cross",
+      "category": "comparison",
+      "query": "Compare the published IELTS thresholds for Leeds Computer Science with Artificial Intelligence and Birmingham Artificial Intelligence MSc.",
+      "expected": [
+        {
+          "passage_id": "L02/leeds-computer-science-with-ai/2027/all/english_requirement",
+          "value": "IELTS 6.5 overall, minimum 6.0 in each component, 2027 course."
+        },
+        {
+          "passage_id": "B02/birmingham-ai/undated/all/english_requirement",
+          "value": "IELTS 6.5 overall, minimum 6.0 per band, with no explicit entry year on that requirement."
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "H13",
+      "group": "leeds-conversion",
+      "university": "leeds",
+      "category": "missing",
+      "query": "Give the September 2027 course-specific deadline for Leeds Computer Science with Artificial Intelligence international applicants.",
+      "expected": [],
+      "unresolved": [
+        "No course-specific application deadline for this programme is indexed."
+      ]
+    },
+    {
+      "id": "H14",
+      "group": "york-ai-llm",
+      "university": "york",
+      "category": "missing",
+      "query": "What IELTS result does York Artificial Intelligence with Large Language Models MSc require?",
+      "expected": [],
+      "unresolved": [
+        "The indexed York LLM evidence is a fee entry only."
+      ]
+    },
+    {
+      "id": "H15",
+      "group": "birmingham-ai",
+      "university": "birmingham",
+      "category": "missing",
+      "query": "What is the 2027 home tuition for Birmingham Artificial Intelligence MSc?",
+      "expected": [],
+      "unresolved": [
+        "The frozen Birmingham Artificial Intelligence MSc fee evidence is for international students."
+      ]
+    }
+  ]
+}

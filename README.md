@@ -82,3 +82,15 @@ uv run --locked python -m university_intelligence.persistence show --mode replay
 ```
 
 Run `uv run --locked alembic check` after upgrading to check for schema drift. Setting `UKHE_TEST_POSTGRES=1` includes the migration, concurrent import and rollback tests. The [Phase 3 learning note](docs/learning/03-evidence-persistence.md) describes the tables, coverage and a replay exercise.
+
+## Search the frozen lexical corpus
+
+Apply migrations, then load the supplied corpus and use the returned `corpus_id` for search.
+
+```sh
+uv run --locked alembic upgrade head
+uv run --locked python -m university_intelligence.retrieval index benchmarks/phase4/corpus.json
+uv run --locked python -m university_intelligence.retrieval search <corpus-id> "York AI tuition" --university york
+```
+
+The search command emits JSON Lines with ranked passages and evidence references. The `freeze` subcommand exports a new snapshot from current live facts. See the [benchmark guide](benchmarks/phase4/README.md) for the development and held-out questions and the reproduction command.
