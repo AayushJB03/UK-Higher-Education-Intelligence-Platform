@@ -22,3 +22,14 @@
 - **Failure and resolution** — some direct web-tool opens and robots reads failed. Search-index evidence is labelled where needed and automated source access remains gated on live origin checks.
 - **Remaining limits** — full package lock and source onboarding checks belong to later phases. No corpus or measured model results exist yet.
 - **Related commit** — `docs: review retrieval research and official university sources`.
+
+
+## 24 December 2026 · Architecture and evaluation
+
+- **Objective** — define how evidence flows through the application and how candidate retrieval systems will be compared.
+- **Changes** — proposed service boundaries, read path, schema and endpoint contracts, plus gold labels, splits, metric definitions and proposed gates.
+- **Reasoning** — typed lookup handles exact facts, and a shared evidence representation enables paired comparison of retrieval stages. Keep a consistent provenance chain as sources are refreshed.
+- **Commands and checks** — reviewed schema relationships and metric denominators against source cases and ran the staged diff and whitespace review.
+- **Results** — agreed within the draft on a relational store, direct rendering path and distinct retrieval baselines. The diagrams and local documentation links receive a final validation pass before the last commit.
+- **Remaining limits** — thresholds need owner review and a measured baseline. Runtime and migrations are Phase 1+ work.
+- **Related commit** — `docs: design evidence architecture and evaluation protocol`.
