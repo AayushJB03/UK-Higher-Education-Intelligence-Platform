@@ -1,7 +1,7 @@
 """Relational source identity and immutable observations."""
 
 import sqlalchemy as sa
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR
 
 metadata = sa.MetaData(
     naming_convention={
@@ -121,4 +121,30 @@ publication = sa.Table(
         ["batch_id", "observed_at"],
         ["source_observation.batch_id", "source_observation.observed_at"],
     ),
+)
+lexical_corpus = sa.Table(
+    "lexical_corpus",
+    metadata,
+    sa.Column("id", sa.String(64), primary_key=True),
+)
+LEXICAL_VECTOR = (
+    "setweight(to_tsvector('pg_catalog.english', heading), 'A') || "
+    "setweight(to_tsvector('pg_catalog.english', body), 'B')"
+)
+lexical_passage = sa.Table(
+    "lexical_passage",
+    metadata,
+    sa.Column("corpus_id", sa.ForeignKey("lexical_corpus.id"), primary_key=True),
+    sa.Column("passage_id", sa.String(160), primary_key=True),
+    sa.Column("university", sa.String(16), nullable=False),
+    sa.Column("entry_year", sa.SmallInteger),
+    sa.Column("heading", sa.Text, nullable=False),
+    sa.Column("body", sa.Text, nullable=False),
+    sa.Column("provenance", JSONB, nullable=False),
+    sa.Column("search_vector", TSVECTOR, sa.Computed(LEXICAL_VECTOR, persisted=True)),
+)
+sa.Index(
+    "ix_lexical_passage_search_vector",
+    lexical_passage.c.search_vector,
+    postgresql_using="gin",
 )

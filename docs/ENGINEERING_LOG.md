@@ -139,3 +139,11 @@
 - **Checks and results** — upgraded local PostgreSQL, verified no Alembic schema drift, imported seven official pages and read 17 facts back through the CLI with source versions and evidence. All 40 local tests passed, including duplicate, out-of-order, concurrent and rollback cases. Ruff, formatting, strict mypy and documentation link checks passed. Reviewed the staged changes.
 - **Limits** — the rules cover seven registered pages and mark outputs as extracted. No ranking or cross-source verification is performed in this phase.
 - **Related commit** — `feat: publish extracted facts transactionally`.
+
+## 24 December 2026 · PostgreSQL lexical baseline
+
+- **Objective** — rank source-backed passages with a reproducible PostgreSQL full-text search baseline.
+- **Changes** — added a frozen corpus format, derived passage renderer, Alembic migration, generated weighted tsvector, GIN index and freeze/index/search commands.
+- **Reasoning** — the index uses approved structured values and provenance while publisher bodies stay outside the database. OR matching over distinct English lexemes gives a permissive baseline. PostgreSQL cover-density ranks the matches with a stable passage-ID tie break.
+- **Checks and results** — all 41 local tests passed with PostgreSQL, including GIN inspection, stemming, ordering, scoped filters, stop-word queries and idempotent indexing. Alembic reported no drift. A live corpus of 17 current facts was indexed and queried. The York smoke query illustrated that an unfiltered OR match can rank Birmingham tuition first.
+- **Related commit** — `feat: add PostgreSQL full-text retrieval baseline`.
