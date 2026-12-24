@@ -179,3 +179,11 @@
 - **Reasoning** — ONNX runs the chosen encoder on CPU without loading a training framework. Artifact hashes, CLS pooling, L2 normalisation and distinct query formatting identify the encoding recipe. The comparison reuses the Phase 4 scorer and excludes held-out questions.
 - **Checks and results** — verified both downloaded model artifacts against the upstream revision. All 52 local tests passed with the real model and PostgreSQL. Applied the migration, observed no schema drift, and indexed and queried all 17 passages through the normal CLI. Reviewed the staged changes.
 - **Related commit** — `feat: add pinned BGE encoder and retrieval comparison runner`.
+
+## 24 December 2026 · Paired dense and lexical results
+
+- **Objective** — measure the quality and cost of exact BGE retrieval against the existing full-text baseline.
+- **Changes** — recorded both runs, a paired comparison, and a dense retrieval learning note.
+- **Reasoning** — running methods in separate processes and fresh databases lets query time, process memory and storage be compared without a shared model session or stale index rows.
+- **Checks and results** — the FTS rerun reproduced every Phase 4 ranked ID. On the 26 scored development questions dense improved recall@5 from 98.7% to 100% and complete evidence@5 from 25 to 26, while retrieving fewer complete sets at depth three. Dense P50/P95 was 81.608/178.989 ms and peak RSS was 283.80 MiB. Independently recomputed metrics, checked the frozen corpus and label hashes, verified the memory and storage records, and confirmed the held-out split stayed unscored.
+- **Related commit** — `docs: report Phase 5 dense versus lexical retrieval`.

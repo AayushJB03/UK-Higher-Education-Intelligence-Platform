@@ -1,5 +1,7 @@
 # Phase 5 dense comparison
 
+See the [comparison report](REPORT.md) for the measured results.
+
 This experiment uses the Phase 4 frozen corpus and development labels as-is. The two methods return the same passage IDs and provenance fields. Each benchmark command runs one method in a fresh process, with one warm-up pass and five measured serial passes by default. Both methods search the entire corpus with top k set to five.
 
 ## Model and storage

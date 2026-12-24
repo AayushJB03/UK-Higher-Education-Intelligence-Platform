@@ -1,0 +1,490 @@
+{
+  "experiment": "phase5-dense-vs-fts-v1",
+  "method": "dense",
+  "code_commit": "b12c0bde0e4176260bcd659b151fbe3e272e5c7e",
+  "started_at": "2026-12-24T17:14:05.101604+00:00",
+  "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+  "passages": 17,
+  "development_sha256": "eab361633bd98992c285311ee520884d2d6aac0d4eae8cfa1b4d1bff3ae8d86d",
+  "model": {
+    "repository": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "encoder_id": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a:fp32-cls-l2-query-prefix-v1",
+    "onnxruntime": "1.32.0",
+    "provider": "CPUExecutionProvider",
+    "precision": "float32",
+    "pooling": "CLS",
+    "normalization": "L2",
+    "threads": 1,
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "max_tokens": 512,
+    "passage_batch_size": 8,
+    "dimensions": 384,
+    "model_sha256": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
+    "tokenizer_sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+  },
+  "model_load_ms": 2589.616,
+  "algorithm": "exact pgvector cosine distance",
+  "configuration": {
+    "filters": null,
+    "top_k": 5,
+    "warmup_passes": 1,
+    "repeats": 5
+  },
+  "environment": {
+    "host": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",
+    "logical_cpus": 20,
+    "python": "3.12.14",
+    "postgres": "PostgreSQL 17.10 (Debian 17.10-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+    "pgvector": "0.8.2"
+  },
+  "storage_bytes": {
+    "lexical_gin_bytes": 24576,
+    "lexical_passage_total_bytes": 106496,
+    "dense_embedding_total_bytes": 90112,
+    "dense_embedding_index_bytes": 16384,
+    "dense_collection_total_bytes": 24576,
+    "dense_collection_index_bytes": 16384,
+    "vector_column_bytes": 26248
+  },
+  "build": {
+    "created": true,
+    "encode_ms": 1477.233,
+    "write_ms": 48.28,
+    "total_ms": 1745.642
+  },
+  "latency_ms": {
+    "samples": 150,
+    "end_to_end": {
+      "p50": 81.608,
+      "p95": 178.989
+    },
+    "embedding": {
+      "p50": 72.423,
+      "p95": 164.05
+    },
+    "sql_and_materialization": {
+      "p50": 8.119,
+      "p95": 28.181
+    }
+  },
+  "memory_bytes": {
+    "process_initial_rss": 72155136,
+    "process_post_model_rss": 254525440,
+    "process_post_index_rss": 269680640,
+    "process_warm_rss": 265551872,
+    "process_peak_rss": 297582592,
+    "postgres_backend_contexts_before": 2186008,
+    "postgres_backend_contexts_after": 2222872
+  },
+  "overall": {
+    "questions": 30,
+    "scored": 26,
+    "unanswerable": 4,
+    "partial": 2,
+    "no_results": 0,
+    "unanswerable_with_results": 4,
+    "metrics": {
+      "hit@1": 0.923077,
+      "recall@1": 0.801282,
+      "precision@1": 0.923077,
+      "complete@1": 0.692308,
+      "hit@3": 1.0,
+      "recall@3": 0.955128,
+      "precision@3": 0.384615,
+      "complete@3": 0.923077,
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "precision@5": 0.253846,
+      "complete@5": 1.0,
+      "mrr@5": 0.961538,
+      "ndcg@5": 0.958143
+    }
+  },
+  "by_category": {
+    "comparison": {
+      "questions": 6,
+      "scored": 6,
+      "unanswerable": 0,
+      "partial": 0,
+      "no_results": 0,
+      "unanswerable_with_results": 0,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 0.472222,
+        "precision@1": 1.0,
+        "complete@1": 0.0,
+        "hit@3": 1.0,
+        "recall@3": 0.805556,
+        "precision@3": 0.555556,
+        "complete@3": 0.666667,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.433333,
+        "complete@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.941644
+      }
+    },
+    "conflicting_premise": {
+      "questions": 1,
+      "scored": 1,
+      "unanswerable": 0,
+      "partial": 0,
+      "no_results": 0,
+      "unanswerable_with_results": 0,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "complete@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "precision@3": 0.333333,
+        "complete@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "complete@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "direct": {
+      "questions": 8,
+      "scored": 8,
+      "unanswerable": 0,
+      "partial": 0,
+      "no_results": 0,
+      "unanswerable_with_results": 0,
+      "metrics": {
+        "hit@1": 0.875,
+        "recall@1": 0.875,
+        "precision@1": 0.875,
+        "complete@1": 0.875,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "precision@3": 0.333333,
+        "complete@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "complete@5": 1.0,
+        "mrr@5": 0.9375,
+        "ndcg@5": 0.953866
+      }
+    },
+    "eligibility_missing": {
+      "questions": 1,
+      "scored": 0,
+      "unanswerable": 1,
+      "partial": 0,
+      "no_results": 0,
+      "unanswerable_with_results": 1,
+      "metrics": {}
+    },
+    "exact_amount": {
+      "questions": 5,
+      "scored": 5,
+      "unanswerable": 0,
+      "partial": 0,
+      "no_results": 0,
+      "unanswerable_with_results": 0,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "complete@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "precision@3": 0.333333,
+        "complete@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "complete@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "missing": {
+      "questions": 2,
+      "scored": 0,
+      "unanswerable": 2,
+      "partial": 0,
+      "no_results": 0,
+      "unanswerable_with_results": 2,
+      "metrics": {}
+    },
+    "paraphrase": {
+      "questions": 4,
+      "scored": 4,
+      "unanswerable": 0,
+      "partial": 0,
+      "no_results": 0,
+      "unanswerable_with_results": 0,
+      "metrics": {
+        "hit@1": 0.75,
+        "recall@1": 0.75,
+        "precision@1": 0.75,
+        "complete@1": 0.75,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "precision@3": 0.333333,
+        "complete@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "complete@5": 1.0,
+        "mrr@5": 0.875,
+        "ndcg@5": 0.907732
+      }
+    },
+    "partial": {
+      "questions": 2,
+      "scored": 2,
+      "unanswerable": 0,
+      "partial": 2,
+      "no_results": 0,
+      "unanswerable_with_results": 0,
+      "metrics": {
+        "hit@1": 1.0,
+        "recall@1": 1.0,
+        "precision@1": 1.0,
+        "complete@1": 1.0,
+        "hit@3": 1.0,
+        "recall@3": 1.0,
+        "precision@3": 0.333333,
+        "complete@3": 1.0,
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "precision@5": 0.2,
+        "complete@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 1.0
+      }
+    },
+    "wrong_year": {
+      "questions": 1,
+      "scored": 0,
+      "unanswerable": 1,
+      "partial": 0,
+      "no_results": 0,
+      "unanswerable_with_results": 1,
+      "metrics": {}
+    }
+  },
+  "ranked_ids": {
+    "D01": [
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/international/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/home/tuition_fee",
+      "Y03/york-ai/2027/international_incl_eu/tuition_fee"
+    ],
+    "D02": [
+      "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/home/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/international/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/home/application_deadline"
+    ],
+    "D03": [
+      "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/home/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/international/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/home/application_deadline"
+    ],
+    "D04": [
+      "L01/leeds-advanced-computer-science-ai/2027/all/english_requirement",
+      "L02/leeds-computer-science-with-ai/2027/all/english_requirement",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/international/tuition_fee"
+    ],
+    "D05": [
+      "L02/leeds-computer-science-with-ai/2027/all/english_requirement",
+      "L01/leeds-advanced-computer-science-ai/2027/all/english_requirement",
+      "B02/birmingham-ai/undated/all/english_requirement",
+      "B01/birmingham-ai-machine-learning/undated/all/english_requirement",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee"
+    ],
+    "D06": [
+      "L01/leeds-advanced-computer-science-ai/2027/all/english_requirement",
+      "L02/leeds-computer-science-with-ai/2027/all/english_requirement",
+      "B02/birmingham-ai/undated/all/english_requirement",
+      "B01/birmingham-ai-machine-learning/undated/all/english_requirement",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee"
+    ],
+    "D07": [
+      "L01/leeds-advanced-computer-science-ai/2027/international/application_deadline",
+      "L01/leeds-advanced-computer-science-ai/2027/home/application_deadline",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/international/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee"
+    ],
+    "D08": [
+      "L01/leeds-advanced-computer-science-ai/2027/international/application_deadline",
+      "L01/leeds-advanced-computer-science-ai/2027/home/application_deadline",
+      "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/international/tuition_fee"
+    ],
+    "D09": [
+      "L01/leeds-advanced-computer-science-ai/2027/international/application_deadline",
+      "L01/leeds-advanced-computer-science-ai/2027/home/application_deadline",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee",
+      "Y04/policy/2027/international/application_deadline"
+    ],
+    "D10": [
+      "L01/leeds-advanced-computer-science-ai/2027/international/application_deadline",
+      "L01/leeds-advanced-computer-science-ai/2027/home/application_deadline",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee",
+      "Y04/policy/2027/international/application_deadline"
+    ],
+    "D11": [
+      "B01/birmingham-ai-machine-learning/2027/international/tuition_fee",
+      "B02/birmingham-ai/2027/international/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/international/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/home/tuition_fee"
+    ],
+    "D12": [
+      "B01/birmingham-ai-machine-learning/2027/international/tuition_fee",
+      "B02/birmingham-ai/2027/international/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/international/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee"
+    ],
+    "D13": [
+      "B01/birmingham-ai-machine-learning/undated/all/english_requirement",
+      "B02/birmingham-ai/undated/all/english_requirement",
+      "B01/birmingham-ai-machine-learning/2027/international/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/all/english_requirement",
+      "L01/leeds-advanced-computer-science-ai/2027/all/english_requirement"
+    ],
+    "D14": [
+      "B01/birmingham-ai-machine-learning/undated/all/english_requirement",
+      "B02/birmingham-ai/undated/all/english_requirement",
+      "B01/birmingham-ai-machine-learning/2027/international/tuition_fee",
+      "B02/birmingham-ai/2027/international/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/all/english_requirement"
+    ],
+    "D15": [
+      "B03/policy/undated/all/application_fee",
+      "B02/birmingham-ai/2027/international/tuition_fee",
+      "B01/birmingham-ai-machine-learning/2027/international/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee"
+    ],
+    "D16": [
+      "B03/policy/undated/all/application_fee",
+      "B01/birmingham-ai-machine-learning/2027/international/tuition_fee",
+      "B02/birmingham-ai/2027/international/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee"
+    ],
+    "D17": [
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/international/tuition_fee",
+      "B01/birmingham-ai-machine-learning/2027/international/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/home/tuition_fee"
+    ],
+    "D18": [
+      "B01/birmingham-ai-machine-learning/undated/all/english_requirement",
+      "B02/birmingham-ai/undated/all/english_requirement",
+      "L01/leeds-advanced-computer-science-ai/2027/all/english_requirement",
+      "L02/leeds-computer-science-with-ai/2027/all/english_requirement",
+      "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee"
+    ],
+    "D19": [
+      "Y03/york-ai/2027/international_incl_eu/tuition_fee",
+      "Y03/york-ai-llm/2027/international_incl_eu/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/international/tuition_fee",
+      "B02/birmingham-ai/2027/international/tuition_fee"
+    ],
+    "D20": [
+      "Y03/york-ai/2027/international_incl_eu/tuition_fee",
+      "Y03/york-ai-llm/2027/international_incl_eu/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/international/tuition_fee",
+      "B02/birmingham-ai/2027/international/tuition_fee"
+    ],
+    "D21": [
+      "Y04/policy/2027/international/application_deadline",
+      "Y04/policy/2027/home_or_online/application_deadline",
+      "Y03/york-ai/2027/international_incl_eu/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/international/application_deadline",
+      "Y03/york-ai-llm/2027/international_incl_eu/tuition_fee"
+    ],
+    "D22": [
+      "Y04/policy/2027/home_or_online/application_deadline",
+      "Y04/policy/2027/international/application_deadline",
+      "L01/leeds-advanced-computer-science-ai/2027/home/application_deadline",
+      "L01/leeds-advanced-computer-science-ai/2027/international/application_deadline",
+      "Y03/york-ai/2027/international_incl_eu/tuition_fee"
+    ],
+    "D23": [
+      "L01/leeds-advanced-computer-science-ai/2027/international/application_deadline",
+      "Y04/policy/2027/international/application_deadline",
+      "L01/leeds-advanced-computer-science-ai/2027/home/application_deadline",
+      "Y04/policy/2027/home_or_online/application_deadline",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee"
+    ],
+    "D24": [
+      "B01/birmingham-ai-machine-learning/2027/international/tuition_fee",
+      "Y03/york-ai-llm/2027/international_incl_eu/tuition_fee",
+      "B02/birmingham-ai/2027/international/tuition_fee",
+      "Y03/york-ai/2027/international_incl_eu/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee"
+    ],
+    "D25": [
+      "Y03/york-ai/2027/international_incl_eu/tuition_fee",
+      "Y03/york-ai-llm/2027/international_incl_eu/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/international/tuition_fee",
+      "B01/birmingham-ai-machine-learning/2027/international/tuition_fee"
+    ],
+    "D26": [
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/international/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/home/tuition_fee",
+      "B01/birmingham-ai-machine-learning/2027/international/tuition_fee"
+    ],
+    "D27": [
+      "B01/birmingham-ai-machine-learning/2027/international/tuition_fee",
+      "B02/birmingham-ai/2027/international/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/home/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee"
+    ],
+    "D28": [
+      "Y03/york-ai/2027/international_incl_eu/tuition_fee",
+      "Y03/york-ai-llm/2027/international_incl_eu/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+      "B01/birmingham-ai-machine-learning/2027/international/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/international/tuition_fee"
+    ],
+    "D29": [
+      "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/international/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/home/tuition_fee",
+      "L02/leeds-computer-science-with-ai/2027/all/english_requirement"
+    ],
+    "D30": [
+      "B03/policy/undated/all/application_fee",
+      "B02/birmingham-ai/2027/international/tuition_fee",
+      "B01/birmingham-ai-machine-learning/2027/international/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee",
+      "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee"
+    ]
+  }
+}
