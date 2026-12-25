@@ -26,9 +26,15 @@ from university_intelligence.retrieval.dense import (
     search_vector,
 )
 from university_intelligence.retrieval.evaluate import Dataset, percentile, summary
-from university_intelligence.retrieval.search import index_corpus, search
+from university_intelligence.retrieval.hybrid import (
+    DEFAULT_CANDIDATE_DEPTH,
+    RRF_CONSTANT,
+    search_hybrid,
+)
+from university_intelligence.retrieval.search import MAX_RESULTS, index_corpus, search
 
-Method = Literal["fts", "dense"]
+Method = Literal["fts", "dense", "rrf"]
+TOP_K = 5
 STORAGE = """
 SELECT pg_relation_size('ix_lexical_passage_search_vector') AS lexical_gin_bytes,
        pg_total_relation_size('lexical_passage') AS lexical_passage_total_bytes,
@@ -66,17 +72,31 @@ def lookup(
     corpus_id: str,
     query: str,
     encoder: Encoder | None,
+    candidate_depth: int | None,
 ) -> tuple[list[str], float, float]:
     start = perf_counter()
     if encoder is None:
         encoded_at = start
-        rows = search(connection, corpus_id, query)
+        rows = search(connection, corpus_id, query, limit=TOP_K)
     else:
         vector = embed_query(encoder, query)
         encoded_at = perf_counter()
-        rows = (
-            search_vector(connection, corpus_id, encoder.id, vector) if vector else []
-        )
+        if candidate_depth is not None:
+            rows = search_hybrid(
+                connection,
+                corpus_id,
+                encoder.id,
+                query,
+                vector,
+                candidate_depth=candidate_depth,
+                limit=TOP_K,
+            )
+        else:
+            rows = (
+                search_vector(connection, corpus_id, encoder.id, vector, limit=TOP_K)
+                if vector is not None
+                else []
+            )
     end = perf_counter()
     return (
         [str(row["passage_id"]) for row in rows],
@@ -101,11 +121,23 @@ def measure(
     model_dir: Path | None,
     commit: str,
     repeats: int,
+    candidate_depth: int | None = None,
 ) -> dict[str, object]:
     if dataset.split != "development":
-        raise ValueError("Phase 5 measures only development questions")
-    if repeats < 1 or (method == "dense" and model_dir is None):
-        raise ValueError("require positive repeats and a model directory for dense")
+        raise ValueError("comparison measures only development questions")
+    if repeats < 1 or (method != "fts" and model_dir is None):
+        raise ValueError(
+            "require positive repeats and a model directory for dense or RRF"
+        )
+    if method == "rrf":
+        if candidate_depth is None:
+            candidate_depth = DEFAULT_CANDIDATE_DEPTH
+        if not TOP_K <= candidate_depth <= MAX_RESULTS:
+            raise ValueError(
+                f"require candidate depth between {TOP_K} and {MAX_RESULTS}"
+            )
+    elif candidate_depth is not None:
+        raise ValueError("candidate depth is only configurable for RRF")
     dataset.check_corpus(corpus)
     started = datetime.now(UTC)
     process = psutil.Process()
@@ -113,7 +145,7 @@ def measure(
     encoder: Encoder | None = None
     model: dict[str, object] = {}
     start = perf_counter()
-    if method == "dense" and model_dir is not None:
+    if method != "fts" and model_dir is not None:
         import onnxruntime
 
         from university_intelligence.retrieval.encoder import (
@@ -165,7 +197,7 @@ def measure(
     after_index = process.memory_info().rss
 
     rankings: dict[str, list[str]] = {}
-    encoding, sql = [], []
+    encoding, retrieval = [], []
     corpus_id = corpus.id
     with engine.connect() as connection:
         postgres = connection.execute(text("SELECT version()")).scalar_one()
@@ -176,20 +208,30 @@ def measure(
         before_backend = backend_allocations(connection)
         for question in dataset.questions:
             rankings[question.id] = lookup(
-                connection, corpus_id, question.query, encoder
+                connection, corpus_id, question.query, encoder, candidate_depth
             )[0]
         for _ in range(repeats):
             for question in dataset.questions:
                 ids, encode_ms, query_ms = lookup(
-                    connection, corpus_id, question.query, encoder
+                    connection, corpus_id, question.query, encoder, candidate_depth
                 )
                 if ids != rankings[question.id]:
                     raise RuntimeError(f"unstable ranking on {question.id}")
                 encoding.append(encode_ms)
-                sql.append(query_ms)
+                retrieval.append(query_ms)
         after_backend = backend_allocations(connection)
+    fusion_configuration = (
+        {"candidate_depth_per_method": candidate_depth, "rrf_constant": RRF_CONSTANT}
+        if method == "rrf"
+        else {}
+    )
+    retrieval_stage = (
+        "sql_materialization_and_fusion"
+        if method == "rrf"
+        else "sql_and_materialization"
+    )
     return {
-        "experiment": "phase5-dense-vs-fts-v1",
+        "experiment": "phase6-rrf-v1" if method == "rrf" else "phase5-dense-vs-fts-v1",
         "method": method,
         "code_commit": commit,
         "started_at": started.isoformat(),
@@ -200,14 +242,17 @@ def measure(
         ).hexdigest(),
         "model": model,
         "model_load_ms": round(model_ms, 3) if model_ms is not None else None,
-        "algorithm": "exact pgvector cosine distance"
-        if encoder
-        else "PostgreSQL ts_rank_cd",
+        "algorithm": {
+            "fts": "PostgreSQL ts_rank_cd",
+            "dense": "exact pgvector cosine distance",
+            "rrf": "reciprocal rank fusion of ts_rank_cd and exact pgvector cosine",
+        }[method],
         "configuration": {
             "filters": None,
-            "top_k": 5,
+            "top_k": TOP_K,
             "warmup_passes": 1,
             "repeats": repeats,
+            **fusion_configuration,
         },
         "environment": {
             "host": platform.platform(),
@@ -220,10 +265,12 @@ def measure(
         "storage_bytes": storage,
         "build": build,
         "latency_ms": {
-            "samples": len(sql),
-            "end_to_end": timing([a + b for a, b in zip(encoding, sql, strict=True)]),
+            "samples": len(retrieval),
+            "end_to_end": timing(
+                [a + b for a, b in zip(encoding, retrieval, strict=True)]
+            ),
             "embedding": timing(encoding) if encoder is not None else None,
-            "sql_and_materialization": timing(sql),
+            retrieval_stage: timing(retrieval),
         },
         "memory_bytes": {
             "process_initial_rss": initial,
@@ -252,10 +299,13 @@ def measure(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("method", choices=("fts", "dense"))
+    parser.add_argument("method", choices=("fts", "dense", "rrf"))
     parser.add_argument("corpus", type=Path)
     parser.add_argument("development", type=Path)
     parser.add_argument("--model-dir", type=Path)
+    parser.add_argument(
+        "--candidate-depth", type=int, help="candidates per method for RRF"
+    )
     parser.add_argument("--commit", required=True)
     parser.add_argument("--repeats", type=int, default=5)
     args = parser.parse_args()
@@ -276,6 +326,7 @@ def main() -> int:
                     model_dir=args.model_dir,
                     commit=args.commit,
                     repeats=args.repeats,
+                    candidate_depth=args.candidate_depth,
                 ),
                 indent=2,
                 ensure_ascii=True,
