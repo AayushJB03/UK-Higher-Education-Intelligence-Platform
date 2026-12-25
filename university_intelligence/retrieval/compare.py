@@ -13,6 +13,7 @@ from time import perf_counter
 from typing import Literal
 
 import psutil
+from pydantic import TypeAdapter
 from sqlalchemy import Connection, Engine, text
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -31,9 +32,12 @@ from university_intelligence.retrieval.hybrid import (
     RRF_CONSTANT,
     search_hybrid,
 )
+from university_intelligence.retrieval.scope import PassageScope
 from university_intelligence.retrieval.search import MAX_RESULTS, index_corpus, search
 
 Method = Literal["fts", "dense", "rrf"]
+ScopeMode = Literal["programme", "audience", "both"]
+SCOPES = TypeAdapter(dict[str, PassageScope])
 TOP_K = 5
 STORAGE = """
 SELECT pg_relation_size('ix_lexical_passage_search_vector') AS lexical_gin_bytes,
@@ -73,11 +77,12 @@ def lookup(
     query: str,
     encoder: Encoder | None,
     candidate_depth: int | None,
+    scope: PassageScope | None,
 ) -> tuple[list[str], float, float]:
     start = perf_counter()
     if encoder is None:
         encoded_at = start
-        rows = search(connection, corpus_id, query, limit=TOP_K)
+        rows = search(connection, corpus_id, query, limit=TOP_K, scope=scope)
     else:
         vector = embed_query(encoder, query)
         encoded_at = perf_counter()
@@ -90,10 +95,13 @@ def lookup(
                 vector,
                 candidate_depth=candidate_depth,
                 limit=TOP_K,
+                scope=scope,
             )
         else:
             rows = (
-                search_vector(connection, corpus_id, encoder.id, vector, limit=TOP_K)
+                search_vector(
+                    connection, corpus_id, encoder.id, vector, limit=TOP_K, scope=scope
+                )
                 if vector is not None
                 else []
             )
@@ -122,6 +130,8 @@ def measure(
     commit: str,
     repeats: int,
     candidate_depth: int | None = None,
+    scopes: dict[str, PassageScope] | None = None,
+    scope_mode: ScopeMode | None = None,
 ) -> dict[str, object]:
     if dataset.split != "development":
         raise ValueError("comparison measures only development questions")
@@ -139,6 +149,30 @@ def measure(
     elif candidate_depth is not None:
         raise ValueError("candidate depth is only configurable for RRF")
     dataset.check_corpus(corpus)
+    if (scopes is None) != (scope_mode is None):
+        raise ValueError("scoped comparison requires scopes and a scope mode")
+    active_scopes: dict[str, PassageScope] = {}
+    filters = None
+    if scopes is not None:
+        if scopes.keys() != {question.id for question in dataset.questions}:
+            raise ValueError("scope annotations must cover exactly the development IDs")
+        active_scopes = {
+            identifier: PassageScope(
+                programmes=scope.programmes if scope_mode != "audience" else (),
+                audiences=scope.audiences if scope_mode != "programme" else (),
+            )
+            for identifier, scope in scopes.items()
+        }
+        filters = {
+            "mode": scope_mode,
+            "annotations_sha256": sha256(SCOPES.dump_json(scopes)).hexdigest(),
+            "programme_questions": sum(
+                bool(scope.programmes) for scope in active_scopes.values()
+            ),
+            "audience_questions": sum(
+                bool(scope.audiences) for scope in active_scopes.values()
+            ),
+        }
     started = datetime.now(UTC)
     process = psutil.Process()
     initial = process.memory_info().rss
@@ -208,12 +242,22 @@ def measure(
         before_backend = backend_allocations(connection)
         for question in dataset.questions:
             rankings[question.id] = lookup(
-                connection, corpus_id, question.query, encoder, candidate_depth
+                connection,
+                corpus_id,
+                question.query,
+                encoder,
+                candidate_depth,
+                active_scopes.get(question.id),
             )[0]
         for _ in range(repeats):
             for question in dataset.questions:
                 ids, encode_ms, query_ms = lookup(
-                    connection, corpus_id, question.query, encoder, candidate_depth
+                    connection,
+                    corpus_id,
+                    question.query,
+                    encoder,
+                    candidate_depth,
+                    active_scopes.get(question.id),
                 )
                 if ids != rankings[question.id]:
                     raise RuntimeError(f"unstable ranking on {question.id}")
@@ -231,7 +275,11 @@ def measure(
         else "sql_and_materialization"
     )
     return {
-        "experiment": "phase6-rrf-v1" if method == "rrf" else "phase5-dense-vs-fts-v1",
+        "experiment": (
+            "phase6-scope-v1"
+            if filters is not None
+            else ("phase6-rrf-v1" if method == "rrf" else "phase5-dense-vs-fts-v1")
+        ),
         "method": method,
         "code_commit": commit,
         "started_at": started.isoformat(),
@@ -248,7 +296,7 @@ def measure(
             "rrf": "reciprocal rank fusion of ts_rank_cd and exact pgvector cosine",
         }[method],
         "configuration": {
-            "filters": None,
+            "filters": filters,
             "top_k": TOP_K,
             "warmup_passes": 1,
             "repeats": repeats,
@@ -308,13 +356,20 @@ def main() -> int:
     )
     parser.add_argument("--commit", required=True)
     parser.add_argument("--repeats", type=int, default=5)
+    parser.add_argument(
+        "--scopes", type=Path, help="explicit scope annotations by question ID"
+    )
+    parser.add_argument("--scope-mode", choices=("programme", "audience", "both"))
     args = parser.parse_args()
     if not re.fullmatch(r"[a-f0-9]{40}", args.commit):
         parser.error("--commit requires the full lowercase SHA")
+    if (args.scopes is None) != (args.scope_mode is None):
+        parser.error("--scopes and --scope-mode must be supplied together")
     engine = None
     try:
         corpus = Corpus.model_validate_json(args.corpus.read_bytes())
         dataset = Dataset.model_validate_json(args.development.read_bytes())
+        scopes = SCOPES.validate_json(args.scopes.read_bytes()) if args.scopes else None
         engine = make_engine(Settings())
         print(
             json.dumps(
@@ -327,6 +382,8 @@ def main() -> int:
                     commit=args.commit,
                     repeats=args.repeats,
                     candidate_depth=args.candidate_depth,
+                    scopes=scopes,
+                    scope_mode=args.scope_mode,
                 ),
                 indent=2,
                 ensure_ascii=True,
