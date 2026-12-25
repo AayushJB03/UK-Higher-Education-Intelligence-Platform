@@ -196,3 +196,11 @@
 - **Failure and resolution** — restored the local Compose database and rebuilt the Windows virtual environment from the lockfile using Python 3.12.14. The locked Windows ONNX Runtime still crashed on import. A Docker Desktop Linux runner with the same lockfile and the pinned model completed the full suite and the benchmark.
 - **Interpretation** — all three RRF depths matched FTS quality and added query latency. Dense retained the best complete evidence count at five. Scope and reranking remain separate experiments.
 - **Related commits** — `feat: fuse lexical and dense passage rankings` and `feat: benchmark RRF candidate depth on development queries`.
+
+## 25 December 2026 · Programme and applicant-audience filtering
+
+- **Objective** — measure programme scope and applicant audience independently and together before reranking.
+- **Changes** — all three retrieval commands accept university-qualified programme targets and explicit audience codes. PostgreSQL applies filters before candidate limits. A separately committed development annotation file supplies the scopes.
+- **Checks and results** — lock, lint, formatting, strict mypy, all 55 tests including PostgreSQL and BGE, and migration drift checks passed. A CLI smoke query returned the exact York MSc AI passage with source provenance. Independently reproduced 360 rankings across the 12 development arms. With combined scope, FTS, dense and RRF each achieved 26/26 complete evidence at five. Dense and RRF reached 26/26 at three, with FTS at 25/26. The held-out set remains unscored.
+- **Limits** — the experiment used supplied scope and left the query, year constraints and labels unchanged. All four wholly unanswerable questions still returned passages. The comparison measured retrieval before reranking or answer validation.
+- **Related commits** — `feat: filter passage retrieval by programme and audience`, `test: freeze explicit scope annotations for development questions` and `feat: compare independent development scope filters`.
