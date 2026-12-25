@@ -15,6 +15,7 @@ from university_intelligence.retrieval.hybrid import (
     DEFAULT_CANDIDATE_DEPTH,
     search_hybrid,
 )
+from university_intelligence.retrieval.rerank import rerank
 from university_intelligence.retrieval.scope import PassageScope
 from university_intelligence.retrieval.search import index_corpus, search
 
@@ -52,6 +53,11 @@ def main() -> int:
         command.add_argument("--entry-year", type=int)
         command.add_argument("--programme", action="append", metavar="UNIVERSITY/KEY")
         command.add_argument("--audience", action="append", choices=tuple(AUDIENCES))
+        command.add_argument(
+            "--reranker-dir",
+            type=Path,
+            help="rescore the returned candidates with MiniLM",
+        )
     args = parser.parse_args()
     engine = None
     try:
@@ -116,6 +122,12 @@ def main() -> int:
                         )
                 else:
                     hits = search(connection, args.corpus, args.query, **scope)
+                if args.reranker_dir is not None:
+                    from university_intelligence.retrieval.cross_encoder import (
+                        MiniLMReranker,
+                    )
+
+                    hits = rerank(MiniLMReranker(args.reranker_dir), args.query, hits)
                 for hit in hits:
                     emit(hit)
         return 0
