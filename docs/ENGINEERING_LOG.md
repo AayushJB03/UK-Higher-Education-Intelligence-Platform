@@ -204,3 +204,11 @@
 - **Checks and results** — lock, lint, formatting, strict mypy, all 55 tests including PostgreSQL and BGE, and migration drift checks passed. A CLI smoke query returned the exact York MSc AI passage with source provenance. Independently reproduced 360 rankings across the 12 development arms. With combined scope, FTS, dense and RRF each achieved 26/26 complete evidence at five. Dense and RRF reached 26/26 at three, with FTS at 25/26. The held-out set remains unscored.
 - **Limits** — the experiment used supplied scope and left the query, year constraints and labels unchanged. All four wholly unanswerable questions still returned passages. The comparison measured retrieval before reranking or answer validation.
 - **Related commits** — `feat: filter passage retrieval by programme and audience`, `test: freeze explicit scope annotations for development questions` and `feat: compare independent development scope filters`.
+
+## 25 December 2026 · Cross-encoder reranking
+
+- **Objective** — measure the quality and latency of reranking the same scoped FTS and dense candidate lists.
+- **Changes** — added a pinned float32 MS MARCO MiniLM-L6-v2 CPU ONNX scorer and an opt-in CLI flag. The scorer uses query and passage pairs and preserves candidate identity and provenance. The benchmark records reranking latency separately.
+- **Checks and results** — all 59 tests passed including real PostgreSQL, BGE and MiniLM inference. Lock, lint, formatting, strict mypy and migration drift checks passed. A scoped reranking CLI smoke query returned the exact York passage. Both development baselines reproduced the prior scoped ranks, and independent checks reproduced 60 reranked lists.
+- **Interpretation** — MiniLM moved York from fourth to third on the three-university FTS comparison, raising complete evidence at three from 25/26 to 26/26. Scoped dense already had 26/26 at three. Warm P95 rose from 1.88 to 84.71 ms for FTS and from 30.76 to 112.96 ms for dense. Held-out questions remain unscored.
+- **Related commits** — `feat: add deterministic candidate reranking`, `feat: add pinned MiniLM cross-encoder inference`, `feat: expose optional cross-encoder reranking in search CLI` and `feat: measure cross-encoder quality and stage latency`.

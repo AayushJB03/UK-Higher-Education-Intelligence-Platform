@@ -3,6 +3,8 @@
 See the [report](REPORT.md) for the comparison and the per-question examples.
 The [scope follow-up](scope/REPORT.md) compares explicit programme and
 applicant-audience filters on the same development set.
+The [reranking follow-up](rerank/REPORT.md) measures MiniLM rescoring against
+both scoped baselines.
 All five runs use the Phase 4 frozen corpus and development labels. They search
 without scope filters and return at most five passages. The baseline arms use
 full-text search and exact BGE cosine search. RRF takes 5, 10 or 17 candidates
