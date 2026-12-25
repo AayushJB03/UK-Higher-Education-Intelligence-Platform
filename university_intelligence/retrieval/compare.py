@@ -32,6 +32,7 @@ from university_intelligence.retrieval.hybrid import (
     RRF_CONSTANT,
     search_hybrid,
 )
+from university_intelligence.retrieval.rerank import PairScorer, rerank
 from university_intelligence.retrieval.scope import PassageScope
 from university_intelligence.retrieval.search import MAX_RESULTS, index_corpus, search
 
@@ -78,7 +79,8 @@ def lookup(
     encoder: Encoder | None,
     candidate_depth: int | None,
     scope: PassageScope | None,
-) -> tuple[list[str], float, float]:
+    reranker: PairScorer | None,
+) -> tuple[list[str], float, float, float]:
     start = perf_counter()
     if encoder is None:
         encoded_at = start
@@ -105,11 +107,15 @@ def lookup(
                 if vector is not None
                 else []
             )
-    end = perf_counter()
+    retrieved_at = perf_counter()
+    if reranker is not None:
+        rows = rerank(reranker, query, rows)
+    end = perf_counter() if reranker is not None else retrieved_at
     return (
         [str(row["passage_id"]) for row in rows],
         (encoded_at - start) * 1000,
-        (end - encoded_at) * 1000,
+        (retrieved_at - encoded_at) * 1000,
+        (end - retrieved_at) * 1000,
     )
 
 
@@ -132,6 +138,7 @@ def measure(
     candidate_depth: int | None = None,
     scopes: dict[str, PassageScope] | None = None,
     scope_mode: ScopeMode | None = None,
+    reranker_dir: Path | None = None,
 ) -> dict[str, object]:
     if dataset.split != "development":
         raise ValueError("comparison measures only development questions")
@@ -212,6 +219,31 @@ def measure(
             "tokenizer_sha256": TOKENIZER_SHA256,
         }
     model_ms = (perf_counter() - start) * 1000 if encoder is not None else None
+    reranker: PairScorer | None = None
+    reranker_model: dict[str, object] | None = None
+    reranker_ms: float | None = None
+    if reranker_dir is not None:
+        import onnxruntime
+
+        from university_intelligence.retrieval import cross_encoder
+
+        start = perf_counter()
+        reranker = cross_encoder.MiniLMReranker(reranker_dir)
+        reranker_ms = round((perf_counter() - start) * 1000, 3)
+        reranker_model = {
+            "repository": cross_encoder.MODEL,
+            "revision": cross_encoder.REVISION,
+            "onnxruntime": onnxruntime.__version__,
+            "provider": "CPUExecutionProvider",
+            "precision": "float32",
+            "threads": 1,
+            "max_tokens": cross_encoder.MAX_TOKENS,
+            "batch_size": cross_encoder.BATCH_SIZE,
+            "model_sha256": cross_encoder.MODEL_SHA256,
+            "tokenizer_sha256": cross_encoder.TOKENIZER_SHA256,
+            "output": "raw relevance logit",
+            "input": "query and passage heading plus body",
+        }
     after_model = process.memory_info().rss
     start = perf_counter()
     if encoder is None:
@@ -231,7 +263,7 @@ def measure(
     after_index = process.memory_info().rss
 
     rankings: dict[str, list[str]] = {}
-    encoding, retrieval = [], []
+    encoding, retrieval, reranking = [], [], []
     corpus_id = corpus.id
     with engine.connect() as connection:
         postgres = connection.execute(text("SELECT version()")).scalar_one()
@@ -248,21 +280,24 @@ def measure(
                 encoder,
                 candidate_depth,
                 active_scopes.get(question.id),
+                reranker,
             )[0]
         for _ in range(repeats):
             for question in dataset.questions:
-                ids, encode_ms, query_ms = lookup(
+                ids, encode_ms, query_ms, rerank_ms = lookup(
                     connection,
                     corpus_id,
                     question.query,
                     encoder,
                     candidate_depth,
                     active_scopes.get(question.id),
+                    reranker,
                 )
                 if ids != rankings[question.id]:
                     raise RuntimeError(f"unstable ranking on {question.id}")
                 encoding.append(encode_ms)
                 retrieval.append(query_ms)
+                reranking.append(rerank_ms)
         after_backend = backend_allocations(connection)
     fusion_configuration = (
         {"candidate_depth_per_method": candidate_depth, "rrf_constant": RRF_CONSTANT}
@@ -274,12 +309,13 @@ def measure(
         if method == "rrf"
         else "sql_and_materialization"
     )
+    experiment = "phase6-rrf-v1" if method == "rrf" else "phase5-dense-vs-fts-v1"
+    if filters is not None:
+        experiment = "phase6-scope-v1"
+    if reranker is not None:
+        experiment = "phase6-cross-encoder-v1"
     return {
-        "experiment": (
-            "phase6-scope-v1"
-            if filters is not None
-            else ("phase6-rrf-v1" if method == "rrf" else "phase5-dense-vs-fts-v1")
-        ),
+        "experiment": experiment,
         "method": method,
         "code_commit": commit,
         "started_at": started.isoformat(),
@@ -290,6 +326,8 @@ def measure(
         ).hexdigest(),
         "model": model,
         "model_load_ms": round(model_ms, 3) if model_ms is not None else None,
+        "reranker": reranker_model,
+        "reranker_load_ms": reranker_ms,
         "algorithm": {
             "fts": "PostgreSQL ts_rank_cd",
             "dense": "exact pgvector cosine distance",
@@ -300,6 +338,7 @@ def measure(
             "top_k": TOP_K,
             "warmup_passes": 1,
             "repeats": repeats,
+            "reranker_candidate_limit": TOP_K if reranker is not None else None,
             **fusion_configuration,
         },
         "environment": {
@@ -315,10 +354,14 @@ def measure(
         "latency_ms": {
             "samples": len(retrieval),
             "end_to_end": timing(
-                [a + b for a, b in zip(encoding, retrieval, strict=True)]
+                [
+                    a + b + c
+                    for a, b, c in zip(encoding, retrieval, reranking, strict=True)
+                ]
             ),
             "embedding": timing(encoding) if encoder is not None else None,
             retrieval_stage: timing(retrieval),
+            "reranking": timing(reranking) if reranker is not None else None,
         },
         "memory_bytes": {
             "process_initial_rss": initial,
@@ -352,6 +395,9 @@ def main() -> int:
     parser.add_argument("development", type=Path)
     parser.add_argument("--model-dir", type=Path)
     parser.add_argument(
+        "--reranker-dir", type=Path, help="optional pinned MiniLM model files"
+    )
+    parser.add_argument(
         "--candidate-depth", type=int, help="candidates per method for RRF"
     )
     parser.add_argument("--commit", required=True)
@@ -384,6 +430,7 @@ def main() -> int:
                     candidate_depth=args.candidate_depth,
                     scopes=scopes,
                     scope_mode=args.scope_mode,
+                    reranker_dir=args.reranker_dir,
                 ),
                 indent=2,
                 ensure_ascii=True,
