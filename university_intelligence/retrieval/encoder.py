@@ -29,6 +29,15 @@ def verified_file(path: Path, expected: str) -> Path:
     return path
 
 
+def cpu_session(weights: Path) -> ort.InferenceSession:
+    options = ort.SessionOptions()
+    options.intra_op_num_threads = 1
+    options.inter_op_num_threads = 1
+    return ort.InferenceSession(
+        str(weights), sess_options=options, providers=["CPUExecutionProvider"]
+    )
+
+
 def normalized_cls(hidden: NDArray[np.float32]) -> list[list[float]]:
     if (
         hidden.ndim != 3
@@ -52,14 +61,7 @@ class BGEEncoder:
         self.tokenizer = Tokenizer.from_file(str(tokenizer))
         self.tokenizer.enable_truncation(max_length=MAX_TOKENS)
         self.tokenizer.enable_padding(pad_id=0, pad_token="[PAD]")
-        options = ort.SessionOptions()
-        options.intra_op_num_threads = 1
-        options.inter_op_num_threads = 1
-        self.session = ort.InferenceSession(
-            str(weights),
-            sess_options=options,
-            providers=["CPUExecutionProvider"],
-        )
+        self.session = cpu_session(weights)
         self.inputs = {entry.name for entry in self.session.get_inputs()}
         if not {"input_ids", "attention_mask"} <= self.inputs <= INPUTS:
             raise ValueError("unexpected BGE ONNX inputs")
