@@ -5,6 +5,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from university_intelligence.persistence.schema import lexical_corpus, lexical_passage
 from university_intelligence.retrieval.corpus import Corpus
+from university_intelligence.retrieval.scope import PassageScope
 
 MAX_QUERY_LENGTH = 500
 MAX_RESULTS = 50
@@ -66,6 +67,7 @@ def search(
     limit: int = 5,
     university: str | None = None,
     entry_year: int | None = None,
+    scope: PassageScope | None = None,
 ) -> list[dict[str, object]]:
     if len(query) > MAX_QUERY_LENGTH:
         raise ValueError(f"query must have at most {MAX_QUERY_LENGTH} characters")
@@ -85,5 +87,10 @@ def search(
     if entry_year is not None:
         clauses.append("AND p.entry_year = :entry_year")
         parameters["entry_year"] = entry_year
+    if scope is not None:
+        predicate, binds = scope.predicate()
+        if predicate:
+            clauses.append(f"AND {predicate}")
+            parameters.update(binds)
     statement = text(SEARCH.format(scope="\n".join(clauses)))
     return [dict(row) for row in connection.execute(statement, parameters).mappings()]

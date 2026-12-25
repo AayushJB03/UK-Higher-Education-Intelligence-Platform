@@ -14,6 +14,9 @@ from university_intelligence.retrieval.dense import (
     search_vector,
     validate_vector,
 )
+from university_intelligence.retrieval.hybrid import search_hybrid
+from university_intelligence.retrieval.scope import PassageScope
+from university_intelligence.retrieval.search import search
 
 CORPUS = Path(__file__).parents[1] / "benchmarks/phase4/corpus.json"
 
@@ -67,6 +70,40 @@ def test_exact_vectors_keep_identity_scope_and_provenance(
 class InvalidEncoder(FixtureEncoder):
     def passages(self, values: Sequence[str]) -> Sequence[Sequence[float]]:
         return [axis(0) for _ in values[:-1]]
+
+
+def test_programme_and_audience_filters_apply_before_each_limit(
+    migrated_database: Engine,
+) -> None:
+    corpus = Corpus.model_validate_json(CORPUS.read_bytes())
+    encoder = FixtureEncoder()
+    index_dense(migrated_database, corpus, encoder)
+    scope = PassageScope(
+        programmes=("york/york-ai", "york/policy"),
+        audiences=("international_incl_eu",),
+    )
+    wrong_scope = PassageScope(programmes=("leeds/york-ai",))
+    expected = "Y03/york-ai/2027/international_incl_eu/tuition_fee"
+    query = "York AI tuition international deadline"
+    with migrated_database.connect() as connection:
+        lexical = search(connection, corpus.id, query, scope=scope, limit=1)
+        dense = search_vector(
+            connection, corpus.id, encoder.id, axis(0), scope=scope, limit=1
+        )
+        hybrid = search_hybrid(
+            connection,
+            corpus.id,
+            encoder.id,
+            query,
+            axis(0),
+            scope=scope,
+            candidate_depth=1,
+            limit=1,
+        )
+        for hits in (lexical, dense, hybrid):
+            assert [hit["passage_id"] for hit in hits] == [expected]
+        assert search(connection, corpus.id, query, scope=wrong_scope) == []
+        assert search(connection, corpus.id, query, scope=scope, entry_year=2028) == []
 
 
 def test_incomplete_embedding_set_is_not_published(migrated_database: Engine) -> None:

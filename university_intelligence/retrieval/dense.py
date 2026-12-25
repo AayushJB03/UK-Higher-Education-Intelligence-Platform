@@ -6,7 +6,7 @@ from math import isfinite
 from time import perf_counter
 from typing import Protocol
 
-from sqlalchemy import Connection, Engine, insert, select
+from sqlalchemy import Connection, Engine, insert, select, text
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from university_intelligence.persistence.schema import (
@@ -16,6 +16,7 @@ from university_intelligence.persistence.schema import (
     lexical_passage,
 )
 from university_intelligence.retrieval.corpus import Corpus
+from university_intelligence.retrieval.scope import PassageScope
 from university_intelligence.retrieval.search import (
     MAX_QUERY_LENGTH,
     MAX_RESULTS,
@@ -113,12 +114,14 @@ def search_vector(
     limit: int = 5,
     university: str | None = None,
     entry_year: int | None = None,
+    scope: PassageScope | None = None,
 ) -> list[dict[str, object]]:
     validate_vector(vector)
     if not 1 <= limit <= MAX_RESULTS:
         raise ValueError(f"limit must be between 1 and {MAX_RESULTS}")
 
-    passage = lexical_passage.c
+    passage_table = lexical_passage.alias("p")
+    passage = passage_table.c
     embedded = dense_embedding.c
     distance = embedded.embedding.cosine_distance(list(vector))
     statement = (
@@ -133,7 +136,7 @@ def search_vector(
         )
         .select_from(
             dense_embedding.join(
-                lexical_passage,
+                passage_table,
                 (embedded.corpus_id == passage.corpus_id)
                 & (embedded.passage_id == passage.passage_id),
             )
@@ -146,6 +149,10 @@ def search_vector(
         statement = statement.where(passage.university == university)
     if entry_year is not None:
         statement = statement.where(passage.entry_year == entry_year)
+    if scope is not None:
+        predicate, binds = scope.predicate()
+        if predicate:
+            statement = statement.where(text(predicate).bindparams(**binds))
     return [dict(row) for row in connection.execute(statement).mappings()]
 
 

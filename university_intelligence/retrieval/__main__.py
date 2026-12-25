@@ -10,11 +10,12 @@ from sqlalchemy.exc import SQLAlchemyError
 from university_intelligence.config import Settings
 from university_intelligence.ingestion.cli import emit
 from university_intelligence.persistence.db import make_engine
-from university_intelligence.retrieval.corpus import Corpus, freeze
+from university_intelligence.retrieval.corpus import AUDIENCES, Corpus, freeze
 from university_intelligence.retrieval.hybrid import (
     DEFAULT_CANDIDATE_DEPTH,
     search_hybrid,
 )
+from university_intelligence.retrieval.scope import PassageScope
 from university_intelligence.retrieval.search import index_corpus, search
 
 
@@ -49,6 +50,8 @@ def main() -> int:
         command.add_argument("--limit", type=int, default=5)
         command.add_argument("--university", choices=("leeds", "birmingham", "york"))
         command.add_argument("--entry-year", type=int)
+        command.add_argument("--programme", action="append", metavar="UNIVERSITY/KEY")
+        command.add_argument("--audience", action="append", choices=tuple(AUDIENCES))
     args = parser.parse_args()
     engine = None
     try:
@@ -74,6 +77,9 @@ def main() -> int:
                 "limit": args.limit,
                 "university": args.university,
                 "entry_year": args.entry_year,
+                "scope": PassageScope(
+                    programmes=args.programme or (), audiences=args.audience or ()
+                ),
             }
             with engine.connect() as connection:
                 if args.command in ("dense-search", "hybrid-search"):

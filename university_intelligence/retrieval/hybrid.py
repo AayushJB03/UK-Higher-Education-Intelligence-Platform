@@ -5,6 +5,7 @@ from collections.abc import Sequence
 from sqlalchemy import Connection
 
 from university_intelligence.retrieval.dense import search_vector
+from university_intelligence.retrieval.scope import PassageScope
 from university_intelligence.retrieval.search import MAX_RESULTS, search
 
 RRF_CONSTANT = 60
@@ -44,6 +45,7 @@ def search_hybrid(
     limit: int = 5,
     university: str | None = None,
     entry_year: int | None = None,
+    scope: PassageScope | None = None,
 ) -> list[dict[str, object]]:
     if not 1 <= limit <= candidate_depth <= MAX_RESULTS:
         raise ValueError(f"require 1 <= limit <= candidate depth <= {MAX_RESULTS}")
@@ -56,6 +58,7 @@ def search_hybrid(
         limit=candidate_depth,
         university=university,
         entry_year=entry_year,
+        scope=scope,
     )
     dense = search_vector(
         connection,
@@ -65,5 +68,6 @@ def search_hybrid(
         limit=candidate_depth,
         university=university,
         entry_year=entry_year,
+        scope=scope,
     )
     return fuse(lexical, dense)[:limit]
