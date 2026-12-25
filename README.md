@@ -107,3 +107,17 @@ uv run --locked --group dense python -m university_intelligence.retrieval dense-
 ```
 
 Use the corpus ID from the index output. The [Phase 5 benchmark guide](benchmarks/phase5/README.md) explains the CPU encoder and how to reproduce the dense and lexical measurements.
+
+## Search with hybrid retrieval
+
+After dense indexing, fuse full-text and exact cosine rankings for the same
+corpus.
+
+```sh
+uv run --locked --group dense python -m university_intelligence.retrieval hybrid-search <corpus-id> "York AI tuition" --model-dir <local-model-dir> --university york
+```
+
+The command retrieves 10 candidates per method by default and accepts
+`--candidate-depth` to change that pool. See the
+[Phase 6 benchmark guide](benchmarks/phase6/README.md) and
+[results](benchmarks/phase6/REPORT.md).

@@ -187,3 +187,12 @@
 - **Reasoning** — running methods in separate processes and fresh databases lets query time, process memory and storage be compared without a shared model session or stale index rows.
 - **Checks and results** — the FTS rerun reproduced every Phase 4 ranked ID. On the 26 scored development questions dense improved recall@5 from 98.7% to 100% and complete evidence@5 from 25 to 26, while retrieving fewer complete sets at depth three. Dense P50/P95 was 81.608/178.989 ms and peak RSS was 283.80 MiB. Independently recomputed metrics, checked the frozen corpus and label hashes, verified the memory and storage records, and confirmed the held-out split stayed unscored.
 - **Related commit** — `docs: report Phase 5 dense versus lexical retrieval`.
+
+## 25 December 2026 · Hybrid retrieval with reciprocal rank fusion
+
+- **Objective** — measure whether fusing full-text and exact dense ranks improves evidence coverage on the frozen development set.
+- **Changes** — added `hybrid-search` and a development-only comparison arm. The fusion retains passage provenance, accepts the same scope in both candidate searches and breaks ties by passage ID. The benchmark holds the RRF constant at 60 and varies equal per-method candidate depth across 5, 10 and 17.
+- **Checks and results** — before implementation, all 52 tests passed including PostgreSQL and real BGE inference, and Alembic reported no drift. Lock, lint, formatting, strict mypy and the frontend build passed. After implementation, all 54 tests passed. A scoped CLI smoke test returned two York 2027 passages with provenance. Both rerun baselines reproduced Phase 5 rankings. Independently reproduced all 90 saved fused rankings. The five development runs used 30 questions each, and the held-out set remains unscored.
+- **Failure and resolution** — restored the local Compose database and rebuilt the Windows virtual environment from the lockfile using Python 3.12.14. The locked Windows ONNX Runtime still crashed on import. A Docker Desktop Linux runner with the same lockfile and the pinned model completed the full suite and the benchmark.
+- **Interpretation** — all three RRF depths matched FTS quality and added query latency. Dense retained the best complete evidence count at five. Scope and reranking remain separate experiments.
+- **Related commits** — `feat: fuse lexical and dense passage rankings` and `feat: benchmark RRF candidate depth on development queries`.
