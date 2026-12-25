@@ -11,6 +11,10 @@ from university_intelligence.config import Settings
 from university_intelligence.ingestion.cli import emit
 from university_intelligence.persistence.db import make_engine
 from university_intelligence.retrieval.corpus import Corpus, freeze
+from university_intelligence.retrieval.hybrid import (
+    DEFAULT_CANDIDATE_DEPTH,
+    search_hybrid,
+)
 from university_intelligence.retrieval.search import index_corpus, search
 
 
@@ -31,8 +35,15 @@ def main() -> int:
     dense_lookup = commands.add_parser(
         "dense-search", help="rank passages by exact cosine"
     )
+    hybrid_lookup = commands.add_parser(
+        "hybrid-search", help="fuse full-text and exact cosine ranks"
+    )
     dense_lookup.add_argument("--model-dir", type=Path, required=True)
-    for command in (lookup, dense_lookup):
+    hybrid_lookup.add_argument("--model-dir", type=Path, required=True)
+    hybrid_lookup.add_argument(
+        "--candidate-depth", type=int, default=DEFAULT_CANDIDATE_DEPTH
+    )
+    for command in (lookup, dense_lookup, hybrid_lookup):
         command.add_argument("corpus")
         command.add_argument("query")
         command.add_argument("--limit", type=int, default=5)
@@ -65,7 +76,7 @@ def main() -> int:
                 "entry_year": args.entry_year,
             }
             with engine.connect() as connection:
-                if args.command == "dense-search":
+                if args.command in ("dense-search", "hybrid-search"):
                     from university_intelligence.retrieval.dense import (
                         embed_query,
                         has_collection,
@@ -79,13 +90,24 @@ def main() -> int:
                             "Index this corpus with the selected encoder first"
                         )
                     vector = embed_query(encoder, args.query)
-                    hits = (
-                        search_vector(
-                            connection, args.corpus, encoder.id, vector, **scope
+                    if args.command == "hybrid-search":
+                        hits = search_hybrid(
+                            connection,
+                            args.corpus,
+                            encoder.id,
+                            args.query,
+                            vector,
+                            candidate_depth=args.candidate_depth,
+                            **scope,
                         )
-                        if vector is not None
-                        else []
-                    )
+                    else:
+                        hits = (
+                            search_vector(
+                                connection, args.corpus, encoder.id, vector, **scope
+                            )
+                            if vector is not None
+                            else []
+                        )
                 else:
                     hits = search(connection, args.corpus, args.query, **scope)
                 for hit in hits:
