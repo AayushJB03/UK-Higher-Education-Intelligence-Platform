@@ -60,3 +60,26 @@ freshness or general semantic entailment.
 
 Previous experiments, with measured quality, latency and resource use, are
 indexed in [the project results overview](../../docs/RESULTS.md).
+
+## Increment 7.3 - Natural-language question resolution
+
+Reproduce with `uv run --locked python -m benchmarks.phase7.question_smoke`.
+The [saved JSON](question-smoke.json) contains five synthetic examples,
+the resolved scope or clarification issues, and the grounded answer where
+applicable. These are functional examples, not development/held-out scores.
+
+| Request | Resolution | Answer |
+| --- | --- | --- |
+| York AI tuition, international including EU, 2027 | resolved | answered |
+| Same York request for 2028 | resolved | abstained: wrong_year |
+| York AI tuition, Indian students, 2027 | clarification | none: applicant category |
+| Leeds MSc AI tuition, 2027 | clarification | none: exact programme |
+| Birmingham application fee, unspecified and undated | resolved | answered |
+
+Thirty new question tests passed, exercising canonical programme titles,
+audience and year boundaries, unsupported/malicious suffixes, the model
+and ranked-candidate gates, and clarification before model invocation.
+The local regression suite excluding the known crashing native ONNX encoder
+test module returned 95 passed, 12 skipped. Full repository Ruff and mypy
+checks passed, including the new smoke runner. No held-out questions were
+scored; no live LLM inference was verified.

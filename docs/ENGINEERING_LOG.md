@@ -260,3 +260,21 @@
 - **Final regression** - 65 passed, 12 skipped with the known crashing native
   ONNX encoder test module excluded. Ruff, formatting and mypy passed across
   all 60 Python source files; git diff --check reported no whitespace errors.
+
+## 30 December 2026 - Natural-language fact-slot resolution
+
+- **Objective** - accept a narrow range of natural-language questions
+  without silently guessing scope, dates or fee status.
+- **Changes** - added full-question grammar and reviewed aliases, typed
+  resolution/clarification results, a QA orchestration boundary and
+  optional CLI --question input, preserving the JSON-request path.
+- **Reasoning** - a deterministic resolver is a reproducible baseline.
+  Nationality alone does not establish fee classification, and month or
+  academic-year ranges exceed the current evidence precision.
+- **Checks** - thirty question tests passed. Five synthetic smoke examples
+  were saved with reproducible outputs. The local regression suite returned
+  95 passed, 12 skipped excluding the native ONNX encoder test module.
+  Ruff lint, format check and strict mypy passed, including the smoke script.
+- **Limits** - single fact, reviewed aliases and constrained word order only;
+  no automatic conversational follow-up, multi-programme comparison,
+  held-out scoring or real LLM evaluation. See the Phase 7 report.

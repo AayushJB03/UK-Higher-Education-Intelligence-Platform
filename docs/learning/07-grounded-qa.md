@@ -120,3 +120,42 @@ Exercise: Add a second valid source with identical fee evidence. Have a mock
 selector choose that source, then try an invented evidence ID and inspect the
 fallback. Next, implement a question-to-slot proposal contract with independently
 confirmed scope so that natural-language users do not have to write JSON.
+
+## Increment 7.3 - Resolve questions before retrieval
+
+Natural-language input is not a database query. The string "MSc AI" may
+identify a named course at one university but be ambiguous at another.
+"Indian student" describes nationality, not fee status; "September 2027"
+contains month specificity that the corpus cannot independently establish.
+Matching tokens to a relevant passage would silently invent these scope facts.
+
+The deterministic parser matches a complete, bounded single-fact grammar.
+Aliases map to a known university, programme and fact type. The programme
+must be exact within the selected university. Audience and year are parsed
+separately; null requires explicitly requesting unspecified/undated source
+evidence. The parser emits either an AnswerRequest or structured
+clarifications, without exposing a raw query to the model. Any resolved
+request travels through the existing evidence gate. Unsupported or ambiguous
+requests never invoke the model.
+
+```mermaid
+flowchart TD
+    Q[Single-fact question] --> R[Bounded grammar and aliases]
+    R -->|Unclear or unsupported| C[Clarification or unsupported response]
+    R -->|Explicit scope| S[Typed fact slot]
+    S --> G[Grounded evidence gate]
+    G --> A[Verified answer or abstention]
+```
+
+With a fixed alias set and 500-character input cap, each parse operates on
+bounded input; the regex includes variable-length matching so it is not
+claimed to be asymptotically linear on arbitrary unbounded text. An alias
+lookup is constant average time; matching programme aliases scans at most
+six programmes. The primary trade-off is high precision within a small
+supported grammar versus reduced recall for arbitrary question phrasing.
+A future model-based semantic resolver may propose slots, but it must
+retain explicit confirmation for ambiguity and unsupported qualifiers.
+
+Exercise: Extend the grammar for a common paraphrase without weakening
+negation or multi-programme rejection. Add a test proving an unsupported
+fee-status claim cannot reach the QA or model stage.

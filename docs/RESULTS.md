@@ -65,3 +65,14 @@ and reproduction instructions remain in the linked benchmark directories:
 
 No student data, secrets, local model binaries or private documents are
 included in the publishable research artifacts.
+
+## Natural-language QA update
+
+Increment 7.3 adds a bounded rule-based single-fact resolver. The
+[question smoke experiment](../benchmarks/phase7/REPORT.md#increment-73---natural-language-question-resolution)
+records two answered requests, one wrong-year abstention and two
+clarifications across five synthetic examples. Thirty new resolver tests
+passed. The latest local regression run was **95 passed, 12 skipped**, with
+the known crashing native ONNX encoder test module excluded. The earlier
+65-test result remains the historical Increment 7.2 run. This does not
+establish open-ended natural-language QA accuracy or live LLM performance.

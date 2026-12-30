@@ -142,7 +142,7 @@ hiding conflicting records elsewhere in the corpus. The snapshot is historical,
 not a live freshness check.
 
 See [Phase 7 learning note](docs/learning/07-grounded-qa.md). Natural-language
-scope resolution, live model verification and answer evaluation remain Phase 7 tasks.
+scope resolution is introduced in Increment 7.3 below; live model verification and answer evaluation remain Phase 7 tasks.
 
 ### Optional local model-assisted evidence selection
 
@@ -165,7 +165,7 @@ original deterministic answer is preserved. No model download is triggered by
 the application. A deployment must ensure the Ollama instance uses local
 models, not remote aliases.
 
-Natural-language scope resolution and live model quality evaluation are not
+Open-ended natural-language scope resolution and live model quality evaluation are not
 part of this increment.
 
 ## Results and reproducibility
@@ -174,3 +174,35 @@ The [research and engineering results overview](docs/RESULTS.md) links all
 benchmark reports and raw runs. The [Phase 7 verification report](benchmarks/phase7/REPORT.md)
 includes the structured QA and controlled model smoke outputs, reproduction
 commands, test counts and known limitations.
+
+## Increment 7.3 - Narrow natural-language question resolution
+
+Ask a single supported fact in ordinary language rather than supplying JSON:
+
+```powershell
+uv run --locked python -m university_intelligence.qa benchmarks/phase4/corpus.json --question "What is the tuition fee for MSc AI at York for international including EU applicants in 2027?"
+```
+
+The resolver supports tuition, application fees, IELTS requirements and
+application deadlines for the three initial universities. It matches an
+allowlisted grammar with an explicit programme (or institutional policy),
+entry year and applicant category. For institutional application fee/deadline
+queries, omitting the programme selects institution-level policy; it does not
+assert that a policy applies to every programme. Use "unspecified" and
+"in undated" when explicitly requesting source evidence without audience or
+year scope. The response includes the resolution and either a grounded answer
+or clarification issues. The optional Ollama selector can be enabled with
+the same CLI flag after successful resolution.
+
+A nationality description alone cannot establish fee status. "International"
+and "international including EU" stay distinct evidence scopes; no equivalence
+is silently inferred. Month-specific intake or academic year ranges require
+clarification because facts encode entry year only. Ambiguous programme names,
+unsupported facts and extra instructions do not produce claims. This is a
+narrow single-fact grammar, not open-ended language understanding.
+
+Reproduce the [question smoke outputs](benchmarks/phase7/question-smoke.json):
+
+```powershell
+uv run --locked python -m benchmarks.phase7.question_smoke
+```
