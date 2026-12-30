@@ -1,0 +1,18 @@
+{
+  "slots": [
+    {
+      "university": "york",
+      "programme": "york-ai",
+      "entry_year": 2027,
+      "audience": "international_incl_eu",
+      "kind": "tuition_fee"
+    },
+    {
+      "university": "york",
+      "programme": "york-ai",
+      "entry_year": 2028,
+      "audience": "international_incl_eu",
+      "kind": "tuition_fee"
+    }
+  ]
+}
