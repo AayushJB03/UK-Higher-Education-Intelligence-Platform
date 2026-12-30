@@ -212,3 +212,51 @@
 - **Checks and results** — all 59 tests passed including real PostgreSQL, BGE and MiniLM inference. Lock, lint, formatting, strict mypy and migration drift checks passed. A scoped reranking CLI smoke query returned the exact York passage. Both development baselines reproduced the prior scoped ranks, and independent checks reproduced 60 reranked lists.
 - **Interpretation** — MiniLM moved York from fourth to third on the three-university FTS comparison, raising complete evidence at three from 25/26 to 26/26. Scoped dense already had 26/26 at three. Warm P95 rose from 1.88 to 84.71 ms for FTS and from 30.76 to 112.96 ms for dense. Held-out questions remain unscored.
 - **Related commits** — `feat: add deterministic candidate reranking`, `feat: add pinned MiniLM cross-encoder inference`, `feat: expose optional cross-encoder reranking in search CLI` and `feat: measure cross-encoder quality and stage latency`.
+
+## 30 December 2026 - Grounded QA structured baseline
+
+- **Objective** - prevent wrong-year, wrong-programme, wrong-audience and
+  unsupported citations from becoming answer claims.
+- **Changes** - added explicit fact-slot and answer contracts, canonical
+  evidence rendering, partial results, typed abstention reasons and
+  conflict detection over the trusted frozen corpus before candidate filtering.
+  Added a CLI, example request and learning note.
+- **Reasoning** - structured answers provide an independent baseline against
+  which a later LLM can be assessed. Null scope is not a wildcard; no
+  unsupported equivalences are inferred.
+- **Checks** - Ruff formatting/lint and strict mypy on the new QA and test
+  files passed. All seven new tests passed. The CLI smoke test answered the
+  frozen York 2027 international fee and abstained for 2028.
+- **Environment** - Docker Desktop Linux engine was not running. Ollama
+  failed to start because its local instance initialization was denied.
+  Native Windows ONNX import crash remains a known issue.
+- **Limitations** - explicit slots only; no model inference or natural-language
+  resolver, no live freshness check, no general semantic conflict resolution.
+  No held-out scoring was performed.
+- **Regression checks** - local pytest excluding the native ONNX encoder module: 51 passed, 12 skipped (including opt-in database/model tests). Full integrated verification is still pending.
+
+## 30 December 2026 - Bounded context and local Ollama adapter
+
+- **Objective** - connect a bounded, validated evidence context to a local
+  model while preserving the structured QA baseline on inference failure.
+- **Changes** - added round-robin whole-record context packing, a loopback
+  HTTP adapter with schema-constrained selection, response bounds, and
+  deterministic validation of citation membership and answerable-slot coverage.
+  Added the optional CLI flags and learning documentation.
+- **Reasoning** - a JSON schema guarantees shape, not factual validity. The
+  model can choose evidence IDs but neither change facts nor create citations.
+  The byte limit is conservative and not a measured token budget. Invalid model
+  responses fall back to the independent structured answer.
+- **Checks** - 14 new model/context tests passed, including controlled HTTP
+  responses, invalid selection, corroboration, timeout, redirect, oversized or
+  incomplete response and extra generated claims. Earlier regression suite
+  passed with 64 passed and 12 skipped before adding the final corroboration
+  test; full repository lint, formatting and strict mypy passed. The model CLI
+  against the unavailable local endpoint returned model_failure and preserved
+  the partial answer (298 context bytes). A separate local tags probe timed out.
+- **Limits** - real-model inference and performance are unverified. The
+  model is an evidence selector only, not a general prose generator.
+  No held-out scoring, no new dependencies or model downloads.
+- **Final regression** - 65 passed, 12 skipped with the known crashing native
+  ONNX encoder test module excluded. Ruff, formatting and mypy passed across
+  all 60 Python source files; git diff --check reported no whitespace errors.

@@ -1,0 +1,82 @@
+{
+  "model_status": "selected",
+  "context_bytes": 298,
+  "answer": {
+    "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+    "status": "partial",
+    "results": [
+      {
+        "slot": {
+          "university": "york",
+          "programme": "york-ai",
+          "entry_year": 2027,
+          "audience": "international_incl_eu",
+          "kind": "tuition_fee"
+        },
+        "status": "answered",
+        "reason": null,
+        "claim": {
+          "heading": "University of York Artificial Intelligence (MSc) tuition fee",
+          "text": "international including EU applicants. Entry year 2027. GBP 33900.00 \u00a333,900.00 per year annual. Full-time study.",
+          "evidence_ids": [
+            "Y03/york-ai/2027/international_incl_eu/tuition_fee"
+          ]
+        },
+        "evidence_ids": [
+          "Y03/york-ai/2027/international_incl_eu/tuition_fee"
+        ]
+      },
+      {
+        "slot": {
+          "university": "york",
+          "programme": "york-ai",
+          "entry_year": 2028,
+          "audience": "international_incl_eu",
+          "kind": "tuition_fee"
+        },
+        "status": "abstained",
+        "reason": "wrong_year",
+        "claim": null,
+        "evidence_ids": []
+      }
+    ],
+    "evidence": [
+      {
+        "id": "Y03/york-ai/2027/international_incl_eu/tuition_fee",
+        "university": "york",
+        "entry_year": 2027,
+        "heading": "University of York Artificial Intelligence (MSc) tuition fee",
+        "body": "international including EU applicants. Entry year 2027. GBP 33900.00 \u00a333,900.00 per year annual. Full-time study.",
+        "provenance": {
+          "source_id": "Y03",
+          "title": "International (including EU) tuition fee rates 2027/28 entry",
+          "fetch_url": "https://www.york.ac.uk/study/postgraduate-taught/fees/international/",
+          "citation_url": "https://www.york.ac.uk/study/postgraduate-taught/fees/international/",
+          "observed_at": "2026-12-24T16:09:32.367405Z",
+          "raw_sha256": "720851fa4cb64a8ed495fd218f376a1d2bac4e315fb08ce7d733c4a0849097a4",
+          "content_sha256": "c15de1b37eb24f71be39971239ccca36b53ffd73771c3ae50f1aa7947cffbffd",
+          "parser_version": "html-v1",
+          "extractor_version": "rules-v1",
+          "evidence": [
+            {
+              "locator": "main#main h1 [block 1]",
+              "excerpt_sha256": "f10663aa962739c4ffd2cac2192bc93c78580b72578646ac9551975ca835d66e"
+            },
+            {
+              "locator": "main#main p [block 2]",
+              "excerpt_sha256": "2ab1d501907043b93242a9ba7f0bded4c57f4d1080ed0593eb72b7845d03a533"
+            },
+            {
+              "locator": "main#main p [block 36]",
+              "excerpt_sha256": "556aec6bd4794a7726797fa1c5f5703bb6e33087412e3061991980f06a9e1ad4"
+            },
+            {
+              "locator": "main#main li [block 37]",
+              "excerpt_sha256": "9f05bd57f93f266c5d2b96f56ce886fe49fd8f66bd31f8511d47601825a08752"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

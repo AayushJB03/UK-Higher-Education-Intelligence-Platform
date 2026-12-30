@@ -1,0 +1,67 @@
+# Research and engineering results
+
+**Status as of 30 December 2026:** phases 0-6 complete; Phase 7 in progress.
+The project uses 25 registered official sources from Leeds, Birmingham and
+York, with seven fact-extraction sources and a frozen 17-passage evidence
+corpus. The retrieval benchmark contains 30 development questions, including
+26 with judged evidence and four wholly unanswerable questions, plus a
+15-question held-out set not yet scored.
+
+## Retrieval experiments
+
+These results are development-only. Accuracy counts refer to the 26
+questions with judged evidence (including two partially answerable questions).
+They measure ranking/evidence coverage, not end-to-end answer correctness.
+
+| Method | Hit@1 | Complete@3 | Complete@5 | Report |
+| --- | ---: | ---: | ---: | --- |
+| PostgreSQL full-text | 22/26 | 25/26 | 25/26 | [Phase 4](../benchmarks/phase4/REPORT.md) |
+| Exact BGE dense | 24/26 | 24/26 | 26/26 | [Phase 5](../benchmarks/phase5/REPORT.md) |
+| Equal-weight RRF (all tested pool depths) | 22/26 | 25/26 | 25/26 | [Phase 6, RRF](../benchmarks/phase6/REPORT.md) |
+| FTS with programme and audience supplied | 26/26 | 25/26 | 26/26 | [Phase 6, scope](../benchmarks/phase6/scope/REPORT.md) |
+| Dense with both scopes supplied | 26/26 | 26/26 | 26/26 | [Phase 6, scope](../benchmarks/phase6/scope/REPORT.md) |
+| RRF with both scopes supplied | 26/26 | 26/26 | 26/26 | [Phase 6, scope](../benchmarks/phase6/scope/REPORT.md) |
+| Scoped FTS + MiniLM reranking | 26/26 | 26/26 | 26/26 | [Phase 6, reranking](../benchmarks/phase6/rerank/REPORT.md) |
+
+Dense retrieval raised unfiltered Hit@1 from 84.6% to 92.3%. RRF did not
+improve aggregate FTS quality at any tested pool depth. Explicit scope filters
+were manually supplied and improved both rankers. MiniLM improved scoped FTS
+complete@3 by one question while increasing warm P95 from 1.88 ms to 84.71 ms
+in the paired reranking experiment. Scoped dense already achieved 26/26 at
+three, at 30.76 ms P95; dense plus MiniLM added latency without measured
+quality gains. All retrieval methods returned candidate evidence for the
+four wholly unanswerable questions, motivating the QA abstention gate.
+The corpus is small and the labels await independent review. Do not
+compare latency across different hardware/runtime configurations without
+consulting the individual protocols.
+
+## Grounded QA
+
+[Phase 7 functional verification report and raw artifacts](../benchmarks/phase7/REPORT.md).
+The deterministic baseline answers a supported 2027 fee slot, abstains for
+2028, and preserves provenance. The optional local model selects evidence
+rather than generating factual prose. Controlled HTTP fixtures demonstrate
+valid selection and deterministic fallback; real model inference is not yet
+verified because the local Ollama endpoint timed out.
+
+65 regression tests passed with 12 skipped and the crashing native ONNX
+encoder test module excluded. The earlier Phase 6 full Linux integration
+suite passed 59 tests, including actual PostgreSQL and pinned model runs.
+These are distinct test runs and must not be added together.
+
+## Artifact index
+
+All raw ranking lists, labels, corpus snapshots, experiment configuration,
+and reproduction instructions remain in the linked benchmark directories:
+
+- [Frozen benchmark and lexical baseline](../benchmarks/phase4/README.md)
+- [Dense retrieval](../benchmarks/phase5/README.md)
+- [Hybrid retrieval](../benchmarks/phase6/README.md)
+- [Scope annotations and evaluation](../benchmarks/phase6/scope/README.md)
+- [Reranker comparison](../benchmarks/phase6/rerank/README.md)
+- [Grounded QA smoke outputs and instructions](../benchmarks/phase7/REPORT.md)
+- [Engineering log](ENGINEERING_LOG.md)
+- [Learning curriculum](LEARNING_CURRICULUM.md) and [Phase 7 note](learning/07-grounded-qa.md)
+
+No student data, secrets, local model binaries or private documents are
+included in the publishable research artifacts.

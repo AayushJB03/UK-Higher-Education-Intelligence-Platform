@@ -120,4 +120,57 @@ uv run --locked --group dense python -m university_intelligence.retrieval hybrid
 The command retrieves 10 candidates per method by default and accepts
 `--candidate-depth` to change that pool. See the
 [Phase 6 benchmark guide](benchmarks/phase6/README.md) and
-[results](benchmarks/phase6/REPORT.md).
+[results](benchmarks/phase6/REPORT.md). See also the [scope experiment](benchmarks/phase6/scope/REPORT.md) and [cross-encoder experiment](benchmarks/phase6/rerank/REPORT.md).
+
+## Grounded QA (Phase 7, structured baseline)
+
+Run the first QA increment against the frozen corpus without PostgreSQL or a
+model server:
+
+```sh
+uv run --locked python -m university_intelligence.qa benchmarks/phase4/corpus.json benchmarks/phase7/example-request.json
+```
+
+The example requests York MSc AI tuition for 2027 and 2028. It returns a
+partial answer: the 2027 claim includes its original fee basis, applicant scope,
+source locator and observation timestamp; the 2028 request abstains.
+The JSON input contains explicit fact slots. A null year or audience matches
+only undated or unspecified evidence, not arbitrary values. The programme key
+`policy` requests an institution-level policy. The optional repeatable
+`--candidate` argument restricts claim evidence to trusted ranked IDs, without
+hiding conflicting records elsewhere in the corpus. The snapshot is historical,
+not a live freshness check.
+
+See [Phase 7 learning note](docs/learning/07-grounded-qa.md). Natural-language
+scope resolution, live model verification and answer evaluation remain Phase 7 tasks.
+
+### Optional local model-assisted evidence selection
+
+Start Ollama locally and use the name of a model already installed on the
+machine (inspect with `ollama list`). Replace the example model name as needed.
+
+```sh
+uv run --locked python -m university_intelligence.qa benchmarks/phase4/corpus.json benchmarks/phase7/example-request.json --ollama-model qwen2.5:3b
+```
+
+The model-assisted output wraps the same grounded answer with `model_status`
+and `context_bytes`. The default context payload is capped at 4096 UTF-8 bytes
+and 20 whole evidence records; `--context-bytes` accepts 64-8192. This is a
+payload-byte limit, not a tokenizer measurement. Only scope-validated records
+are sent to the loopback Ollama chat endpoint. The model selects evidence IDs
+through a JSON schema rather than writing factual claims. Every selected ID
+must occur in the packed context, and each answerable slot must remain supported.
+On model failure, invalid selection, or insufficient context budget, the
+original deterministic answer is preserved. No model download is triggered by
+the application. A deployment must ensure the Ollama instance uses local
+models, not remote aliases.
+
+Natural-language scope resolution and live model quality evaluation are not
+part of this increment.
+
+## Results and reproducibility
+
+The [research and engineering results overview](docs/RESULTS.md) links all
+benchmark reports and raw runs. The [Phase 7 verification report](benchmarks/phase7/REPORT.md)
+includes the structured QA and controlled model smoke outputs, reproduction
+commands, test counts and known limitations.
