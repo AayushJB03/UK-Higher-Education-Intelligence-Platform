@@ -206,3 +206,15 @@ Reproduce the [question smoke outputs](benchmarks/phase7/question-smoke.json):
 ```powershell
 uv run --locked python -m benchmarks.phase7.question_smoke
 ```
+
+### Development QA benchmark
+
+```powershell
+uv run --locked python -m benchmarks.phase7.evaluate_qa
+```
+
+The [Phase 7 report](benchmarks/phase7/REPORT.md) includes the original
+natural-language baseline, gold-scope diagnostic replay, explicit
+abstention tests and exact citation metrics. The original development
+questions exposed zero grammar coverage. Gold-scope replay measures
+answer-gate behaviour, not unrestricted natural-language QA accuracy.

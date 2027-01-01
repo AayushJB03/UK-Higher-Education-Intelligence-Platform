@@ -159,3 +159,41 @@ retain explicit confirmation for ambiguity and unsupported qualifiers.
 Exercise: Extend the grammar for a common paraphrase without weakening
 negation or multi-programme rejection. Add a test proving an unsupported
 fee-status claim cannot reach the QA or model stage.
+
+## Increment 7.4 - Diagnose the whole pipeline
+
+A retrieval benchmark measures whether a relevant record appears among the
+candidates. A question-answering benchmark measures whether the user receives
+the right fact and citation. We ran the original development questions through
+the entire currently available natural-language path. Separately, supplying
+gold scope isolates retrieval and answer rendering; it is an oracle diagnostic,
+not a deployable natural-language result.
+
+The evaluator scores each supported gold unit against canonical heading/body,
+scope and verified provenance, rather than trusting the model or the output's
+status. A true but irrelevant claim can be faithful while still failing answer
+correctness. A canonical claim with a missing citation can be factual but
+unfaithful to its supplied evidence. A missing output is a missed supported
+unit, not a successful abstention. Zero emitted claims means citation precision
+has an empty denominator, not a perfect score.
+
+The 30 original questions exceeded the current parser grammar, and zero of
+the 33 supported units were answered. Supplying known scope and complete
+evidence produced all 33 units. Replaying ranked candidates showed that an
+insufficient candidate list causes a missing unit instead of a guessed claim.
+Five synthetic explicit-slot requests verified correct abstention reasons.
+
+The scoring implementation scans trusted passages per emitted claim: O(C * N)
+for C claims and N passages, excluding serialization and hashing. For this
+small snapshot the scan is intentional; a precomputed mapping keyed by
+scope and canonical value would reduce repeated work. Citation lookups are
+hash-map membership operations. Exact canonical matching cannot assess
+free-form paraphrases or semantic entailment.
+
+Interview question: why is 100% citation precision meaningless when there
+are no emitted claims? Why is measuring exact gold-scope answer rendering
+different from using gold labels to tune a deployed query resolver?
+
+Exercise: try a controlled parser improvement on development data and
+report the change in supported-unit recall alongside unsupported claims.
+Keep the held-out split untouched.

@@ -76,3 +76,16 @@ passed. The latest local regression run was **95 passed, 12 skipped**, with
 the known crashing native ONNX encoder test module excluded. The earlier
 65-test result remains the historical Increment 7.2 run. This does not
 establish open-ended natural-language QA accuracy or live LLM performance.
+
+## Development QA evaluation (1 January 2027)
+
+The [Phase 7.4 experiment](../benchmarks/phase7/REPORT.md#increment-74---development-qa-evaluation-1-january-2027)
+separates raw natural-language question performance from a gold-scope
+diagnostic. Original questions: **0/33 supported units answered**, all
+30 questions unsupported by the current narrow grammar. With gold scopes
+and full evidence: **33/33 supported units** and 26/26 complete supported
+question sets. With gold scopes and saved scoped dense candidates at depth
+3: the same 33/33 units, 33/33 valid citation links. Five explicit synthetic
+abstention cases passed. These diagnostic scores are not natural-language
+QA accuracy. The held-out dataset was not evaluated. Latest regression:
+103 passed, 12 skipped with the native ONNX module excluded.

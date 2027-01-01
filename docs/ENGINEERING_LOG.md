@@ -278,3 +278,21 @@
 - **Limits** - single fact, reviewed aliases and constrained word order only;
   no automatic conversational follow-up, multi-programme comparison,
   held-out scoring or real LLM evaluation. See the Phase 7 report.
+
+## 1 January 2027 - Development QA evaluation
+
+- **Objective** - separate question resolution failures, retrieval misses,
+  canonical answer correctness and evidence citation validity.
+- **Changes** - added exact canonical fact scorer and development-only
+  evaluation runner, replay of eight saved rankers at two depths, per-item
+  and grouped results, five independent synthetic abstention cases,
+  reproducible hash-linked output and eight evaluator tests.
+- **Results** - natural original questions: 30 unsupported, 0/33 supported
+  units answered. Gold-scope all-evidence diagnostic: 33/33; scoped dense
+  and scoped RRF at depth 3 also recover 33/33. All emitted diagnostic
+  citations valid. Five correct-reason synthetic abstentions.
+- **Checks** - 103 regression tests passed, 12 skipped, native Windows
+  ONNX module excluded; lint and strict mypy passed, smoke artifact saved.
+- **Limits** - gold scope is derived from gold IDs. Undefined citation
+  metrics when no claims emitted. No held-out score or live inference
+  results. Parser coverage is the next priority.

@@ -83,3 +83,77 @@ The local regression suite excluding the known crashing native ONNX encoder
 test module returned 95 passed, 12 skipped. Full repository Ruff and mypy
 checks passed, including the new smoke runner. No held-out questions were
 scored; no live LLM inference was verified.
+
+## Increment 7.4 - Development QA evaluation (1 January 2027)
+
+Reproduce the development-only evaluation from the repository root:
+
+```powershell
+uv run --locked python -m benchmarks.phase7.evaluate_qa
+```
+
+[Raw run and per-question outputs](development-qa-run.json).
+The runner validates the corpus hash, development dataset hash, ranking
+artifact question IDs and evidence IDs before replay. The run records the
+source and ranking file hashes, configuration, per-question results and
+category/university slices. It does not read the held-out dataset.
+
+### End-to-end natural-language baseline
+
+The existing narrow grammar returned **unsupported for all 30 original
+development questions**. It answered **0/33 supported units** across the 26
+answerable/partially answerable questions and completed 0/26 supported
+question sets. Strict accuracy on the 24 fully answerable questions was 0/24.
+No claims were emitted for any of the four wholly unanswerable questions,
+but this is not a measured correct-reason abstention rate. Citation precision,
+coverage, faithfulness and unsupported-claim rate are undefined because
+there were no emitted claims. This result reveals a parser coverage problem,
+not poor retrieval.
+
+### Gold-scope answer-gate diagnostic
+
+For the 26 questions with judged evidence, derive exact requested slots from
+their gold passage IDs. Feed those known slots to the answer gate, either
+with the full frozen corpus or with saved candidate IDs at depths 3 and 5.
+This deliberately uses labels and cannot be described as end-to-end QA.
+It excludes unresolved units (two partially answerable questions and four
+wholly unanswerable questions) rather than pretending to resolve them.
+
+| Ranker (replayed candidates) | Correct supported units @3 | @5 | Complete supported question sets @3 | @5 |
+| --- | ---: | ---: | ---: | ---: |
+| Full corpus with gold slots | 33/33 | 33/33 | 26/26 | 26/26 |
+| Unfiltered FTS | 32/33 | 32/33 | 25/26 | 25/26 |
+| Unfiltered dense | 30/33 | 33/33 | 24/26 | 26/26 |
+| Unfiltered RRF | 32/33 | 32/33 | 25/26 | 25/26 |
+| Scoped FTS | 32/33 | 33/33 | 25/26 | 26/26 |
+| Scoped dense | 33/33 | 33/33 | 26/26 | 26/26 |
+| Scoped RRF | 33/33 | 33/33 | 26/26 | 26/26 |
+| Scoped FTS + MiniLM | 33/33 | 33/33 | 26/26 | 26/26 |
+| Scoped dense + MiniLM | 33/33 | 33/33 | 26/26 | 26/26 |
+
+All emitted claim-to-citation links were valid in these diagnostic arms.
+Exact canonical faithfulness and citation coverage were 100% of emitted
+claims (30-33 per arm), with zero unsupported or irrelevant claims.
+Missing units were withheld, not guessed. Strict fully answerable item
+accuracy ranged from 22/24 (unfiltered dense at 3) to 24/24 (complete
+evidence). D17 and D24 accounted for the three missing units in dense
+at depth 3. These are exact canonical-text and scope checks, not a
+general semantic entailment or free-form hallucination benchmark.
+
+### Explicit abstention stress tests
+
+Five separately defined synthetic structured requests produced the expected
+reason and no claim: wrong year, audience mismatch, missing fact, missing
+ranked candidate, and contradictory evidence (synthetic second source).
+Correct-reason abstention was **5/5** in this small stress set.
+This is separate from original natural-language test accuracy.
+
+### Verification and next work
+
+Eight new evaluator tests passed. Regression verification: **103 passed,
+12 skipped**, excluding the known crashing native ONNX encoder module.
+Ruff and strict mypy passed, including the benchmark runner.
+No live LLM, retrieval runtime or held-out score was measured.
+The next priority is to improve natural-language scope resolution and
+measure the development improvement against this frozen baseline without
+weakening ambiguity or unsupported-fact safeguards.
