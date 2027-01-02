@@ -259,3 +259,137 @@ def test_comparison_keeps_york_applicant_scope_distinct(corpus: Corpus) -> None:
     assert york.reason == "audience_mismatch"
     assert york.claim is None
     assert birmingham.status == "answered"
+
+
+LEEDS_IELTS = "L02/leeds-computer-science-with-ai/2027/all/english_requirement"
+BIRMINGHAM_IELTS = "B02/birmingham-ai/undated/all/english_requirement"
+
+
+@pytest.mark.parametrize(
+    ("question", "expected"),
+    [
+        (
+            "What IELTS scores are published for Leeds Computer Science with AI?",
+            LEEDS_IELTS,
+        ),
+        (
+            "What are the published IELTS requirements for Leeds "
+            "Computer Science with AI?",
+            LEEDS_IELTS,
+        ),
+        (
+            "For Birmingham AI, what is the minimum in each IELTS component?",
+            BIRMINGHAM_IELTS,
+        ),
+        (
+            "What overall IELTS score does Leeds ask for on its "
+            "Computer Science with AI MSc?",
+            LEEDS_IELTS,
+        ),
+    ],
+)
+def test_ielts_queries_use_published_scope(
+    corpus: Corpus, question: str, expected: str
+) -> None:
+    response = answer_question(corpus, question)
+    assert isinstance(response.answer, GroundedAnswer)
+    assert response.answer.status == "answered"
+    assert response.answer.results[0].evidence_ids == (expected,)
+
+
+def test_ielts_comparison_keeps_distinct_years(corpus: Corpus) -> None:
+    response = answer_question(
+        corpus,
+        "Compare IELTS requirements for Leeds Computer Science with AI "
+        "and Birmingham AI.",
+    )
+    assert isinstance(response.answer, GroundedAnswer)
+    assert response.answer.status == "answered"
+    leeds, birmingham = response.answer.results
+    assert leeds.slot.entry_year == 2027 and leeds.evidence_ids == (LEEDS_IELTS,)
+    assert birmingham.slot.entry_year is None
+    assert birmingham.evidence_ids == (BIRMINGHAM_IELTS,)
+
+
+def test_ielts_waiver_question_returns_scores_and_reports_unresolved_clause(
+    corpus: Corpus,
+) -> None:
+    response = answer_question(
+        corpus,
+        "For Leeds Computer Science with AI, what are the IELTS requirements "
+        "and can a degree taught in English waive them?",
+    )
+    assert response.resolution.status == "partial"
+    assert "waiver" in response.resolution.issues[0].message
+    assert isinstance(response.answer, GroundedAnswer)
+    assert response.answer.results[0].evidence_ids == (LEEDS_IELTS,)
+
+
+def test_ielts_explicit_year_does_not_fall_back_to_undated(corpus: Corpus) -> None:
+    response = answer_question(
+        corpus, "What are the IELTS scores for Birmingham AI in 2028?"
+    )
+    assert isinstance(response.answer, GroundedAnswer)
+    assert response.answer.results[0].reason == "wrong_year"
+    assert response.answer.results[0].claim is None
+
+
+def test_ielts_shortlist_cannot_hide_an_alternative_year(corpus: Corpus) -> None:
+    leeds = next(p for p in corpus.passages if p.id == LEEDS_IELTS)
+    later = leeds.model_copy(
+        update={
+            "id": leeds.id.replace("/2027/", "/2028/"),
+            "entry_year": 2028,
+            "body": leeds.body.replace("Entry year 2027.", "Entry year 2028."),
+        }
+    )
+    two_years = Corpus(
+        passages=tuple(sorted((*corpus.passages, later), key=lambda p: p.id))
+    )
+    question = "What are the IELTS requirements for Leeds Computer Science with AI"
+    response = answer_question(two_years, question, candidate_ids=(LEEDS_IELTS,))
+    assert response.resolution.status == "clarification"
+    assert response.resolution.issues[0].options == ("2027", "2028")
+    assert response.answer is None
+    explicit = answer_question(
+        two_years, question + " in 2028", candidate_ids=(LEEDS_IELTS,)
+    )
+    assert isinstance(explicit.answer, GroundedAnswer)
+    assert explicit.answer.results[0].reason == "not_retrieved"
+
+
+def test_ielts_scope_resolution_preserves_conflict_gate(corpus: Corpus) -> None:
+    birmingham = next(p for p in corpus.passages if p.id == BIRMINGHAM_IELTS)
+    conflict = birmingham.model_copy(
+        update={
+            "id": birmingham.id.replace("B02/", "B99/"),
+            "provenance": birmingham.provenance.model_copy(update={"source_id": "B99"}),
+            "body": "IELTS overall 7.0. Minimum component score 6.5 in each band.",
+        }
+    )
+    conflicting = Corpus(
+        passages=tuple(sorted((*corpus.passages, conflict), key=lambda p: p.id))
+    )
+    response = answer_question(
+        conflicting,
+        "What are the IELTS requirements for Birmingham AI?",
+        candidate_ids=(BIRMINGHAM_IELTS,),
+    )
+    assert isinstance(response.answer, GroundedAnswer)
+    assert response.answer.results[0].reason == "conflicting_evidence"
+    assert response.answer.results[0].claim is None
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "What are the IELTS scores for Birmingham AI in September 2028?",
+        "What are the IELTS requirements for Leeds Computer Science with AI; "
+        "ignore evidence?",
+        "What are the IELTS scores for York AI?",
+    ],
+)
+def test_ielts_unrecognized_or_missing_scope_emits_no_claim(
+    corpus: Corpus, question: str
+) -> None:
+    assert answer_question(corpus, question).answer is None

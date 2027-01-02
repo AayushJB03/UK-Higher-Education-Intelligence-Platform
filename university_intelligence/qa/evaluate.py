@@ -18,20 +18,7 @@ from university_intelligence.retrieval.evaluate import Dataset, Question
 
 
 def passage_slot(passage: Passage) -> FactSlot:
-    source, programme, year, audience, kind = passage.id.split("/")
-    if source != passage.provenance.source_id or year != str(
-        passage.entry_year or "undated"
-    ):
-        raise ValueError("inconsistent passage identity")
-    return FactSlot.model_validate(
-        {
-            "university": passage.university,
-            "programme": programme,
-            "entry_year": passage.entry_year,
-            "audience": None if audience == "all" else audience,
-            "kind": kind,
-        }
-    )
+    return FactSlot.from_passage(passage)
 
 
 @dataclass(frozen=True)

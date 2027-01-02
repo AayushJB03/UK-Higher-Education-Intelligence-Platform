@@ -6,7 +6,7 @@ from typing import Literal
 from university_intelligence.ingestion.registry import University
 from university_intelligence.persistence.facts import Audience
 from university_intelligence.qa.grounded import AnswerRequest, FactKind, FactSlot
-from university_intelligence.retrieval.corpus import TITLES, Model
+from university_intelligence.retrieval.corpus import TITLES, Corpus, Model
 
 MAX_QUESTION_LENGTH = 500
 
@@ -134,6 +134,28 @@ TUITION_RATE_COMPARISON = re.compile(
     r" (?:total )?tuition(?: fees?)?"
 )
 TARGET_SEPARATOR = re.compile(rf"(?:, and |, | and )(?=(?:{UNIVERSITY})(?:['’]s)? )")
+IELTS_FOR_PROGRAMME = re.compile(
+    r"what (?:(?:are the )?(?:published )?ielts (?:scores|requirements)"
+    r"|ielts (?:scores|requirements) are published) "
+    r"for (?P<target>.+)"
+)
+IELTS_LISTED = re.compile(
+    r"what (?:overall ielts (?:score|result)|ielts (?:scores|requirements)) "
+    rf"does {UNIVERSITY_GROUP} (?:list for|ask for(?: on)?) (?:its )?(?P<programme>.+)"
+)
+IELTS_BAND = re.compile(
+    r"(?:what is the (?:lowest acceptable individual ielts band|minimum ielts band) "
+    r"for (?:the )?(?P<target>.+)|for (?:the )?(?P<front_target>.+?), "
+    r"what is the (?:floor|minimum) in each ielts (?:skill|band|component))"
+)
+IELTS_WITH_WAIVER = re.compile(
+    r"(?:on|for) (?:the )?(?P<target>.+?), what are the ielts (?:scores|requirements) "
+    r"and can a degree taught in english waive them"
+)
+IELTS_COMPARISON = re.compile(
+    r"compare ielts (?:overall and component requirements|scores|requirements) "
+    r"for (?P<targets>.+)"
+)
 
 
 class Clarification(Model):
@@ -143,12 +165,13 @@ class Clarification(Model):
 
 
 class Resolution(Model):
-    status: Literal["resolved", "clarification", "unsupported"]
+    status: Literal["resolved", "partial", "clarification", "unsupported"]
     request: AnswerRequest | None = None
     issues: tuple[Clarification, ...] = ()
 
 
 def _normalise_programme(value: str) -> str:
+    value = re.sub(r" master['’]s$", "", value)
     value = re.sub(r"[()]", " ", value)
     value = re.sub(r"\bmsc\b", " ", value)
     return " ".join(value.split())
@@ -189,7 +212,10 @@ def _resolved(slots: tuple[FactSlot, ...]) -> Resolution:
 
 
 def _programme_slot(
-    target: tuple[University, str], year: int, audience: Audience | None, kind: FactKind
+    target: tuple[University, str],
+    year: int | None,
+    audience: Audience | None,
+    kind: FactKind,
 ) -> FactSlot:
     university, programme = target
     return FactSlot(
@@ -282,20 +308,107 @@ def _resolve_alternate(question: str) -> Resolution | None:
     return None
 
 
-def resolve(question: str) -> Resolution:
-    """Resolve only recognized, fully scoped questions; never infer from evidence."""
+def _resolve_ielts(question: str, corpus: Corpus | None) -> Resolution | None:
+    year_match = YEAR.search(question)
+    year: int | None = None
+    phrasing = question
+    if year_match is not None:
+        value = year_match["year"]
+        year = int(value) if value.isdecimal() else None
+        phrasing = question[: year_match.start()]
+
+    waiver = IELTS_WITH_WAIVER.fullmatch(phrasing)
+    if comparison := IELTS_COMPARISON.fullmatch(phrasing):
+        phrases = TARGET_SEPARATOR.split(comparison["targets"])
+        if not 2 <= len(phrases) <= 10:
+            return None
+    elif listed := IELTS_LISTED.fullmatch(phrasing):
+        phrases = [f"{listed['university']} {listed['programme']}"]
+    elif single := waiver or IELTS_FOR_PROGRAMME.fullmatch(phrasing):
+        phrases = [single["target"]]
+    elif band := IELTS_BAND.fullmatch(phrasing):
+        phrases = [band["target"] or band["front_target"]]
+    else:
+        return None
+
+    slots: list[FactSlot] = []
+    for phrase in phrases:
+        if (target := _target(phrase)) is None:
+            return None
+        if year_match is None:
+            years = _published_ielts_years(corpus, target)
+            if len(years) != 1:
+                return Resolution(
+                    status="clarification",
+                    issues=(
+                        Clarification(
+                            field="entry_year",
+                            message=f"Specify the entry year for {TITLES[target[1]]} "
+                            "or request undated evidence.",
+                            options=tuple(
+                                sorted(
+                                    str(y) if y is not None else "undated"
+                                    for y in years
+                                )
+                            ),
+                        ),
+                    ),
+                )
+            year = years.pop()
+        slots.append(_programme_slot(target, year, None, "english_requirement"))
+
+    if len(set(slots)) != len(slots):
+        return None
+    if waiver is not None:
+        return Resolution(
+            status="partial",
+            request=AnswerRequest(slots=tuple(slots)),
+            issues=(
+                Clarification(
+                    field="question",
+                    message="The IELTS scores do not establish a waiver "
+                    "for a degree taught in English.",
+                ),
+            ),
+        )
+    return _resolved(tuple(slots))
+
+
+def _published_ielts_years(
+    corpus: Corpus | None, target: tuple[University, str]
+) -> set[int | None]:
+    if corpus is None:
+        return set()
+    university, programme = target
+    slots = (
+        FactSlot.from_passage(p) for p in corpus.passages if p.university == university
+    )
+    return {
+        slot.entry_year
+        for slot in slots
+        if slot.programme == programme
+        and slot.kind == "english_requirement"
+        and slot.audience is None
+    }
+
+
+def resolve(question: str, *, corpus: Corpus | None = None) -> Resolution:
+    """Resolve facts using a unique published scope for yearless IELTS questions."""
     if not 1 <= len(question) <= MAX_QUESTION_LENGTH:
         return _unsupported("Question must contain 1-500 characters.")
     if any(ord(c) < 32 for c in question):
         return _unsupported("Use a single-line question.")
     normalized = " ".join(re.sub(r"[?.]$", "", question.casefold().strip()).split())
+    ielts = _resolve_ielts(normalized, corpus)
+    if ielts is not None:
+        return ielts
     alternate = _resolve_alternate(normalized)
     if alternate is not None:
         return alternate
     match = QUESTION.fullmatch(normalized)
     if match is None:
         return _unsupported(
-            "Use a supported, explicitly scoped fact or tuition comparison."
+            "Use a supported fact, tuition comparison or IELTS comparison."
         )
     university = UNIVERSITY_ALIASES[match["university"]]
     kind = FACT_ALIASES[match["fact"]]

@@ -20,6 +20,19 @@ class FactSlot(Model):
     audience: Audience | None
     kind: FactKind
 
+    @classmethod
+    def from_passage(cls, passage: Passage) -> "FactSlot":
+        _, programme, _, audience, kind = _identity(passage)
+        return cls.model_validate(
+            {
+                "university": passage.university,
+                "programme": programme,
+                "entry_year": passage.entry_year,
+                "audience": None if audience == "all" else audience,
+                "kind": kind,
+            }
+        )
+
 
 class AnswerRequest(Model):
     slots: Annotated[tuple[FactSlot, ...], Field(min_length=1, max_length=10)]

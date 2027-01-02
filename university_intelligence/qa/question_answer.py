@@ -24,7 +24,7 @@ def answer_question(
     candidate_ids: tuple[str, ...] | None = None,
     max_context_bytes: int = DEFAULT_CONTEXT_BYTES,
 ) -> QuestionAnswer:
-    resolution = resolve(question)
+    resolution = resolve(question, corpus=corpus)
     if resolution.request is None:
         return QuestionAnswer(resolution=resolution)
     if selector is None:
