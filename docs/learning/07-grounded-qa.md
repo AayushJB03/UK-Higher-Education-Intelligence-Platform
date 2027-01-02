@@ -197,3 +197,12 @@ different from using gold labels to tune a deployed query resolver?
 Exercise: try a controlled parser improvement on development data and
 report the change in supported-unit recall alongside unsupported claims.
 Keep the held-out split untouched.
+
+## Phase 7 closeout
+
+The final adapter also supplies an evidence-ID enum in the model's response
+schema. Application-side validation still checks membership and coverage for
+every answered slot. The [closeout report](../../benchmarks/phase7/REPORT.md#phase-7-closeout)
+shows how those checks behave with a live model, a synthetic instruction at
+the prompt boundary, and a missing model. The unfiltered ranking replay uses
+the original question text to resolve scope before applying saved candidates.

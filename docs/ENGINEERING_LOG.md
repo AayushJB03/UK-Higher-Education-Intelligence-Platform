@@ -296,3 +296,41 @@
 - **Limits** - gold scope is derived from gold IDs. Undefined citation
   metrics when no claims emitted. No held-out score or live inference
   results. Parser coverage is the next priority.
+
+## 2 January 2027 - Expanded natural-language question coverage
+
+- **Changes** — extended the resolver with additional tuition, billing basis,
+  deadline and policy question forms. Tuition comparisons request separate
+  evidence slots for each programme or fee rate and retain the existing
+  evidence checks for each slot.
+- **Results** — 11/33 correct supported units and 9/26 complete supported
+  question sets, with 11/11 valid citation links. The new development artifact
+  records per-question results. The held-out set remains unscored.
+- **Checks** — 121 tests passed and 13 skipped on Linux. The new cases cover
+  multi-programme evidence, applicant scope, repeated or unknown programmes,
+  ambiguous dates, and unrecognized instructions.
+
+## 2 January 2027 - Published IELTS requirements
+
+- **Changes** — added overall and component score queries, IELTS comparisons,
+  and a response that flags the waiver clause while citing published scores.
+- **Scope** — yearless questions use a unique applicant-unspecified published
+  scope per programme. Ambiguous years require clarification, and the normal
+  evidence gate still handles conflicting or unretrieved evidence.
+- **Results** — 18/33 supported units and 15/26 complete supported question
+  sets with 18/18 valid citation links on the frozen development benchmark.
+  Four wholly unanswerable questions emitted zero claims. The held-out set
+  remains unscored.
+
+## 2 January 2027 - Phase 7 closeout
+
+- **Changes** — restricted the Ollama response schema to the packed evidence
+  IDs and rejected unsolicited tool calls. Added replay of unfiltered rankings
+  through the natural-language answer path and verification of wrong claims,
+  unsupported citations, synthetic instructions and model failure.
+- **Results** — the live Ollama CPU run preserved the deterministic answer in
+  all four cases. In development replay, all three rankers retained 18/33
+  supported units at five candidates. Dense retained 17/33 at three.
+- **Checks** — 135 local tests passed and 13 optional tests were skipped. The
+  saved gold-scope and abstention results reproduced. Phase 13 retains the
+  held-out questions and release evaluation.

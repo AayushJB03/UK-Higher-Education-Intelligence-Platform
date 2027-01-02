@@ -114,6 +114,28 @@ def test_rank_hash_and_ids_checked(corpus: Corpus, dataset: Dataset) -> None:
         ranking.model_copy(update={"ranked_ids": wrong}).verify(corpus, dataset)
 
 
+def test_natural_replay_filters_claims_without_supplying_gold_scope(
+    corpus: Corpus, dataset: Dataset
+) -> None:
+    ranking = RankingArtifact.model_validate_json(
+        (HERE / "phase6/fts-run.json").read_bytes()
+    )
+    ranked = {**ranking.ranked_ids, "D02": ()}
+    result = evaluate(
+        corpus,
+        dataset,
+        mode="natural",
+        depth=3,
+        ranking=ranking.model_copy(update={"ranked_ids": ranked}),
+    )
+    rows = result["rows"]
+    assert isinstance(rows, list)
+    assert rows[0]["id"] == "D01" and rows[0]["resolution"] == "unsupported"
+    assert rows[1]["id"] == "D02" and rows[1]["resolution"] == "resolved"
+    assert rows[1]["output"]["answer"]["results"][0]["reason"] == "not_retrieved"
+    assert rows[1]["score"]["claims"] == 0
+
+
 def test_refuses_held_out_split_without_reading_it(
     corpus: Corpus, dataset: Dataset
 ) -> None:

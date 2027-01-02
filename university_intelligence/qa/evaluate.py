@@ -18,20 +18,7 @@ from university_intelligence.retrieval.evaluate import Dataset, Question
 
 
 def passage_slot(passage: Passage) -> FactSlot:
-    source, programme, year, audience, kind = passage.id.split("/")
-    if source != passage.provenance.source_id or year != str(
-        passage.entry_year or "undated"
-    ):
-        raise ValueError("inconsistent passage identity")
-    return FactSlot.model_validate(
-        {
-            "university": passage.university,
-            "programme": programme,
-            "entry_year": passage.entry_year,
-            "audience": None if audience == "all" else audience,
-            "kind": kind,
-        }
-    )
+    return FactSlot.from_passage(passage)
 
 
 @dataclass(frozen=True)
@@ -180,8 +167,6 @@ def evaluate(
         raise ValueError("depth must be 3 or 5")
     if ranking is not None:
         ranking.verify(corpus, dataset)
-        if mode != "gold_scope":
-            raise ValueError("ranking replay requires explicit gold scopes")
     trusted = {p.id: p for p in corpus.passages}
     rows: list[dict[str, object]] = []
     scores: list[ItemScore] = []
@@ -193,8 +178,9 @@ def evaluate(
     for question in dataset.questions:
         resolved: str
         grounded: GroundedAnswer | None
+        candidates = ranking.ranked_ids[question.id][:depth] if ranking else None
         if mode == "natural":
-            output = answer_question(corpus, question.query)
+            output = answer_question(corpus, question.query, candidate_ids=candidates)
             resolved = output.resolution.status
             assert output.answer is None or isinstance(output.answer, GroundedAnswer)
             grounded = output.answer
@@ -208,7 +194,6 @@ def evaluate(
                     )
                 )
             )
-            candidates = ranking.ranked_ids[question.id][:depth] if ranking else None
             grounded = answer(corpus, request, candidate_ids=candidates)
             resolved = "gold_scope"
             payload = grounded.model_dump(mode="json")

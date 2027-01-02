@@ -1,4 +1,4 @@
-"""Conservative single-fact natural-language scope resolution."""
+"""Conservative natural-language resolution to explicitly scoped fact requests."""
 
 import re
 from typing import Literal
@@ -6,7 +6,7 @@ from typing import Literal
 from university_intelligence.ingestion.registry import University
 from university_intelligence.persistence.facts import Audience
 from university_intelligence.qa.grounded import AnswerRequest, FactKind, FactSlot
-from university_intelligence.retrieval.corpus import TITLES, Model
+from university_intelligence.retrieval.corpus import TITLES, Corpus, Model
 
 MAX_QUESTION_LENGTH = 500
 
@@ -71,22 +71,90 @@ def _alts(values: dict[str, object]) -> str:
     return "|".join(re.escape(v) for v in sorted(values, key=len, reverse=True))
 
 
+UNIVERSITY = _alts(dict(UNIVERSITY_ALIASES))
+ENTRY_YEAR = r"20[0-9]{2}|2100"
+
 # Parse the entire request. Unrecognized trailing constraints never get ignored.
 QUESTION = re.compile(
     r"(?:(?:what (?:is|are)|how much (?:is|are)|when is|show me|tell me) )?"
     r"(?:the )?"
     r"(?P<fact>" + _alts(dict(FACT_ALIASES)) + r")"
     r"(?: for (?P<programme>.+?))? at "
-    r"(?P<university>" + _alts(dict(UNIVERSITY_ALIASES)) + r")"
+    rf"(?P<university>{UNIVERSITY})"
     r"(?P<tail>(?: .*)?)"
 )
 YEAR = re.compile(
     r" (?:entering(?: in)?|in|for|entry year) "
-    r"(?P<year>20[0-9]{2}|2100|undated|an undated policy)$"
+    rf"(?P<year>{ENTRY_YEAR}|undated|an undated policy)$"
 )
 MONTH = re.compile(
     r"\b(?:january|february|march|april|may|june|july|august|september|"
     r"october|november|december) (?:20[0-9]{2}|2100)\b"
+)
+YEAR_GROUP = rf"(?P<year>{ENTRY_YEAR})"
+UNIVERSITY_GROUP = rf"(?P<university>{UNIVERSITY})"
+APPLICANT = r"(?P<audience>international including eu|international|uk home|home)"
+TARGET = re.compile(rf"{UNIVERSITY_GROUP}(?:['’]s)? (?P<programme>.+)")
+TUITION_BEFORE_TARGET = re.compile(
+    rf"(?:how much is|what is) (?:the )?{YEAR_GROUP} {APPLICANT} "
+    r"(?:total )?tuition(?: fee)? for (?P<target>.+)"
+)
+TUITION_RATE = re.compile(
+    rf"what is the {UNIVERSITY_GROUP} {YEAR_GROUP} (?P<programme>.+?) "
+    rf"(?:tuition )?fee at the {APPLICANT} rate"
+)
+TUITION_BILLING = re.compile(
+    rf"is the published {YEAR_GROUP} {APPLICANT} tuition figure for "
+    r"(?P<target>.+?) billed annually"
+)
+DEADLINE_BEFORE_TARGET = re.compile(
+    rf"when is the {APPLICANT} application deadline for (?P<target>.+?) in {YEAR_GROUP}"
+)
+DEADLINE_AFTER_TARGET = re.compile(
+    rf"(?:give|show me) the {YEAR_GROUP} (?P<target>.+?) application deadline "
+    rf"for {APPLICANT} applicants"
+)
+TAUGHT_POLICY_FEE = re.compile(
+    rf"(?:(?:how much is|what is) the {UNIVERSITY_GROUP} "
+    r"postgraduate taught application fee"
+    rf"|does (?:the )?(?P<institution>{UNIVERSITY}) take a payment just to submit a "
+    r"taught master['’]s application)"
+)
+TAUGHT_POLICY_DEADLINE = re.compile(
+    rf"what general {UNIVERSITY_GROUP} closing date covers home applicants "
+    rf"and online postgraduate taught courses in {YEAR_GROUP}"
+)
+TUITION_COMPARISON = re.compile(
+    rf"compare (?:the stated )?{YEAR_GROUP} {APPLICANT} tuition"
+    r"(?: and billing basis)? for (?P<targets>.+)"
+)
+TUITION_RATE_COMPARISON = re.compile(
+    rf"for (?P<target>.+?), compare {YEAR_GROUP} "
+    r"(?P<rates>(?:uk home|home) and international|international and (?:uk home|home))"
+    r" (?:total )?tuition(?: fees?)?"
+)
+TARGET_SEPARATOR = re.compile(rf"(?:, and |, | and )(?=(?:{UNIVERSITY})(?:['’]s)? )")
+IELTS_FOR_PROGRAMME = re.compile(
+    r"what (?:(?:are the )?(?:published )?ielts (?:scores|requirements)"
+    r"|ielts (?:scores|requirements) are published) "
+    r"for (?P<target>.+)"
+)
+IELTS_LISTED = re.compile(
+    r"what (?:overall ielts (?:score|result)|ielts (?:scores|requirements)) "
+    rf"does {UNIVERSITY_GROUP} (?:list for|ask for(?: on)?) (?:its )?(?P<programme>.+)"
+)
+IELTS_BAND = re.compile(
+    r"(?:what is the (?:lowest acceptable individual ielts band|minimum ielts band) "
+    r"for (?:the )?(?P<target>.+)|for (?:the )?(?P<front_target>.+?), "
+    r"what is the (?:floor|minimum) in each ielts (?:skill|band|component))"
+)
+IELTS_WITH_WAIVER = re.compile(
+    r"(?:on|for) (?:the )?(?P<target>.+?), what are the ielts (?:scores|requirements) "
+    r"and can a degree taught in english waive them"
+)
+IELTS_COMPARISON = re.compile(
+    r"compare ielts (?:overall and component requirements|scores|requirements) "
+    r"for (?P<targets>.+)"
 )
 
 
@@ -97,15 +165,40 @@ class Clarification(Model):
 
 
 class Resolution(Model):
-    status: Literal["resolved", "clarification", "unsupported"]
+    status: Literal["resolved", "partial", "clarification", "unsupported"]
     request: AnswerRequest | None = None
     issues: tuple[Clarification, ...] = ()
 
 
 def _normalise_programme(value: str) -> str:
+    value = re.sub(r" master['’]s$", "", value)
     value = re.sub(r"[()]", " ", value)
     value = re.sub(r"\bmsc\b", " ", value)
     return " ".join(value.split())
+
+
+def _programme_choices(university: University) -> tuple[str, ...]:
+    return tuple(key for key in PROGRAMME_ALIASES if key.startswith(university + "-"))
+
+
+def _programme(university: University, value: str) -> str | None:
+    phrase = _normalise_programme(value)
+    matches = [
+        key
+        for key in _programme_choices(university)
+        if phrase in PROGRAMME_ALIASES[key]
+        or phrase == _normalise_programme(TITLES[key].casefold())
+    ]
+    return matches[0] if len(matches) == 1 else None
+
+
+def _target(value: str) -> tuple[University, str] | None:
+    match = TARGET.fullmatch(value)
+    if match is None:
+        return None
+    university = UNIVERSITY_ALIASES[match["university"]]
+    programme = _programme(university, match["programme"])
+    return (university, programme) if programme is not None else None
 
 
 def _unsupported(message: str) -> Resolution:
@@ -114,44 +207,224 @@ def _unsupported(message: str) -> Resolution:
     )
 
 
-def resolve(question: str) -> Resolution:
-    """Resolve only recognized, fully scoped questions; never infer from evidence."""
+def _resolved(slots: tuple[FactSlot, ...]) -> Resolution:
+    return Resolution(status="resolved", request=AnswerRequest(slots=slots))
+
+
+def _programme_slot(
+    target: tuple[University, str],
+    year: int | None,
+    audience: Audience | None,
+    kind: FactKind,
+) -> FactSlot:
+    university, programme = target
+    return FactSlot(
+        university=university,
+        programme=programme,
+        entry_year=year,
+        audience=audience,
+        kind=kind,
+    )
+
+
+def _resolve_alternate(question: str) -> Resolution | None:
+    single: tuple[tuple[re.Pattern[str], FactKind], ...] = (
+        (TUITION_BEFORE_TARGET, "tuition_fee"),
+        (TUITION_RATE, "tuition_fee"),
+        (TUITION_BILLING, "tuition_fee"),
+        (DEADLINE_BEFORE_TARGET, "application_deadline"),
+        (DEADLINE_AFTER_TARGET, "application_deadline"),
+    )
+    for pattern, kind in single:
+        match = pattern.fullmatch(question)
+        if match is None:
+            continue
+        groups = match.groupdict()
+        target_text = (
+            groups.get("target") or f"{groups['university']} {groups['programme']}"
+        )
+        target = _target(target_text)
+        if target is None:
+            return None
+        audience = AUDIENCE_ALIASES[match["audience"]]
+        return _resolved((_programme_slot(target, int(match["year"]), audience, kind),))
+
+    if match := TAUGHT_POLICY_FEE.fullmatch(question):
+        return _resolved(
+            (
+                FactSlot(
+                    university=UNIVERSITY_ALIASES[
+                        match["university"] or match["institution"]
+                    ],
+                    programme="policy",
+                    entry_year=None,
+                    audience=None,
+                    kind="application_fee",
+                ),
+            )
+        )
+    if match := TAUGHT_POLICY_DEADLINE.fullmatch(question):
+        return _resolved(
+            (
+                _programme_slot(
+                    (UNIVERSITY_ALIASES[match["university"]], "policy"),
+                    int(match["year"]),
+                    "home_or_online",
+                    "application_deadline",
+                ),
+            )
+        )
+    if match := TUITION_RATE_COMPARISON.fullmatch(question):
+        if (target := _target(match["target"])) is not None:
+            return _resolved(
+                tuple(
+                    _programme_slot(
+                        target,
+                        int(match["year"]),
+                        AUDIENCE_ALIASES[rate],
+                        "tuition_fee",
+                    )
+                    for rate in match["rates"].split(" and ")
+                )
+            )
+    if match := TUITION_COMPARISON.fullmatch(question):
+        targets = TARGET_SEPARATOR.split(match["targets"])
+        if not 2 <= len(targets) <= 10:
+            return None
+        slots = []
+        for phrase in targets:
+            if (target := _target(phrase)) is None:
+                return None
+            slots.append(
+                _programme_slot(
+                    target,
+                    int(match["year"]),
+                    AUDIENCE_ALIASES[match["audience"]],
+                    "tuition_fee",
+                )
+            )
+        if len(set(slots)) == len(slots):
+            return _resolved(tuple(slots))
+    return None
+
+
+def _resolve_ielts(question: str, corpus: Corpus | None) -> Resolution | None:
+    year_match = YEAR.search(question)
+    year: int | None = None
+    phrasing = question
+    if year_match is not None:
+        value = year_match["year"]
+        year = int(value) if value.isdecimal() else None
+        phrasing = question[: year_match.start()]
+
+    waiver = IELTS_WITH_WAIVER.fullmatch(phrasing)
+    if comparison := IELTS_COMPARISON.fullmatch(phrasing):
+        phrases = TARGET_SEPARATOR.split(comparison["targets"])
+        if not 2 <= len(phrases) <= 10:
+            return None
+    elif listed := IELTS_LISTED.fullmatch(phrasing):
+        phrases = [f"{listed['university']} {listed['programme']}"]
+    elif single := waiver or IELTS_FOR_PROGRAMME.fullmatch(phrasing):
+        phrases = [single["target"]]
+    elif band := IELTS_BAND.fullmatch(phrasing):
+        phrases = [band["target"] or band["front_target"]]
+    else:
+        return None
+
+    slots: list[FactSlot] = []
+    for phrase in phrases:
+        if (target := _target(phrase)) is None:
+            return None
+        if year_match is None:
+            years = _published_ielts_years(corpus, target)
+            if len(years) != 1:
+                return Resolution(
+                    status="clarification",
+                    issues=(
+                        Clarification(
+                            field="entry_year",
+                            message=f"Specify the entry year for {TITLES[target[1]]} "
+                            "or request undated evidence.",
+                            options=tuple(
+                                sorted(
+                                    str(y) if y is not None else "undated"
+                                    for y in years
+                                )
+                            ),
+                        ),
+                    ),
+                )
+            year = years.pop()
+        slots.append(_programme_slot(target, year, None, "english_requirement"))
+
+    if len(set(slots)) != len(slots):
+        return None
+    if waiver is not None:
+        return Resolution(
+            status="partial",
+            request=AnswerRequest(slots=tuple(slots)),
+            issues=(
+                Clarification(
+                    field="question",
+                    message="The IELTS scores do not establish a waiver "
+                    "for a degree taught in English.",
+                ),
+            ),
+        )
+    return _resolved(tuple(slots))
+
+
+def _published_ielts_years(
+    corpus: Corpus | None, target: tuple[University, str]
+) -> set[int | None]:
+    if corpus is None:
+        return set()
+    university, programme = target
+    slots = (
+        FactSlot.from_passage(p) for p in corpus.passages if p.university == university
+    )
+    return {
+        slot.entry_year
+        for slot in slots
+        if slot.programme == programme
+        and slot.kind == "english_requirement"
+        and slot.audience is None
+    }
+
+
+def resolve(question: str, *, corpus: Corpus | None = None) -> Resolution:
+    """Resolve facts using a unique published scope for yearless IELTS questions."""
     if not 1 <= len(question) <= MAX_QUESTION_LENGTH:
         return _unsupported("Question must contain 1-500 characters.")
     if any(ord(c) < 32 for c in question):
         return _unsupported("Use a single-line question.")
-    normalized = " ".join(question.casefold().strip().removesuffix("?").split())
+    normalized = " ".join(re.sub(r"[?.]$", "", question.casefold().strip()).split())
+    ielts = _resolve_ielts(normalized, corpus)
+    if ielts is not None:
+        return ielts
+    alternate = _resolve_alternate(normalized)
+    if alternate is not None:
+        return alternate
     match = QUESTION.fullmatch(normalized)
     if match is None:
         return _unsupported(
-            "Use one supported fact, programme and university per question."
+            "Use a supported fact, tuition comparison or IELTS comparison."
         )
     university = UNIVERSITY_ALIASES[match["university"]]
     kind = FACT_ALIASES[match["fact"]]
-    choices = tuple(
-        key for key in PROGRAMME_ALIASES if key.startswith(university + "-")
-    )
     programme = None
     issues: list[Clarification] = []
     if match["programme"] is None:
         if kind in ("application_fee", "application_deadline"):
             programme = "policy"
     else:
-        phrase = _normalise_programme(match["programme"])
-        matches = [
-            key
-            for key in choices
-            if phrase in PROGRAMME_ALIASES[key]
-            or phrase == _normalise_programme(TITLES[key].casefold())
-        ]
-        if len(matches) == 1:
-            programme = matches[0]
+        programme = _programme(university, match["programme"])
     if programme is None:
         issues.append(
             Clarification(
                 field="programme",
                 message="Specify the exact programme.",
-                options=tuple(TITLES[key] for key in choices),
+                options=tuple(TITLES[key] for key in _programme_choices(university)),
             )
         )
 

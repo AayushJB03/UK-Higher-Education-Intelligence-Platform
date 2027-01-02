@@ -1,6 +1,6 @@
 # Research and engineering results
 
-**Status as of 30 December 2026:** phases 0-6 complete; Phase 7 in progress.
+**Status as of 2 January 2027:** phases 0–7 complete.
 The project uses 25 registered official sources from Leeds, Birmingham and
 York, with seven fact-extraction sources and a frozen 17-passage evidence
 corpus. The retrieval benchmark contains 30 development questions, including
@@ -37,17 +37,13 @@ consulting the individual protocols.
 
 ## Grounded QA
 
-[Phase 7 functional verification report and raw artifacts](../benchmarks/phase7/REPORT.md).
-The deterministic baseline answers a supported 2027 fee slot, abstains for
-2028, and preserves provenance. The optional local model selects evidence
-rather than generating factual prose. Controlled HTTP fixtures demonstrate
-valid selection and deterministic fallback; real model inference is not yet
-verified because the local Ollama endpoint timed out.
-
-65 regression tests passed with 12 skipped and the crashing native ONNX
-encoder test module excluded. The earlier Phase 6 full Linux integration
-suite passed 59 tests, including actual PostgreSQL and pinned model runs.
-These are distinct test runs and must not be added together.
+The [Phase 7 closeout](../benchmarks/phase7/REPORT.md#phase-7-closeout) verifies
+canonical claims, scoped citations, explicit abstention, and fallback with
+both controlled fixtures and live Ollama 0.11.10 using Qwen2.5 0.5B. The
+deterministic natural-language baseline answered 18/33 supported units. That
+coverage held at five candidates for all three replayed unfiltered rankers.
+The local suite passed 135 tests with 13 optional database or model tests
+skipped. The 15 held-out questions remain reserved for Phase 13.
 
 ## Artifact index
 
@@ -89,3 +85,19 @@ question sets. With gold scopes and saved scoped dense candidates at depth
 abstention cases passed. These diagnostic scores are not natural-language
 QA accuracy. The held-out dataset was not evaluated. Latest regression:
 103 passed, 12 skipped with the native ONNX module excluded.
+
+## Expanded natural-language QA
+
+With the broader grammar, the same development questions yielded **11/33
+correct supported units**, **9/26 complete supported question sets**, and
+**11/11 valid citation links**. All four wholly unanswerable questions emitted
+zero claims. The held-out set remains unscored. See the
+[Phase 7.5 benchmark](../benchmarks/phase7/REPORT.md#increment-75---expanded-question-coverage).
+
+## Published IELTS requirements
+
+The IELTS resolver raised development coverage to **18/33 correct supported
+units** and **15/26 complete supported question sets**, with **18/18 valid
+citation links**. The results include five newly complete fully answerable
+questions and the supported scores for one compound question. See the
+[Phase 7.6 benchmark](../benchmarks/phase7/REPORT.md#increment-76---published-ielts-requirements).

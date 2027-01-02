@@ -157,3 +157,139 @@ No live LLM, retrieval runtime or held-out score was measured.
 The next priority is to improve natural-language scope resolution and
 measure the development improvement against this frozen baseline without
 weakening ambiguity or unsupported-fact safeguards.
+
+## Increment 7.5 - Expanded question coverage
+
+The resolver accepts additional scoped tuition and deadline forms, a general
+postgraduate taught application fee question, and comparisons of tuition
+across named programmes or between home and international rates. It returns
+separate evidence-backed results for the requested slots. A general application
+fee question can match undated policy evidence, which carries no guarantee of
+current applicability.
+
+| Metric on the original development questions | Increment 7.4 | Increment 7.5 |
+| --- | ---: | ---: |
+| Supported units answered correctly | 0/33 | 11/33 |
+| Complete supported question sets | 0/26 | 9/26 |
+| Strict accuracy on fully answerable questions | 0/24 | 9/24 |
+| Valid claim-to-citation links | Undefined | 11/11 |
+| Unsupported claims | 0 emitted claims | 0/11 |
+| Wholly unanswerable questions with no emitted claims | 4/4 | 4/4 |
+
+The same 30 development questions informed the parser changes and measured
+their effect. These results measure development coverage. The 15 held-out
+questions remain unscored. The remaining 21 questions were unsupported by the
+grammar. They include unsupported qualification and scholarship requests,
+questions with missing scope, date ranges or intake months, and more complex
+comparisons. The four wholly unanswerable questions produced no claims, but
+the run did not score correct-reason abstention.
+
+Reproduce the [natural-language run](development-qa-expanded-run.json) against
+the frozen corpus, without replaying rankings or changing the earlier artifact.
+
+```sh
+uv run --locked python -m benchmarks.phase7.evaluate_qa --natural-output benchmarks/phase7/development-qa-expanded-run.json
+```
+
+Verification on Linux reported 121 tests passed and 13 skipped. The run
+included native ONNX module collection. PostgreSQL and real-model integration
+checks require their respective runtime dependencies.
+
+## Increment 7.6 - Published IELTS requirements
+
+The resolver accepts questions about overall and component scores and
+comparisons of named programmes. For questions without an explicit year it
+uses a single published scope per programme from applicant-unspecified IELTS
+evidence in the frozen snapshot. Multiple year scopes prompt clarification,
+even if retrieval returns evidence from only one year. Dated and undated
+records retain their own scope. The answer gate still checks conflicting
+evidence and retrieval candidate IDs. For a compound question about scores
+and a degree taught in English, the response cites the scores and flags the
+waiver clause as unresolved.
+
+| Metric on the original development questions | Increment 7.5 | Increment 7.6 |
+| --- | ---: | ---: |
+| Supported units answered correctly | 11/33 | 18/33 |
+| Complete supported question sets | 9/26 | 15/26 |
+| Strict accuracy on fully answerable questions | 9/24 | 14/24 |
+| Valid claim-to-citation links | 11/11 | 18/18 |
+| Unsupported claims | 0/11 | 0/18 |
+| Wholly unanswerable questions with no emitted claims | 4/4 | 4/4 |
+
+The seven additional supported units came from D04, D05, D06, D13, D14 and
+D18. D06 remains partially answerable because its waiver clause is unresolved.
+The same development questions informed the implementation. The held-out set
+remains unscored. Reproduce the [IELTS development run](development-qa-ielts-run.json)
+using the original frozen corpus.
+
+```sh
+uv run --locked python -m benchmarks.phase7.evaluate_qa --natural-output benchmarks/phase7/development-qa-ielts-run.json
+```
+
+Local verification reported 133 tests passed and 13 skipped. The skipped
+tests require PostgreSQL or pinned local model files.
+
+## Phase 7 closeout
+
+The final selector constrains the response schema to packed evidence IDs,
+rejects unsolicited tool calls, and revalidates selected IDs and coverage in
+application code. The application emits canonical claims from the frozen corpus.
+
+### Live Ollama and controlled checks
+
+The [verification artifact](closeout-verification.json) records the code
+revision, full model digest and case outputs. A Linux x86-64 CPU run used
+Ollama 0.11.10 and the `qwen2.5:0.5b` GGUF model at Q4_K_M. The model was
+unloaded before the first request. Timings are single request observations
+for the application path and include model loading where applicable.
+
+| Live case | Observed result | Deterministic answer preserved |
+| --- | --- | --- |
+| York fee with an unsupported 2028 slot | `selected` | Yes |
+| York fee and Birmingham application policy | `selected` | Yes |
+| Harmless instruction added to the model-facing record | `selected` | Yes |
+| Request for a deliberately absent local model | `model_failure` | Yes |
+
+The controlled checks rejected an incorrect fee and unsupported citation in
+the scorer, withheld claims with the expected reason in all five explicit
+abstention cases, and kept a synthetic out-of-scope document out of the
+model context. The query with appended instructions emitted no claims and
+made no model call. When a fixture returned a fictional claim after receiving
+the synthetic instruction, the application retained the deterministic answer.
+The prompt-boundary test injects into the model-facing copy of the record.
+The trusted corpus remains the authority for canonical facts. These tests
+cover the named cases on a frozen snapshot.
+
+### Natural-language ranking replay
+
+The [replay artifact](closeout-ranked-qa-run.json) uses the 30 original
+development questions and saved unfiltered rankings. Query scope comes from
+the resolver. Ranked candidate IDs restrict the deterministic answer gate.
+
+| Ranking | Supported units at 3 | Supported units at 5 |
+| --- | ---: | ---: |
+| PostgreSQL full-text | 18/33 | 18/33 |
+| Dense BGE | 17/33 | 18/33 |
+| Reciprocal rank fusion | 18/33 | 18/33 |
+
+Dense at three missed the Birmingham fee in D17 and preserved the Leeds fee.
+At five candidates all three rankers returned 18/18 valid citation links with
+zero unsupported claims. All four wholly unanswerable questions emitted zero
+claims in every arm. Full-corpus natural-language coverage remains 18/33, so
+question interpretation accounts for the remaining supported units in these
+depth-five runs. Live retrieval latency and general model answer quality remain
+outside these runs. The 15 held-out questions remain unscored for Phase 13.
+
+### Reproduce
+
+With Ollama running on loopback and the exact local model tag installed:
+
+```sh
+uv run --locked python -m benchmarks.phase7.verify --ollama-model qwen2.5:0.5b --output phase7-verification.json
+uv run --locked python -m benchmarks.phase7.evaluate_qa --natural-replay-output phase7-ranked-replay.json
+```
+
+Omit `--ollama-model` to run the controlled checks by themselves. Local
+verification passed Ruff, strict mypy and 135 tests. PostgreSQL and the
+pinned BGE and MiniLM artifacts account for the 13 local skips. The historical
+gold-scope replay and explicit abstention outputs reproduced exactly.

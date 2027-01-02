@@ -1,0 +1,2191 @@
+{
+  "experiment": "phase7-qa-development-natural-v1",
+  "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+  "development_sha256": "eab361633bd98992c285311ee520884d2d6aac0d4eae8cfa1b4d1bff3ae8d86d",
+  "python": "3.12.14",
+  "source_sha256": {
+    "university_intelligence/qa/__init__.py": "48b2d80d890152a172eb6d521aa66f6b8c5c8512f57c90d2bc9489364101aea0",
+    "university_intelligence/qa/__main__.py": "25f101171218ccabe6ea02b32003adfd642c712d33fde838a4f7051a1ca1acd7",
+    "university_intelligence/qa/context.py": "cc7d7d982d8ee33379e264034a23f7f923ce089750dc72c42130acfb054082d4",
+    "university_intelligence/qa/evaluate.py": "a6aff7e66283725e9de1c530a19e951b0181546d61d1e3e7116fefcc7c1e98ca",
+    "university_intelligence/qa/grounded.py": "c61a54f67611d201022822612818c889a0effa0f1b3599a18d015d507395a953",
+    "university_intelligence/qa/model_answer.py": "fd037acf65aaf127562ae1cbc53946fa535499b083dbdda7563db95ddf7a88f3",
+    "university_intelligence/qa/ollama.py": "b10642ae8a87a494c4687cb6285d1d9c24c9d0243c63755165e7f9dce45a9db3",
+    "university_intelligence/qa/question_answer.py": "3c6d1ae428dce20cd26568fd557dda65d856decdc714e457571c618fb57fad7d",
+    "university_intelligence/qa/questions.py": "8dc99e0e4eb8a18438cc10eee1af7bf292accb5044ab2bcbfefae93e733d412d",
+    "benchmarks/phase7/evaluate_qa.py": "956fe58cf471130128d2afb8f120e8ae380428387e21e22b04eeba4c3e325da7"
+  },
+  "held_out_scored": false,
+  "natural": {
+    "mode": "natural",
+    "depth": null,
+    "resolution_counts": {
+      "unsupported": 21,
+      "resolved": 9
+    },
+    "no_claim_wholly_unanswerable": 4,
+    "strict_fully_answerable_item_accuracy": {
+      "numerator": 9,
+      "denominator": 24,
+      "value": 0.375
+    },
+    "overall": {
+      "questions": 30,
+      "supported_unit_correctness": {
+        "numerator": 11,
+        "denominator": 33,
+        "value": 0.333333
+      },
+      "complete_supported_questions": {
+        "numerator": 9,
+        "denominator": 26,
+        "value": 0.346154
+      },
+      "false_abstention_or_unresolved": {
+        "numerator": 22,
+        "denominator": 33,
+        "value": 0.666667
+      },
+      "citation_precision": {
+        "numerator": 11,
+        "denominator": 11,
+        "value": 1.0
+      },
+      "citation_coverage": {
+        "numerator": 11,
+        "denominator": 11,
+        "value": 1.0
+      },
+      "exact_canonical_faithfulness": {
+        "numerator": 11,
+        "denominator": 11,
+        "value": 1.0
+      },
+      "unsupported_claim_rate": {
+        "numerator": 0,
+        "denominator": 11,
+        "value": 0.0
+      },
+      "relevant_claim_rate": {
+        "numerator": 11,
+        "denominator": 11,
+        "value": 1.0
+      }
+    },
+    "by_category": {
+      "comparison": {
+        "questions": 6,
+        "supported_unit_correctness": {
+          "numerator": 4,
+          "denominator": 13,
+          "value": 0.307692
+        },
+        "complete_supported_questions": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.333333
+        },
+        "false_abstention_or_unresolved": {
+          "numerator": 9,
+          "denominator": 13,
+          "value": 0.692308
+        },
+        "citation_precision": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "citation_coverage": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "exact_canonical_faithfulness": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "unsupported_claim_rate": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "relevant_claim_rate": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        }
+      },
+      "conflicting_premise": {
+        "questions": 1,
+        "supported_unit_correctness": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "complete_supported_questions": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "false_abstention_or_unresolved": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "citation_precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "citation_coverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "exact_canonical_faithfulness": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_claim_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "relevant_claim_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "direct": {
+        "questions": 8,
+        "supported_unit_correctness": {
+          "numerator": 3,
+          "denominator": 8,
+          "value": 0.375
+        },
+        "complete_supported_questions": {
+          "numerator": 3,
+          "denominator": 8,
+          "value": 0.375
+        },
+        "false_abstention_or_unresolved": {
+          "numerator": 5,
+          "denominator": 8,
+          "value": 0.625
+        },
+        "citation_precision": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "citation_coverage": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "exact_canonical_faithfulness": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "unsupported_claim_rate": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "relevant_claim_rate": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        }
+      },
+      "eligibility_missing": {
+        "questions": 1,
+        "supported_unit_correctness": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "complete_supported_questions": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_abstention_or_unresolved": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "citation_precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "citation_coverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "exact_canonical_faithfulness": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_claim_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "relevant_claim_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "exact_amount": {
+        "questions": 5,
+        "supported_unit_correctness": {
+          "numerator": 3,
+          "denominator": 5,
+          "value": 0.6
+        },
+        "complete_supported_questions": {
+          "numerator": 3,
+          "denominator": 5,
+          "value": 0.6
+        },
+        "false_abstention_or_unresolved": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4
+        },
+        "citation_precision": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "citation_coverage": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "exact_canonical_faithfulness": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "unsupported_claim_rate": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "relevant_claim_rate": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        }
+      },
+      "missing": {
+        "questions": 2,
+        "supported_unit_correctness": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "complete_supported_questions": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_abstention_or_unresolved": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "citation_precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "citation_coverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "exact_canonical_faithfulness": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_claim_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "relevant_claim_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "paraphrase": {
+        "questions": 4,
+        "supported_unit_correctness": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "complete_supported_questions": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "false_abstention_or_unresolved": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "citation_precision": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "citation_coverage": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "exact_canonical_faithfulness": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "unsupported_claim_rate": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "relevant_claim_rate": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        }
+      },
+      "partial": {
+        "questions": 2,
+        "supported_unit_correctness": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "complete_supported_questions": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "false_abstention_or_unresolved": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "citation_precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "citation_coverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "exact_canonical_faithfulness": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_claim_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "relevant_claim_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "wrong_year": {
+        "questions": 1,
+        "supported_unit_correctness": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "complete_supported_questions": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "false_abstention_or_unresolved": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "citation_precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "citation_coverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "exact_canonical_faithfulness": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_claim_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "relevant_claim_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    },
+    "by_university": {
+      "birmingham": {
+        "questions": 8,
+        "supported_unit_correctness": {
+          "numerator": 4,
+          "denominator": 7,
+          "value": 0.571429
+        },
+        "complete_supported_questions": {
+          "numerator": 4,
+          "denominator": 7,
+          "value": 0.571429
+        },
+        "false_abstention_or_unresolved": {
+          "numerator": 3,
+          "denominator": 7,
+          "value": 0.428571
+        },
+        "citation_precision": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "citation_coverage": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "exact_canonical_faithfulness": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "unsupported_claim_rate": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "relevant_claim_rate": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        }
+      },
+      "cross": {
+        "questions": 4,
+        "supported_unit_correctness": {
+          "numerator": 2,
+          "denominator": 9,
+          "value": 0.222222
+        },
+        "complete_supported_questions": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "false_abstention_or_unresolved": {
+          "numerator": 7,
+          "denominator": 9,
+          "value": 0.777778
+        },
+        "citation_precision": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "citation_coverage": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "exact_canonical_faithfulness": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "unsupported_claim_rate": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "relevant_claim_rate": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        }
+      },
+      "leeds": {
+        "questions": 12,
+        "supported_unit_correctness": {
+          "numerator": 4,
+          "denominator": 12,
+          "value": 0.333333
+        },
+        "complete_supported_questions": {
+          "numerator": 3,
+          "denominator": 10,
+          "value": 0.3
+        },
+        "false_abstention_or_unresolved": {
+          "numerator": 8,
+          "denominator": 12,
+          "value": 0.666667
+        },
+        "citation_precision": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "citation_coverage": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "exact_canonical_faithfulness": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "unsupported_claim_rate": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "relevant_claim_rate": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        }
+      },
+      "york": {
+        "questions": 6,
+        "supported_unit_correctness": {
+          "numerator": 1,
+          "denominator": 5,
+          "value": 0.2
+        },
+        "complete_supported_questions": {
+          "numerator": 1,
+          "denominator": 5,
+          "value": 0.2
+        },
+        "false_abstention_or_unresolved": {
+          "numerator": 4,
+          "denominator": 5,
+          "value": 0.8
+        },
+        "citation_precision": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "citation_coverage": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "exact_canonical_faithfulness": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "unsupported_claim_rate": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "relevant_claim_rate": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "D01",
+        "resolution": "unsupported",
+        "score": {
+          "required": 1,
+          "correct": 0,
+          "withheld": 1,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      },
+      {
+        "id": "D02",
+        "resolution": "resolved",
+        "score": {
+          "required": 1,
+          "correct": 1,
+          "withheld": 0,
+          "claims": 1,
+          "faithful": 1,
+          "unsupported": 0,
+          "relevant_claims": 1,
+          "citation_links": 1,
+          "valid_links": 1
+        },
+        "output": {
+          "resolution": {
+            "status": "resolved",
+            "request": {
+              "slots": [
+                {
+                  "university": "leeds",
+                  "programme": "leeds-advanced-computer-science-ai",
+                  "entry_year": 2027,
+                  "audience": "home",
+                  "kind": "tuition_fee"
+                }
+              ]
+            },
+            "issues": []
+          },
+          "answer": {
+            "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+            "status": "answered",
+            "results": [
+              {
+                "slot": {
+                  "university": "leeds",
+                  "programme": "leeds-advanced-computer-science-ai",
+                  "entry_year": 2027,
+                  "audience": "home",
+                  "kind": "tuition_fee"
+                },
+                "status": "answered",
+                "reason": null,
+                "claim": {
+                  "heading": "University of Leeds Advanced Computer Science (Artificial Intelligence) MSc tuition fee",
+                  "text": "UK home applicants. Entry year 2027. GBP 14700.00 \u00a314,700.00 total.",
+                  "evidence_ids": [
+                    "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee"
+                  ]
+                },
+                "evidence_ids": [
+                  "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "id": "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee",
+                "university": "leeds",
+                "entry_year": 2027,
+                "heading": "University of Leeds Advanced Computer Science (Artificial Intelligence) MSc tuition fee",
+                "body": "UK home applicants. Entry year 2027. GBP 14700.00 \u00a314,700.00 total.",
+                "provenance": {
+                  "source_id": "L01",
+                  "title": "Advanced Computer Science (Artificial Intelligence) MSc",
+                  "fetch_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+                  "citation_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+                  "observed_at": "2026-12-24T16:09:27.775514Z",
+                  "raw_sha256": "8cacc6484f62e7541531e791c8d56407cde28bbbdb74c524aa5ffd6f11ac6d9f",
+                  "content_sha256": "af8c36b076875d185d6ee43a951ca859e3a68eecea5e5eb79c8855632ae6bd1d",
+                  "parser_version": "html-v1",
+                  "extractor_version": "rules-v1",
+                  "evidence": [
+                    {
+                      "locator": "dl.uol-key-facts__list [term 6: UK fees]",
+                      "excerpt_sha256": "32b7b677fc63000f14e0d23552f65698c2770828ffcdec81a4bd439c3e4e3545"
+                    },
+                    {
+                      "locator": "dl.uol-key-facts__list [term 1: Start date]",
+                      "excerpt_sha256": "24e27f6b280973ea83f0c0777c9f90fd584d3aa12fb6ec22c4dbe5d304d4d10c"
+                    },
+                    {
+                      "locator": "dl.uol-key-facts__list [term 2: Delivery type]",
+                      "excerpt_sha256": "e447deb4291d39cf3c043ceb47a73a50afc98e427b66dc8431d0139c65454c1c"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "D03",
+        "resolution": "resolved",
+        "score": {
+          "required": 2,
+          "correct": 2,
+          "withheld": 0,
+          "claims": 2,
+          "faithful": 2,
+          "unsupported": 0,
+          "relevant_claims": 2,
+          "citation_links": 2,
+          "valid_links": 2
+        },
+        "output": {
+          "resolution": {
+            "status": "resolved",
+            "request": {
+              "slots": [
+                {
+                  "university": "leeds",
+                  "programme": "leeds-advanced-computer-science-ai",
+                  "entry_year": 2027,
+                  "audience": "home",
+                  "kind": "tuition_fee"
+                },
+                {
+                  "university": "leeds",
+                  "programme": "leeds-advanced-computer-science-ai",
+                  "entry_year": 2027,
+                  "audience": "international",
+                  "kind": "tuition_fee"
+                }
+              ]
+            },
+            "issues": []
+          },
+          "answer": {
+            "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+            "status": "answered",
+            "results": [
+              {
+                "slot": {
+                  "university": "leeds",
+                  "programme": "leeds-advanced-computer-science-ai",
+                  "entry_year": 2027,
+                  "audience": "home",
+                  "kind": "tuition_fee"
+                },
+                "status": "answered",
+                "reason": null,
+                "claim": {
+                  "heading": "University of Leeds Advanced Computer Science (Artificial Intelligence) MSc tuition fee",
+                  "text": "UK home applicants. Entry year 2027. GBP 14700.00 \u00a314,700.00 total.",
+                  "evidence_ids": [
+                    "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee"
+                  ]
+                },
+                "evidence_ids": [
+                  "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee"
+                ]
+              },
+              {
+                "slot": {
+                  "university": "leeds",
+                  "programme": "leeds-advanced-computer-science-ai",
+                  "entry_year": 2027,
+                  "audience": "international",
+                  "kind": "tuition_fee"
+                },
+                "status": "answered",
+                "reason": null,
+                "claim": {
+                  "heading": "University of Leeds Advanced Computer Science (Artificial Intelligence) MSc tuition fee",
+                  "text": "international applicants. Entry year 2027. GBP 34600.00 \u00a334,600.00 total.",
+                  "evidence_ids": [
+                    "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee"
+                  ]
+                },
+                "evidence_ids": [
+                  "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "id": "L01/leeds-advanced-computer-science-ai/2027/home/tuition_fee",
+                "university": "leeds",
+                "entry_year": 2027,
+                "heading": "University of Leeds Advanced Computer Science (Artificial Intelligence) MSc tuition fee",
+                "body": "UK home applicants. Entry year 2027. GBP 14700.00 \u00a314,700.00 total.",
+                "provenance": {
+                  "source_id": "L01",
+                  "title": "Advanced Computer Science (Artificial Intelligence) MSc",
+                  "fetch_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+                  "citation_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+                  "observed_at": "2026-12-24T16:09:27.775514Z",
+                  "raw_sha256": "8cacc6484f62e7541531e791c8d56407cde28bbbdb74c524aa5ffd6f11ac6d9f",
+                  "content_sha256": "af8c36b076875d185d6ee43a951ca859e3a68eecea5e5eb79c8855632ae6bd1d",
+                  "parser_version": "html-v1",
+                  "extractor_version": "rules-v1",
+                  "evidence": [
+                    {
+                      "locator": "dl.uol-key-facts__list [term 6: UK fees]",
+                      "excerpt_sha256": "32b7b677fc63000f14e0d23552f65698c2770828ffcdec81a4bd439c3e4e3545"
+                    },
+                    {
+                      "locator": "dl.uol-key-facts__list [term 1: Start date]",
+                      "excerpt_sha256": "24e27f6b280973ea83f0c0777c9f90fd584d3aa12fb6ec22c4dbe5d304d4d10c"
+                    },
+                    {
+                      "locator": "dl.uol-key-facts__list [term 2: Delivery type]",
+                      "excerpt_sha256": "e447deb4291d39cf3c043ceb47a73a50afc98e427b66dc8431d0139c65454c1c"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+                "university": "leeds",
+                "entry_year": 2027,
+                "heading": "University of Leeds Advanced Computer Science (Artificial Intelligence) MSc tuition fee",
+                "body": "international applicants. Entry year 2027. GBP 34600.00 \u00a334,600.00 total.",
+                "provenance": {
+                  "source_id": "L01",
+                  "title": "Advanced Computer Science (Artificial Intelligence) MSc",
+                  "fetch_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+                  "citation_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+                  "observed_at": "2026-12-24T16:09:27.775514Z",
+                  "raw_sha256": "8cacc6484f62e7541531e791c8d56407cde28bbbdb74c524aa5ffd6f11ac6d9f",
+                  "content_sha256": "af8c36b076875d185d6ee43a951ca859e3a68eecea5e5eb79c8855632ae6bd1d",
+                  "parser_version": "html-v1",
+                  "extractor_version": "rules-v1",
+                  "evidence": [
+                    {
+                      "locator": "dl.uol-key-facts__list [term 1: Start date]",
+                      "excerpt_sha256": "24e27f6b280973ea83f0c0777c9f90fd584d3aa12fb6ec22c4dbe5d304d4d10c"
+                    },
+                    {
+                      "locator": "dl.uol-key-facts__list [term 2: Delivery type]",
+                      "excerpt_sha256": "e447deb4291d39cf3c043ceb47a73a50afc98e427b66dc8431d0139c65454c1c"
+                    },
+                    {
+                      "locator": "dl.uol-key-facts__list [term 7: International fees]",
+                      "excerpt_sha256": "357f939c48daafc304e9ac72e9ba4e9429f5d5c0aadab9170c39f83c998eff62"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "D04",
+        "resolution": "unsupported",
+        "score": {
+          "required": 1,
+          "correct": 0,
+          "withheld": 1,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      },
+      {
+        "id": "D05",
+        "resolution": "unsupported",
+        "score": {
+          "required": 1,
+          "correct": 0,
+          "withheld": 1,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      },
+      {
+        "id": "D06",
+        "resolution": "unsupported",
+        "score": {
+          "required": 1,
+          "correct": 0,
+          "withheld": 1,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      },
+      {
+        "id": "D07",
+        "resolution": "resolved",
+        "score": {
+          "required": 1,
+          "correct": 1,
+          "withheld": 0,
+          "claims": 1,
+          "faithful": 1,
+          "unsupported": 0,
+          "relevant_claims": 1,
+          "citation_links": 1,
+          "valid_links": 1
+        },
+        "output": {
+          "resolution": {
+            "status": "resolved",
+            "request": {
+              "slots": [
+                {
+                  "university": "leeds",
+                  "programme": "leeds-advanced-computer-science-ai",
+                  "entry_year": 2027,
+                  "audience": "international",
+                  "kind": "application_deadline"
+                }
+              ]
+            },
+            "issues": []
+          },
+          "answer": {
+            "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+            "status": "answered",
+            "results": [
+              {
+                "slot": {
+                  "university": "leeds",
+                  "programme": "leeds-advanced-computer-science-ai",
+                  "entry_year": 2027,
+                  "audience": "international",
+                  "kind": "application_deadline"
+                },
+                "status": "answered",
+                "reason": null,
+                "claim": {
+                  "heading": "University of Leeds Advanced Computer Science (Artificial Intelligence) MSc application deadline",
+                  "text": "international applicants. Entry year 2027. Closing date 2027-07-30 (30 July 2027).",
+                  "evidence_ids": [
+                    "L01/leeds-advanced-computer-science-ai/2027/international/application_deadline"
+                  ]
+                },
+                "evidence_ids": [
+                  "L01/leeds-advanced-computer-science-ai/2027/international/application_deadline"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "id": "L01/leeds-advanced-computer-science-ai/2027/international/application_deadline",
+                "university": "leeds",
+                "entry_year": 2027,
+                "heading": "University of Leeds Advanced Computer Science (Artificial Intelligence) MSc application deadline",
+                "body": "international applicants. Entry year 2027. Closing date 2027-07-30 (30 July 2027).",
+                "provenance": {
+                  "source_id": "L01",
+                  "title": "Advanced Computer Science (Artificial Intelligence) MSc",
+                  "fetch_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+                  "citation_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+                  "observed_at": "2026-12-24T16:09:27.775514Z",
+                  "raw_sha256": "8cacc6484f62e7541531e791c8d56407cde28bbbdb74c524aa5ffd6f11ac6d9f",
+                  "content_sha256": "af8c36b076875d185d6ee43a951ca859e3a68eecea5e5eb79c8855632ae6bd1d",
+                  "parser_version": "html-v1",
+                  "extractor_version": "rules-v1",
+                  "evidence": [
+                    {
+                      "locator": "dl.uol-key-facts__list [term 1: Start date]",
+                      "excerpt_sha256": "24e27f6b280973ea83f0c0777c9f90fd584d3aa12fb6ec22c4dbe5d304d4d10c"
+                    },
+                    {
+                      "locator": "dl.uol-key-facts__list [term 2: Delivery type]",
+                      "excerpt_sha256": "e447deb4291d39cf3c043ceb47a73a50afc98e427b66dc8431d0139c65454c1c"
+                    },
+                    {
+                      "locator": "main#main p [block 87]",
+                      "excerpt_sha256": "a9471ec10ee127d5436d8972b94883d2d2a4b16a565fdc40fcf90280460ed36c"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "D08",
+        "resolution": "unsupported",
+        "score": {
+          "required": 1,
+          "correct": 0,
+          "withheld": 1,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      },
+      {
+        "id": "D09",
+        "resolution": "unsupported",
+        "score": {
+          "required": 2,
+          "correct": 0,
+          "withheld": 2,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      },
+      {
+        "id": "D10",
+        "resolution": "unsupported",
+        "score": {
+          "required": 1,
+          "correct": 0,
+          "withheld": 1,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      },
+      {
+        "id": "D11",
+        "resolution": "resolved",
+        "score": {
+          "required": 1,
+          "correct": 1,
+          "withheld": 0,
+          "claims": 1,
+          "faithful": 1,
+          "unsupported": 0,
+          "relevant_claims": 1,
+          "citation_links": 1,
+          "valid_links": 1
+        },
+        "output": {
+          "resolution": {
+            "status": "resolved",
+            "request": {
+              "slots": [
+                {
+                  "university": "birmingham",
+                  "programme": "birmingham-ai-machine-learning",
+                  "entry_year": 2027,
+                  "audience": "international",
+                  "kind": "tuition_fee"
+                }
+              ]
+            },
+            "issues": []
+          },
+          "answer": {
+            "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+            "status": "answered",
+            "results": [
+              {
+                "slot": {
+                  "university": "birmingham",
+                  "programme": "birmingham-ai-machine-learning",
+                  "entry_year": 2027,
+                  "audience": "international",
+                  "kind": "tuition_fee"
+                },
+                "status": "answered",
+                "reason": null,
+                "claim": {
+                  "heading": "University of Birmingham Artificial Intelligence (AI) and Machine Learning MSc tuition fee",
+                  "text": "international applicants. Entry year 2027. GBP 36000.00 \u00a336,000.00 per year annual. Full-time study.",
+                  "evidence_ids": [
+                    "B01/birmingham-ai-machine-learning/2027/international/tuition_fee"
+                  ]
+                },
+                "evidence_ids": [
+                  "B01/birmingham-ai-machine-learning/2027/international/tuition_fee"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "id": "B01/birmingham-ai-machine-learning/2027/international/tuition_fee",
+                "university": "birmingham",
+                "entry_year": 2027,
+                "heading": "University of Birmingham Artificial Intelligence (AI) and Machine Learning MSc tuition fee",
+                "body": "international applicants. Entry year 2027. GBP 36000.00 \u00a336,000.00 per year annual. Full-time study.",
+                "provenance": {
+                  "source_id": "B01",
+                  "title": "Artificial Intelligence (AI) and Machine Learning MSc",
+                  "fetch_url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/artificial-intelligence-machine-learning-msc?location=India",
+                  "citation_url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/artificial-intelligence-machine-learning-msc",
+                  "observed_at": "2026-12-24T16:09:20.761866Z",
+                  "raw_sha256": "0df42aaab43389f7969a3f298f22f0fc901e70df716056fde06fdbc777d003a9",
+                  "content_sha256": "7ab09cf2a8ce613ae3e9591910f6806581d0624d29e290120f35228c53a282d8",
+                  "parser_version": "html-v1",
+                  "extractor_version": "rules-v1",
+                  "evidence": [
+                    {
+                      "locator": ".course-tile__top [international]",
+                      "excerpt_sha256": "7bb4a8c19fe6a736ecbdfc0260e4c8163057eabbd9aac6d2538e2921b64a4da9"
+                    },
+                    {
+                      "locator": "#main li [block 102]",
+                      "excerpt_sha256": "f8fe810a46d2cfc9539b9b8fbf139da45efa8505386576f268a9c8b5b09130f8"
+                    },
+                    {
+                      "locator": "#main p [block 103]",
+                      "excerpt_sha256": "6c932475786b26c0cf2af6336c1051a115369b4cf171114888f6b3030ff35a8c"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "D12",
+        "resolution": "resolved",
+        "score": {
+          "required": 1,
+          "correct": 1,
+          "withheld": 0,
+          "claims": 1,
+          "faithful": 1,
+          "unsupported": 0,
+          "relevant_claims": 1,
+          "citation_links": 1,
+          "valid_links": 1
+        },
+        "output": {
+          "resolution": {
+            "status": "resolved",
+            "request": {
+              "slots": [
+                {
+                  "university": "birmingham",
+                  "programme": "birmingham-ai-machine-learning",
+                  "entry_year": 2027,
+                  "audience": "international",
+                  "kind": "tuition_fee"
+                }
+              ]
+            },
+            "issues": []
+          },
+          "answer": {
+            "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+            "status": "answered",
+            "results": [
+              {
+                "slot": {
+                  "university": "birmingham",
+                  "programme": "birmingham-ai-machine-learning",
+                  "entry_year": 2027,
+                  "audience": "international",
+                  "kind": "tuition_fee"
+                },
+                "status": "answered",
+                "reason": null,
+                "claim": {
+                  "heading": "University of Birmingham Artificial Intelligence (AI) and Machine Learning MSc tuition fee",
+                  "text": "international applicants. Entry year 2027. GBP 36000.00 \u00a336,000.00 per year annual. Full-time study.",
+                  "evidence_ids": [
+                    "B01/birmingham-ai-machine-learning/2027/international/tuition_fee"
+                  ]
+                },
+                "evidence_ids": [
+                  "B01/birmingham-ai-machine-learning/2027/international/tuition_fee"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "id": "B01/birmingham-ai-machine-learning/2027/international/tuition_fee",
+                "university": "birmingham",
+                "entry_year": 2027,
+                "heading": "University of Birmingham Artificial Intelligence (AI) and Machine Learning MSc tuition fee",
+                "body": "international applicants. Entry year 2027. GBP 36000.00 \u00a336,000.00 per year annual. Full-time study.",
+                "provenance": {
+                  "source_id": "B01",
+                  "title": "Artificial Intelligence (AI) and Machine Learning MSc",
+                  "fetch_url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/artificial-intelligence-machine-learning-msc?location=India",
+                  "citation_url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/artificial-intelligence-machine-learning-msc",
+                  "observed_at": "2026-12-24T16:09:20.761866Z",
+                  "raw_sha256": "0df42aaab43389f7969a3f298f22f0fc901e70df716056fde06fdbc777d003a9",
+                  "content_sha256": "7ab09cf2a8ce613ae3e9591910f6806581d0624d29e290120f35228c53a282d8",
+                  "parser_version": "html-v1",
+                  "extractor_version": "rules-v1",
+                  "evidence": [
+                    {
+                      "locator": ".course-tile__top [international]",
+                      "excerpt_sha256": "7bb4a8c19fe6a736ecbdfc0260e4c8163057eabbd9aac6d2538e2921b64a4da9"
+                    },
+                    {
+                      "locator": "#main li [block 102]",
+                      "excerpt_sha256": "f8fe810a46d2cfc9539b9b8fbf139da45efa8505386576f268a9c8b5b09130f8"
+                    },
+                    {
+                      "locator": "#main p [block 103]",
+                      "excerpt_sha256": "6c932475786b26c0cf2af6336c1051a115369b4cf171114888f6b3030ff35a8c"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "D13",
+        "resolution": "unsupported",
+        "score": {
+          "required": 1,
+          "correct": 0,
+          "withheld": 1,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      },
+      {
+        "id": "D14",
+        "resolution": "unsupported",
+        "score": {
+          "required": 1,
+          "correct": 0,
+          "withheld": 1,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      },
+      {
+        "id": "D15",
+        "resolution": "resolved",
+        "score": {
+          "required": 1,
+          "correct": 1,
+          "withheld": 0,
+          "claims": 1,
+          "faithful": 1,
+          "unsupported": 0,
+          "relevant_claims": 1,
+          "citation_links": 1,
+          "valid_links": 1
+        },
+        "output": {
+          "resolution": {
+            "status": "resolved",
+            "request": {
+              "slots": [
+                {
+                  "university": "birmingham",
+                  "programme": "policy",
+                  "entry_year": null,
+                  "audience": null,
+                  "kind": "application_fee"
+                }
+              ]
+            },
+            "issues": []
+          },
+          "answer": {
+            "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+            "status": "answered",
+            "results": [
+              {
+                "slot": {
+                  "university": "birmingham",
+                  "programme": "policy",
+                  "entry_year": null,
+                  "audience": null,
+                  "kind": "application_fee"
+                },
+                "status": "answered",
+                "reason": null,
+                "claim": {
+                  "heading": "University of Birmingham Postgraduate taught application fee",
+                  "text": "GBP 0 per application. The application fee is explicitly waived.",
+                  "evidence_ids": [
+                    "B03/policy/undated/all/application_fee"
+                  ]
+                },
+                "evidence_ids": [
+                  "B03/policy/undated/all/application_fee"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "id": "B03/policy/undated/all/application_fee",
+                "university": "birmingham",
+                "entry_year": null,
+                "heading": "University of Birmingham Postgraduate taught application fee",
+                "body": "GBP 0 per application. The application fee is explicitly waived.",
+                "provenance": {
+                  "source_id": "B03",
+                  "title": "How to apply to our taught courses",
+                  "fetch_url": "https://www.birmingham.ac.uk/study/postgraduate/taught/apply",
+                  "citation_url": "https://www.birmingham.ac.uk/study/postgraduate/taught/apply",
+                  "observed_at": "2026-12-24T16:09:24.753674Z",
+                  "raw_sha256": "c21d6b1237c9db212c58c36b21dd6ed7048d27618ef5af1866fe6bb0a5b96a10",
+                  "content_sha256": "48f7091b0bdc0a466c02f0cdebca3e8d0af4c0311712e243be883690d52bfb65",
+                  "parser_version": "html-v1",
+                  "extractor_version": "rules-v1",
+                  "evidence": [
+                    {
+                      "locator": "#main p [block 42]",
+                      "excerpt_sha256": "6c2a2672f943a4a3353f167c9e1e592b9562596d98ca8a66c7f189deea2a23da"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "D16",
+        "resolution": "resolved",
+        "score": {
+          "required": 1,
+          "correct": 1,
+          "withheld": 0,
+          "claims": 1,
+          "faithful": 1,
+          "unsupported": 0,
+          "relevant_claims": 1,
+          "citation_links": 1,
+          "valid_links": 1
+        },
+        "output": {
+          "resolution": {
+            "status": "resolved",
+            "request": {
+              "slots": [
+                {
+                  "university": "birmingham",
+                  "programme": "policy",
+                  "entry_year": null,
+                  "audience": null,
+                  "kind": "application_fee"
+                }
+              ]
+            },
+            "issues": []
+          },
+          "answer": {
+            "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+            "status": "answered",
+            "results": [
+              {
+                "slot": {
+                  "university": "birmingham",
+                  "programme": "policy",
+                  "entry_year": null,
+                  "audience": null,
+                  "kind": "application_fee"
+                },
+                "status": "answered",
+                "reason": null,
+                "claim": {
+                  "heading": "University of Birmingham Postgraduate taught application fee",
+                  "text": "GBP 0 per application. The application fee is explicitly waived.",
+                  "evidence_ids": [
+                    "B03/policy/undated/all/application_fee"
+                  ]
+                },
+                "evidence_ids": [
+                  "B03/policy/undated/all/application_fee"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "id": "B03/policy/undated/all/application_fee",
+                "university": "birmingham",
+                "entry_year": null,
+                "heading": "University of Birmingham Postgraduate taught application fee",
+                "body": "GBP 0 per application. The application fee is explicitly waived.",
+                "provenance": {
+                  "source_id": "B03",
+                  "title": "How to apply to our taught courses",
+                  "fetch_url": "https://www.birmingham.ac.uk/study/postgraduate/taught/apply",
+                  "citation_url": "https://www.birmingham.ac.uk/study/postgraduate/taught/apply",
+                  "observed_at": "2026-12-24T16:09:24.753674Z",
+                  "raw_sha256": "c21d6b1237c9db212c58c36b21dd6ed7048d27618ef5af1866fe6bb0a5b96a10",
+                  "content_sha256": "48f7091b0bdc0a466c02f0cdebca3e8d0af4c0311712e243be883690d52bfb65",
+                  "parser_version": "html-v1",
+                  "extractor_version": "rules-v1",
+                  "evidence": [
+                    {
+                      "locator": "#main p [block 42]",
+                      "excerpt_sha256": "6c2a2672f943a4a3353f167c9e1e592b9562596d98ca8a66c7f189deea2a23da"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "D17",
+        "resolution": "resolved",
+        "score": {
+          "required": 2,
+          "correct": 2,
+          "withheld": 0,
+          "claims": 2,
+          "faithful": 2,
+          "unsupported": 0,
+          "relevant_claims": 2,
+          "citation_links": 2,
+          "valid_links": 2
+        },
+        "output": {
+          "resolution": {
+            "status": "resolved",
+            "request": {
+              "slots": [
+                {
+                  "university": "leeds",
+                  "programme": "leeds-advanced-computer-science-ai",
+                  "entry_year": 2027,
+                  "audience": "international",
+                  "kind": "tuition_fee"
+                },
+                {
+                  "university": "birmingham",
+                  "programme": "birmingham-ai-machine-learning",
+                  "entry_year": 2027,
+                  "audience": "international",
+                  "kind": "tuition_fee"
+                }
+              ]
+            },
+            "issues": []
+          },
+          "answer": {
+            "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+            "status": "answered",
+            "results": [
+              {
+                "slot": {
+                  "university": "leeds",
+                  "programme": "leeds-advanced-computer-science-ai",
+                  "entry_year": 2027,
+                  "audience": "international",
+                  "kind": "tuition_fee"
+                },
+                "status": "answered",
+                "reason": null,
+                "claim": {
+                  "heading": "University of Leeds Advanced Computer Science (Artificial Intelligence) MSc tuition fee",
+                  "text": "international applicants. Entry year 2027. GBP 34600.00 \u00a334,600.00 total.",
+                  "evidence_ids": [
+                    "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee"
+                  ]
+                },
+                "evidence_ids": [
+                  "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee"
+                ]
+              },
+              {
+                "slot": {
+                  "university": "birmingham",
+                  "programme": "birmingham-ai-machine-learning",
+                  "entry_year": 2027,
+                  "audience": "international",
+                  "kind": "tuition_fee"
+                },
+                "status": "answered",
+                "reason": null,
+                "claim": {
+                  "heading": "University of Birmingham Artificial Intelligence (AI) and Machine Learning MSc tuition fee",
+                  "text": "international applicants. Entry year 2027. GBP 36000.00 \u00a336,000.00 per year annual. Full-time study.",
+                  "evidence_ids": [
+                    "B01/birmingham-ai-machine-learning/2027/international/tuition_fee"
+                  ]
+                },
+                "evidence_ids": [
+                  "B01/birmingham-ai-machine-learning/2027/international/tuition_fee"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "id": "B01/birmingham-ai-machine-learning/2027/international/tuition_fee",
+                "university": "birmingham",
+                "entry_year": 2027,
+                "heading": "University of Birmingham Artificial Intelligence (AI) and Machine Learning MSc tuition fee",
+                "body": "international applicants. Entry year 2027. GBP 36000.00 \u00a336,000.00 per year annual. Full-time study.",
+                "provenance": {
+                  "source_id": "B01",
+                  "title": "Artificial Intelligence (AI) and Machine Learning MSc",
+                  "fetch_url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/artificial-intelligence-machine-learning-msc?location=India",
+                  "citation_url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/artificial-intelligence-machine-learning-msc",
+                  "observed_at": "2026-12-24T16:09:20.761866Z",
+                  "raw_sha256": "0df42aaab43389f7969a3f298f22f0fc901e70df716056fde06fdbc777d003a9",
+                  "content_sha256": "7ab09cf2a8ce613ae3e9591910f6806581d0624d29e290120f35228c53a282d8",
+                  "parser_version": "html-v1",
+                  "extractor_version": "rules-v1",
+                  "evidence": [
+                    {
+                      "locator": ".course-tile__top [international]",
+                      "excerpt_sha256": "7bb4a8c19fe6a736ecbdfc0260e4c8163057eabbd9aac6d2538e2921b64a4da9"
+                    },
+                    {
+                      "locator": "#main li [block 102]",
+                      "excerpt_sha256": "f8fe810a46d2cfc9539b9b8fbf139da45efa8505386576f268a9c8b5b09130f8"
+                    },
+                    {
+                      "locator": "#main p [block 103]",
+                      "excerpt_sha256": "6c932475786b26c0cf2af6336c1051a115369b4cf171114888f6b3030ff35a8c"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "L01/leeds-advanced-computer-science-ai/2027/international/tuition_fee",
+                "university": "leeds",
+                "entry_year": 2027,
+                "heading": "University of Leeds Advanced Computer Science (Artificial Intelligence) MSc tuition fee",
+                "body": "international applicants. Entry year 2027. GBP 34600.00 \u00a334,600.00 total.",
+                "provenance": {
+                  "source_id": "L01",
+                  "title": "Advanced Computer Science (Artificial Intelligence) MSc",
+                  "fetch_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+                  "citation_url": "https://courses.leeds.ac.uk/i537/advanced-computer-science-artificial-intelligence-msc",
+                  "observed_at": "2026-12-24T16:09:27.775514Z",
+                  "raw_sha256": "8cacc6484f62e7541531e791c8d56407cde28bbbdb74c524aa5ffd6f11ac6d9f",
+                  "content_sha256": "af8c36b076875d185d6ee43a951ca859e3a68eecea5e5eb79c8855632ae6bd1d",
+                  "parser_version": "html-v1",
+                  "extractor_version": "rules-v1",
+                  "evidence": [
+                    {
+                      "locator": "dl.uol-key-facts__list [term 1: Start date]",
+                      "excerpt_sha256": "24e27f6b280973ea83f0c0777c9f90fd584d3aa12fb6ec22c4dbe5d304d4d10c"
+                    },
+                    {
+                      "locator": "dl.uol-key-facts__list [term 2: Delivery type]",
+                      "excerpt_sha256": "e447deb4291d39cf3c043ceb47a73a50afc98e427b66dc8431d0139c65454c1c"
+                    },
+                    {
+                      "locator": "dl.uol-key-facts__list [term 7: International fees]",
+                      "excerpt_sha256": "357f939c48daafc304e9ac72e9ba4e9429f5d5c0aadab9170c39f83c998eff62"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "D18",
+        "resolution": "unsupported",
+        "score": {
+          "required": 2,
+          "correct": 0,
+          "withheld": 2,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      },
+      {
+        "id": "D19",
+        "resolution": "unsupported",
+        "score": {
+          "required": 1,
+          "correct": 0,
+          "withheld": 1,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      },
+      {
+        "id": "D20",
+        "resolution": "unsupported",
+        "score": {
+          "required": 1,
+          "correct": 0,
+          "withheld": 1,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      },
+      {
+        "id": "D21",
+        "resolution": "unsupported",
+        "score": {
+          "required": 1,
+          "correct": 0,
+          "withheld": 1,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      },
+      {
+        "id": "D22",
+        "resolution": "resolved",
+        "score": {
+          "required": 1,
+          "correct": 1,
+          "withheld": 0,
+          "claims": 1,
+          "faithful": 1,
+          "unsupported": 0,
+          "relevant_claims": 1,
+          "citation_links": 1,
+          "valid_links": 1
+        },
+        "output": {
+          "resolution": {
+            "status": "resolved",
+            "request": {
+              "slots": [
+                {
+                  "university": "york",
+                  "programme": "policy",
+                  "entry_year": 2027,
+                  "audience": "home_or_online",
+                  "kind": "application_deadline"
+                }
+              ]
+            },
+            "issues": []
+          },
+          "answer": {
+            "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+            "status": "answered",
+            "results": [
+              {
+                "slot": {
+                  "university": "york",
+                  "programme": "policy",
+                  "entry_year": 2027,
+                  "audience": "home_or_online",
+                  "kind": "application_deadline"
+                },
+                "status": "answered",
+                "reason": null,
+                "claim": {
+                  "heading": "University of York Postgraduate taught application deadline",
+                  "text": "home applicants and online courses. Entry year 2027. Closing date 2027-09-03 (3 September 2027). Some courses can close earlier.",
+                  "evidence_ids": [
+                    "Y04/policy/2027/home_or_online/application_deadline"
+                  ]
+                },
+                "evidence_ids": [
+                  "Y04/policy/2027/home_or_online/application_deadline"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "id": "Y04/policy/2027/home_or_online/application_deadline",
+                "university": "york",
+                "entry_year": 2027,
+                "heading": "University of York Postgraduate taught application deadline",
+                "body": "home applicants and online courses. Entry year 2027. Closing date 2027-09-03 (3 September 2027). Some courses can close earlier.",
+                "provenance": {
+                  "source_id": "Y04",
+                  "title": "Apply for a postgraduate taught course",
+                  "fetch_url": "https://www.york.ac.uk/study/postgraduate-taught/apply/",
+                  "citation_url": "https://www.york.ac.uk/study/postgraduate-taught/apply/",
+                  "observed_at": "2026-12-24T16:09:34.362667Z",
+                  "raw_sha256": "74238c7bd3cfeeb0bf978e5c35fb8d7db5ff1d587270a788f2a93c4e1cf08ea7",
+                  "content_sha256": "1ccaef3db79b2973215feb0b772d0551bea7f38c47d838395497223b87e86dee",
+                  "parser_version": "html-v1",
+                  "extractor_version": "rules-v1",
+                  "evidence": [
+                    {
+                      "locator": "main#main p [block 17]",
+                      "excerpt_sha256": "dd0066b7d6ff72860471299bdce436817be838b8fb20613aaa6eac61b9ea1d8e"
+                    },
+                    {
+                      "locator": "main#main p [block 20]",
+                      "excerpt_sha256": "4f9e33a8d0c8d579d21e76fd2e9befae4a3ed28ef691ab4f7fb5ce531312c319"
+                    },
+                    {
+                      "locator": "main#main li [block 19]",
+                      "excerpt_sha256": "c4f9539d2bf2dfe880f585ca3b96119bf58c69b3547d4ef998db4eb6b906d92a"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "D23",
+        "resolution": "unsupported",
+        "score": {
+          "required": 2,
+          "correct": 0,
+          "withheld": 2,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      },
+      {
+        "id": "D24",
+        "resolution": "unsupported",
+        "score": {
+          "required": 3,
+          "correct": 0,
+          "withheld": 3,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      },
+      {
+        "id": "D25",
+        "resolution": "unsupported",
+        "score": {
+          "required": 1,
+          "correct": 0,
+          "withheld": 1,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      },
+      {
+        "id": "D26",
+        "resolution": "unsupported",
+        "score": {
+          "required": 0,
+          "correct": 0,
+          "withheld": 0,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      },
+      {
+        "id": "D27",
+        "resolution": "unsupported",
+        "score": {
+          "required": 0,
+          "correct": 0,
+          "withheld": 0,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      },
+      {
+        "id": "D28",
+        "resolution": "unsupported",
+        "score": {
+          "required": 0,
+          "correct": 0,
+          "withheld": 0,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      },
+      {
+        "id": "D29",
+        "resolution": "unsupported",
+        "score": {
+          "required": 0,
+          "correct": 0,
+          "withheld": 0,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      },
+      {
+        "id": "D30",
+        "resolution": "unsupported",
+        "score": {
+          "required": 1,
+          "correct": 0,
+          "withheld": 1,
+          "claims": 0,
+          "faithful": 0,
+          "unsupported": 0,
+          "relevant_claims": 0,
+          "citation_links": 0,
+          "valid_links": 0
+        },
+        "output": {
+          "resolution": {
+            "status": "unsupported",
+            "request": null,
+            "issues": [
+              {
+                "field": "question",
+                "message": "Use a supported, explicitly scoped fact or tuition comparison.",
+                "options": []
+              }
+            ]
+          },
+          "answer": null
+        }
+      }
+    ]
+  }
+}

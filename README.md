@@ -141,8 +141,8 @@ only undated or unspecified evidence, not arbitrary values. The programme key
 hiding conflicting records elsewhere in the corpus. The snapshot is historical,
 not a live freshness check.
 
-See [Phase 7 learning note](docs/learning/07-grounded-qa.md). Natural-language
-scope resolution is introduced in Increment 7.3 below; live model verification and answer evaluation remain Phase 7 tasks.
+See the [Phase 7 learning note](docs/learning/07-grounded-qa.md) for scope
+resolution, live model verification and answer evaluation.
 
 ### Optional local model-assisted evidence selection
 
@@ -163,7 +163,9 @@ must occur in the packed context, and each answerable slot must remain supported
 On model failure, invalid selection, or insufficient context budget, the
 original deterministic answer is preserved. No model download is triggered by
 the application. A deployment must ensure the Ollama instance uses local
-models, not remote aliases.
+models, not remote aliases. The response schema limits the model to the
+evidence IDs in its context. The application validates the selection again
+before rendering any claim.
 
 Open-ended natural-language scope resolution and live model quality evaluation are not
 part of this increment.
@@ -218,3 +220,39 @@ natural-language baseline, gold-scope diagnostic replay, explicit
 abstention tests and exact citation metrics. The original development
 questions exposed zero grammar coverage. Gold-scope replay measures
 answer-gate behaviour, not unrestricted natural-language QA accuracy.
+
+### Increment 7.5 - Tuition comparisons and broader question phrasing
+
+Questions can request multiple programme fees for a shared year and applicant
+category, or compare home and international rates for one programme. Each
+requested fee receives its own evidence-backed result or abstention.
+
+```sh
+uv run --locked python -m university_intelligence.qa benchmarks/phase4/corpus.json --question "Compare 2027 international tuition for Leeds Advanced Computer Science AI and Birmingham AI and Machine Learning MSc."
+```
+
+The expanded grammar also accepts additional phrasings for tuition, billing
+basis, application deadlines and general postgraduate taught application fees.
+See the [development results](benchmarks/phase7/REPORT.md#increment-75---expanded-question-coverage)
+for coverage and remaining gaps.
+
+### Increment 7.6 - Published IELTS requirements
+
+Ask for overall or component scores, or compare published requirements.
+
+```sh
+uv run --locked python -m university_intelligence.qa benchmarks/phase4/corpus.json --question "Compare IELTS requirements for Leeds Computer Science with AI and Birmingham AI."
+```
+
+If you omit the year, each programme must have exactly one applicable year
+scope in the snapshot. The reply carries the source dates or undated scopes
+for each result. A question about an English-medium degree waiver can return
+the published IELTS scores and flag the waiver question as unresolved.
+See the [development results](benchmarks/phase7/REPORT.md#increment-76---published-ielts-requirements).
+
+### Phase 7 verification
+
+The [closeout report](benchmarks/phase7/REPORT.md#phase-7-closeout) records the
+live local Ollama run, controlled safety and fallback checks, and replay of
+saved rankings through the natural-language path. The structured CLI works
+without a model. Held-out scoring is scheduled for Phase 13.

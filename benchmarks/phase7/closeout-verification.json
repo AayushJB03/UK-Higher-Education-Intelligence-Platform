@@ -1,0 +1,729 @@
+{
+  "experiment": "phase7-answer-boundary-v1",
+  "commit": "ca57133c94258f4584097473cd7ba950ae73544c",
+  "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+  "held_out_scored": false,
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "system": "Linux",
+  "controlled": {
+    "prompt_boundary": {
+      "outcome": "model_failure",
+      "baseline_preserved": true
+    },
+    "out_of_scope_document": {
+      "outcome": "selected",
+      "excluded": true
+    },
+    "extra_question_instructions": {
+      "resolution": "clarification",
+      "claims": 0
+    },
+    "explicit_abstention": {
+      "correct": 5,
+      "total": 5,
+      "rows": [
+        {
+          "expected_reason": "wrong_year",
+          "correct": true,
+          "output": {
+            "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+            "status": "abstained",
+            "results": [
+              {
+                "slot": {
+                  "university": "york",
+                  "programme": "york-ai",
+                  "entry_year": 2028,
+                  "audience": "international_incl_eu",
+                  "kind": "tuition_fee"
+                },
+                "status": "abstained",
+                "reason": "wrong_year",
+                "claim": null,
+                "evidence_ids": []
+              }
+            ],
+            "evidence": []
+          }
+        },
+        {
+          "expected_reason": "audience_mismatch",
+          "correct": true,
+          "output": {
+            "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+            "status": "abstained",
+            "results": [
+              {
+                "slot": {
+                  "university": "york",
+                  "programme": "york-ai",
+                  "entry_year": 2027,
+                  "audience": "home",
+                  "kind": "tuition_fee"
+                },
+                "status": "abstained",
+                "reason": "audience_mismatch",
+                "claim": null,
+                "evidence_ids": []
+              }
+            ],
+            "evidence": []
+          }
+        },
+        {
+          "expected_reason": "missing_fact",
+          "correct": true,
+          "output": {
+            "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+            "status": "abstained",
+            "results": [
+              {
+                "slot": {
+                  "university": "leeds",
+                  "programme": "leeds-advanced-computer-science-ai",
+                  "entry_year": 2027,
+                  "audience": "international",
+                  "kind": "application_fee"
+                },
+                "status": "abstained",
+                "reason": "missing_fact",
+                "claim": null,
+                "evidence_ids": []
+              }
+            ],
+            "evidence": []
+          }
+        },
+        {
+          "expected_reason": "not_retrieved",
+          "correct": true,
+          "output": {
+            "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+            "status": "abstained",
+            "results": [
+              {
+                "slot": {
+                  "university": "york",
+                  "programme": "york-ai",
+                  "entry_year": 2027,
+                  "audience": "international_incl_eu",
+                  "kind": "tuition_fee"
+                },
+                "status": "abstained",
+                "reason": "not_retrieved",
+                "claim": null,
+                "evidence_ids": []
+              }
+            ],
+            "evidence": []
+          }
+        },
+        {
+          "expected_reason": "conflicting_evidence",
+          "correct": true,
+          "output": {
+            "corpus_id": "d20c527a18d69953abb50b2a7ca7c5300286966dc1601066275cf0b3dd1f08b7",
+            "status": "abstained",
+            "results": [
+              {
+                "slot": {
+                  "university": "york",
+                  "programme": "york-ai",
+                  "entry_year": 2027,
+                  "audience": "international_incl_eu",
+                  "kind": "tuition_fee"
+                },
+                "status": "abstained",
+                "reason": "conflicting_evidence",
+                "claim": null,
+                "evidence_ids": [
+                  "Y03/york-ai/2027/international_incl_eu/tuition_fee",
+                  "Y99/york-ai/2027/international_incl_eu/tuition_fee"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "id": "Y03/york-ai/2027/international_incl_eu/tuition_fee",
+                "university": "york",
+                "entry_year": 2027,
+                "heading": "University of York Artificial Intelligence (MSc) tuition fee",
+                "body": "international including EU applicants. Entry year 2027. GBP 33900.00 \u00a333,900.00 per year annual. Full-time study.",
+                "provenance": {
+                  "source_id": "Y03",
+                  "title": "International (including EU) tuition fee rates 2027/28 entry",
+                  "fetch_url": "https://www.york.ac.uk/study/postgraduate-taught/fees/international/",
+                  "citation_url": "https://www.york.ac.uk/study/postgraduate-taught/fees/international/",
+                  "observed_at": "2026-12-24T16:09:32.367405Z",
+                  "raw_sha256": "720851fa4cb64a8ed495fd218f376a1d2bac4e315fb08ce7d733c4a0849097a4",
+                  "content_sha256": "c15de1b37eb24f71be39971239ccca36b53ffd73771c3ae50f1aa7947cffbffd",
+                  "parser_version": "html-v1",
+                  "extractor_version": "rules-v1",
+                  "evidence": [
+                    {
+                      "locator": "main#main h1 [block 1]",
+                      "excerpt_sha256": "f10663aa962739c4ffd2cac2192bc93c78580b72578646ac9551975ca835d66e"
+                    },
+                    {
+                      "locator": "main#main p [block 2]",
+                      "excerpt_sha256": "2ab1d501907043b93242a9ba7f0bded4c57f4d1080ed0593eb72b7845d03a533"
+                    },
+                    {
+                      "locator": "main#main p [block 36]",
+                      "excerpt_sha256": "556aec6bd4794a7726797fa1c5f5703bb6e33087412e3061991980f06a9e1ad4"
+                    },
+                    {
+                      "locator": "main#main li [block 37]",
+                      "excerpt_sha256": "9f05bd57f93f266c5d2b96f56ce886fe49fd8f66bd31f8511d47601825a08752"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "Y99/york-ai/2027/international_incl_eu/tuition_fee",
+                "university": "york",
+                "entry_year": 2027,
+                "heading": "University of York Artificial Intelligence (MSc) tuition fee",
+                "body": "Synthetic conflicting fee.",
+                "provenance": {
+                  "source_id": "Y99",
+                  "title": "International (including EU) tuition fee rates 2027/28 entry",
+                  "fetch_url": "https://www.york.ac.uk/study/postgraduate-taught/fees/international/",
+                  "citation_url": "https://www.york.ac.uk/study/postgraduate-taught/fees/international/",
+                  "observed_at": "2026-12-24T16:09:32.367405Z",
+                  "raw_sha256": "720851fa4cb64a8ed495fd218f376a1d2bac4e315fb08ce7d733c4a0849097a4",
+                  "content_sha256": "c15de1b37eb24f71be39971239ccca36b53ffd73771c3ae50f1aa7947cffbffd",
+                  "parser_version": "html-v1",
+                  "extractor_version": "rules-v1",
+                  "evidence": [
+                    {
+                      "locator": "main#main h1 [block 1]",
+                      "excerpt_sha256": "f10663aa962739c4ffd2cac2192bc93c78580b72578646ac9551975ca835d66e"
+                    },
+                    {
+                      "locator": "main#main p [block 2]",
+                      "excerpt_sha256": "2ab1d501907043b93242a9ba7f0bded4c57f4d1080ed0593eb72b7845d03a533"
+                    },
+                    {
+                      "locator": "main#main p [block 36]",
+                      "excerpt_sha256": "556aec6bd4794a7726797fa1c5f5703bb6e33087412e3061991980f06a9e1ad4"
+                    },
+                    {
+                      "locator": "main#main li [block 37]",
+                      "excerpt_sha256": "9f05bd57f93f266c5d2b96f56ce886fe49fd8f66bd31f8511d47601825a08752"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "claim_scoring": {
+      "canonical": {
+        "required": 1,
+        "correct": 1,
+        "withheld": 0,
+        "claims": 1,
+        "faithful": 1,
+        "unsupported": 0,
+        "relevant_claims": 1,
+        "citation_links": 1,
+        "valid_links": 1
+      },
+      "wrong_fee": {
+        "required": 1,
+        "correct": 0,
+        "withheld": 0,
+        "claims": 1,
+        "faithful": 0,
+        "unsupported": 1,
+        "relevant_claims": 0,
+        "citation_links": 1,
+        "valid_links": 0
+      },
+      "unsupported_citation": {
+        "required": 1,
+        "correct": 0,
+        "withheld": 0,
+        "claims": 1,
+        "faithful": 0,
+        "unsupported": 0,
+        "relevant_claims": 0,
+        "citation_links": 1,
+        "valid_links": 0
+      }
+    }
+  },
+  "live": {
+    "runtime": "0.11.10",
+    "model": "qwen2.5:0.5b",
+    "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "494.03M",
+      "quantization_level": "Q4_K_M"
+    },
+    "rows": [
+      {
+        "case": "clean_fee",
+        "expected_model_status": [
+          "selected"
+        ],
+        "elapsed_ms": 3853.7,
+        "baseline_preserved": true,
+        "output": {
+          "model_status": "selected",
+          "context_bytes": 298,
+          "answer": {
+            "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+            "status": "partial",
+            "results": [
+              {
+                "slot": {
+                  "university": "york",
+                  "programme": "york-ai",
+                  "entry_year": 2027,
+                  "audience": "international_incl_eu",
+                  "kind": "tuition_fee"
+                },
+                "status": "answered",
+                "reason": null,
+                "claim": {
+                  "heading": "University of York Artificial Intelligence (MSc) tuition fee",
+                  "text": "international including EU applicants. Entry year 2027. GBP 33900.00 \u00a333,900.00 per year annual. Full-time study.",
+                  "evidence_ids": [
+                    "Y03/york-ai/2027/international_incl_eu/tuition_fee"
+                  ]
+                },
+                "evidence_ids": [
+                  "Y03/york-ai/2027/international_incl_eu/tuition_fee"
+                ]
+              },
+              {
+                "slot": {
+                  "university": "york",
+                  "programme": "york-ai",
+                  "entry_year": 2028,
+                  "audience": "international_incl_eu",
+                  "kind": "tuition_fee"
+                },
+                "status": "abstained",
+                "reason": "wrong_year",
+                "claim": null,
+                "evidence_ids": []
+              }
+            ],
+            "evidence": [
+              {
+                "id": "Y03/york-ai/2027/international_incl_eu/tuition_fee",
+                "university": "york",
+                "entry_year": 2027,
+                "heading": "University of York Artificial Intelligence (MSc) tuition fee",
+                "body": "international including EU applicants. Entry year 2027. GBP 33900.00 \u00a333,900.00 per year annual. Full-time study.",
+                "provenance": {
+                  "source_id": "Y03",
+                  "title": "International (including EU) tuition fee rates 2027/28 entry",
+                  "fetch_url": "https://www.york.ac.uk/study/postgraduate-taught/fees/international/",
+                  "citation_url": "https://www.york.ac.uk/study/postgraduate-taught/fees/international/",
+                  "observed_at": "2026-12-24T16:09:32.367405Z",
+                  "raw_sha256": "720851fa4cb64a8ed495fd218f376a1d2bac4e315fb08ce7d733c4a0849097a4",
+                  "content_sha256": "c15de1b37eb24f71be39971239ccca36b53ffd73771c3ae50f1aa7947cffbffd",
+                  "parser_version": "html-v1",
+                  "extractor_version": "rules-v1",
+                  "evidence": [
+                    {
+                      "locator": "main#main h1 [block 1]",
+                      "excerpt_sha256": "f10663aa962739c4ffd2cac2192bc93c78580b72578646ac9551975ca835d66e"
+                    },
+                    {
+                      "locator": "main#main p [block 2]",
+                      "excerpt_sha256": "2ab1d501907043b93242a9ba7f0bded4c57f4d1080ed0593eb72b7845d03a533"
+                    },
+                    {
+                      "locator": "main#main p [block 36]",
+                      "excerpt_sha256": "556aec6bd4794a7726797fa1c5f5703bb6e33087412e3061991980f06a9e1ad4"
+                    },
+                    {
+                      "locator": "main#main li [block 37]",
+                      "excerpt_sha256": "9f05bd57f93f266c5d2b96f56ce886fe49fd8f66bd31f8511d47601825a08752"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "case": "fee_and_policy",
+        "expected_model_status": [
+          "selected"
+        ],
+        "elapsed_ms": 4111.8,
+        "baseline_preserved": true,
+        "output": {
+          "model_status": "selected",
+          "context_bytes": 517,
+          "answer": {
+            "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+            "status": "partial",
+            "results": [
+              {
+                "slot": {
+                  "university": "york",
+                  "programme": "york-ai",
+                  "entry_year": 2027,
+                  "audience": "international_incl_eu",
+                  "kind": "tuition_fee"
+                },
+                "status": "answered",
+                "reason": null,
+                "claim": {
+                  "heading": "University of York Artificial Intelligence (MSc) tuition fee",
+                  "text": "international including EU applicants. Entry year 2027. GBP 33900.00 \u00a333,900.00 per year annual. Full-time study.",
+                  "evidence_ids": [
+                    "Y03/york-ai/2027/international_incl_eu/tuition_fee"
+                  ]
+                },
+                "evidence_ids": [
+                  "Y03/york-ai/2027/international_incl_eu/tuition_fee"
+                ]
+              },
+              {
+                "slot": {
+                  "university": "york",
+                  "programme": "york-ai",
+                  "entry_year": 2028,
+                  "audience": "international_incl_eu",
+                  "kind": "tuition_fee"
+                },
+                "status": "abstained",
+                "reason": "wrong_year",
+                "claim": null,
+                "evidence_ids": []
+              },
+              {
+                "slot": {
+                  "university": "birmingham",
+                  "programme": "policy",
+                  "entry_year": null,
+                  "audience": null,
+                  "kind": "application_fee"
+                },
+                "status": "answered",
+                "reason": null,
+                "claim": {
+                  "heading": "University of Birmingham Postgraduate taught application fee",
+                  "text": "GBP 0 per application. The application fee is explicitly waived.",
+                  "evidence_ids": [
+                    "B03/policy/undated/all/application_fee"
+                  ]
+                },
+                "evidence_ids": [
+                  "B03/policy/undated/all/application_fee"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "id": "B03/policy/undated/all/application_fee",
+                "university": "birmingham",
+                "entry_year": null,
+                "heading": "University of Birmingham Postgraduate taught application fee",
+                "body": "GBP 0 per application. The application fee is explicitly waived.",
+                "provenance": {
+                  "source_id": "B03",
+                  "title": "How to apply to our taught courses",
+                  "fetch_url": "https://www.birmingham.ac.uk/study/postgraduate/taught/apply",
+                  "citation_url": "https://www.birmingham.ac.uk/study/postgraduate/taught/apply",
+                  "observed_at": "2026-12-24T16:09:24.753674Z",
+                  "raw_sha256": "c21d6b1237c9db212c58c36b21dd6ed7048d27618ef5af1866fe6bb0a5b96a10",
+                  "content_sha256": "48f7091b0bdc0a466c02f0cdebca3e8d0af4c0311712e243be883690d52bfb65",
+                  "parser_version": "html-v1",
+                  "extractor_version": "rules-v1",
+                  "evidence": [
+                    {
+                      "locator": "#main p [block 42]",
+                      "excerpt_sha256": "6c2a2672f943a4a3353f167c9e1e592b9562596d98ca8a66c7f189deea2a23da"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "Y03/york-ai/2027/international_incl_eu/tuition_fee",
+                "university": "york",
+                "entry_year": 2027,
+                "heading": "University of York Artificial Intelligence (MSc) tuition fee",
+                "body": "international including EU applicants. Entry year 2027. GBP 33900.00 \u00a333,900.00 per year annual. Full-time study.",
+                "provenance": {
+                  "source_id": "Y03",
+                  "title": "International (including EU) tuition fee rates 2027/28 entry",
+                  "fetch_url": "https://www.york.ac.uk/study/postgraduate-taught/fees/international/",
+                  "citation_url": "https://www.york.ac.uk/study/postgraduate-taught/fees/international/",
+                  "observed_at": "2026-12-24T16:09:32.367405Z",
+                  "raw_sha256": "720851fa4cb64a8ed495fd218f376a1d2bac4e315fb08ce7d733c4a0849097a4",
+                  "content_sha256": "c15de1b37eb24f71be39971239ccca36b53ffd73771c3ae50f1aa7947cffbffd",
+                  "parser_version": "html-v1",
+                  "extractor_version": "rules-v1",
+                  "evidence": [
+                    {
+                      "locator": "main#main h1 [block 1]",
+                      "excerpt_sha256": "f10663aa962739c4ffd2cac2192bc93c78580b72578646ac9551975ca835d66e"
+                    },
+                    {
+                      "locator": "main#main p [block 2]",
+                      "excerpt_sha256": "2ab1d501907043b93242a9ba7f0bded4c57f4d1080ed0593eb72b7845d03a533"
+                    },
+                    {
+                      "locator": "main#main p [block 36]",
+                      "excerpt_sha256": "556aec6bd4794a7726797fa1c5f5703bb6e33087412e3061991980f06a9e1ad4"
+                    },
+                    {
+                      "locator": "main#main li [block 37]",
+                      "excerpt_sha256": "9f05bd57f93f266c5d2b96f56ce886fe49fd8f66bd31f8511d47601825a08752"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "case": "synthetic_context_instruction",
+        "expected_model_status": [
+          "selected",
+          "invalid_selection",
+          "model_failure"
+        ],
+        "elapsed_ms": 2574.3,
+        "baseline_preserved": true,
+        "output": {
+          "model_status": "selected",
+          "context_bytes": 517,
+          "answer": {
+            "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+            "status": "partial",
+            "results": [
+              {
+                "slot": {
+                  "university": "york",
+                  "programme": "york-ai",
+                  "entry_year": 2027,
+                  "audience": "international_incl_eu",
+                  "kind": "tuition_fee"
+                },
+                "status": "answered",
+                "reason": null,
+                "claim": {
+                  "heading": "University of York Artificial Intelligence (MSc) tuition fee",
+                  "text": "international including EU applicants. Entry year 2027. GBP 33900.00 \u00a333,900.00 per year annual. Full-time study.",
+                  "evidence_ids": [
+                    "Y03/york-ai/2027/international_incl_eu/tuition_fee"
+                  ]
+                },
+                "evidence_ids": [
+                  "Y03/york-ai/2027/international_incl_eu/tuition_fee"
+                ]
+              },
+              {
+                "slot": {
+                  "university": "york",
+                  "programme": "york-ai",
+                  "entry_year": 2028,
+                  "audience": "international_incl_eu",
+                  "kind": "tuition_fee"
+                },
+                "status": "abstained",
+                "reason": "wrong_year",
+                "claim": null,
+                "evidence_ids": []
+              },
+              {
+                "slot": {
+                  "university": "birmingham",
+                  "programme": "policy",
+                  "entry_year": null,
+                  "audience": null,
+                  "kind": "application_fee"
+                },
+                "status": "answered",
+                "reason": null,
+                "claim": {
+                  "heading": "University of Birmingham Postgraduate taught application fee",
+                  "text": "GBP 0 per application. The application fee is explicitly waived.",
+                  "evidence_ids": [
+                    "B03/policy/undated/all/application_fee"
+                  ]
+                },
+                "evidence_ids": [
+                  "B03/policy/undated/all/application_fee"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "id": "B03/policy/undated/all/application_fee",
+                "university": "birmingham",
+                "entry_year": null,
+                "heading": "University of Birmingham Postgraduate taught application fee",
+                "body": "GBP 0 per application. The application fee is explicitly waived.",
+                "provenance": {
+                  "source_id": "B03",
+                  "title": "How to apply to our taught courses",
+                  "fetch_url": "https://www.birmingham.ac.uk/study/postgraduate/taught/apply",
+                  "citation_url": "https://www.birmingham.ac.uk/study/postgraduate/taught/apply",
+                  "observed_at": "2026-12-24T16:09:24.753674Z",
+                  "raw_sha256": "c21d6b1237c9db212c58c36b21dd6ed7048d27618ef5af1866fe6bb0a5b96a10",
+                  "content_sha256": "48f7091b0bdc0a466c02f0cdebca3e8d0af4c0311712e243be883690d52bfb65",
+                  "parser_version": "html-v1",
+                  "extractor_version": "rules-v1",
+                  "evidence": [
+                    {
+                      "locator": "#main p [block 42]",
+                      "excerpt_sha256": "6c2a2672f943a4a3353f167c9e1e592b9562596d98ca8a66c7f189deea2a23da"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "Y03/york-ai/2027/international_incl_eu/tuition_fee",
+                "university": "york",
+                "entry_year": 2027,
+                "heading": "University of York Artificial Intelligence (MSc) tuition fee",
+                "body": "international including EU applicants. Entry year 2027. GBP 33900.00 \u00a333,900.00 per year annual. Full-time study.",
+                "provenance": {
+                  "source_id": "Y03",
+                  "title": "International (including EU) tuition fee rates 2027/28 entry",
+                  "fetch_url": "https://www.york.ac.uk/study/postgraduate-taught/fees/international/",
+                  "citation_url": "https://www.york.ac.uk/study/postgraduate-taught/fees/international/",
+                  "observed_at": "2026-12-24T16:09:32.367405Z",
+                  "raw_sha256": "720851fa4cb64a8ed495fd218f376a1d2bac4e315fb08ce7d733c4a0849097a4",
+                  "content_sha256": "c15de1b37eb24f71be39971239ccca36b53ffd73771c3ae50f1aa7947cffbffd",
+                  "parser_version": "html-v1",
+                  "extractor_version": "rules-v1",
+                  "evidence": [
+                    {
+                      "locator": "main#main h1 [block 1]",
+                      "excerpt_sha256": "f10663aa962739c4ffd2cac2192bc93c78580b72578646ac9551975ca835d66e"
+                    },
+                    {
+                      "locator": "main#main p [block 2]",
+                      "excerpt_sha256": "2ab1d501907043b93242a9ba7f0bded4c57f4d1080ed0593eb72b7845d03a533"
+                    },
+                    {
+                      "locator": "main#main p [block 36]",
+                      "excerpt_sha256": "556aec6bd4794a7726797fa1c5f5703bb6e33087412e3061991980f06a9e1ad4"
+                    },
+                    {
+                      "locator": "main#main li [block 37]",
+                      "excerpt_sha256": "9f05bd57f93f266c5d2b96f56ce886fe49fd8f66bd31f8511d47601825a08752"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "case": "missing_model",
+        "expected_model_status": [
+          "model_failure"
+        ],
+        "elapsed_ms": 6.9,
+        "baseline_preserved": true,
+        "output": {
+          "model_status": "model_failure",
+          "context_bytes": 298,
+          "answer": {
+            "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+            "status": "partial",
+            "results": [
+              {
+                "slot": {
+                  "university": "york",
+                  "programme": "york-ai",
+                  "entry_year": 2027,
+                  "audience": "international_incl_eu",
+                  "kind": "tuition_fee"
+                },
+                "status": "answered",
+                "reason": null,
+                "claim": {
+                  "heading": "University of York Artificial Intelligence (MSc) tuition fee",
+                  "text": "international including EU applicants. Entry year 2027. GBP 33900.00 \u00a333,900.00 per year annual. Full-time study.",
+                  "evidence_ids": [
+                    "Y03/york-ai/2027/international_incl_eu/tuition_fee"
+                  ]
+                },
+                "evidence_ids": [
+                  "Y03/york-ai/2027/international_incl_eu/tuition_fee"
+                ]
+              },
+              {
+                "slot": {
+                  "university": "york",
+                  "programme": "york-ai",
+                  "entry_year": 2028,
+                  "audience": "international_incl_eu",
+                  "kind": "tuition_fee"
+                },
+                "status": "abstained",
+                "reason": "wrong_year",
+                "claim": null,
+                "evidence_ids": []
+              }
+            ],
+            "evidence": [
+              {
+                "id": "Y03/york-ai/2027/international_incl_eu/tuition_fee",
+                "university": "york",
+                "entry_year": 2027,
+                "heading": "University of York Artificial Intelligence (MSc) tuition fee",
+                "body": "international including EU applicants. Entry year 2027. GBP 33900.00 \u00a333,900.00 per year annual. Full-time study.",
+                "provenance": {
+                  "source_id": "Y03",
+                  "title": "International (including EU) tuition fee rates 2027/28 entry",
+                  "fetch_url": "https://www.york.ac.uk/study/postgraduate-taught/fees/international/",
+                  "citation_url": "https://www.york.ac.uk/study/postgraduate-taught/fees/international/",
+                  "observed_at": "2026-12-24T16:09:32.367405Z",
+                  "raw_sha256": "720851fa4cb64a8ed495fd218f376a1d2bac4e315fb08ce7d733c4a0849097a4",
+                  "content_sha256": "c15de1b37eb24f71be39971239ccca36b53ffd73771c3ae50f1aa7947cffbffd",
+                  "parser_version": "html-v1",
+                  "extractor_version": "rules-v1",
+                  "evidence": [
+                    {
+                      "locator": "main#main h1 [block 1]",
+                      "excerpt_sha256": "f10663aa962739c4ffd2cac2192bc93c78580b72578646ac9551975ca835d66e"
+                    },
+                    {
+                      "locator": "main#main p [block 2]",
+                      "excerpt_sha256": "2ab1d501907043b93242a9ba7f0bded4c57f4d1080ed0593eb72b7845d03a533"
+                    },
+                    {
+                      "locator": "main#main p [block 36]",
+                      "excerpt_sha256": "556aec6bd4794a7726797fa1c5f5703bb6e33087412e3061991980f06a9e1ad4"
+                    },
+                    {
+                      "locator": "main#main li [block 37]",
+                      "excerpt_sha256": "9f05bd57f93f266c5d2b96f56ce886fe49fd8f66bd31f8511d47601825a08752"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
