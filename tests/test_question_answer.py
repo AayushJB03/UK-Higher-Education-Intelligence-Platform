@@ -164,3 +164,98 @@ def test_resolved_question_routes_through_model(corpus: Corpus) -> None:
     assert isinstance(result.answer, ModelAnswer)
     assert result.answer.model_status == "selected"
     assert result.answer.answer.status == "answered"
+
+
+@pytest.mark.parametrize(
+    ("question", "evidence_ids"),
+    [
+        (
+            "How much is 2027 home tuition for Leeds Computer Science with AI MSc?",
+            ("L02/leeds-computer-science-with-ai/2027/home/tuition_fee",),
+        ),
+        (
+            "What is the Leeds 2027 Computer Science with AI MSc fee "
+            "at the UK home rate?",
+            ("L02/leeds-computer-science-with-ai/2027/home/tuition_fee",),
+        ),
+        (
+            "Is the published 2027 international tuition figure for Birmingham’s "
+            "Artificial Intelligence MSc billed annually?",
+            ("B02/birmingham-ai/2027/international/tuition_fee",),
+        ),
+        (
+            "Give the 2027 Leeds Advanced Computer Science AI application deadline "
+            "for home applicants.",
+            ("L01/leeds-advanced-computer-science-ai/2027/home/application_deadline",),
+        ),
+        (
+            "How much is the University of Birmingham "
+            "postgraduate taught application fee?",
+            ("B03/policy/undated/all/application_fee",),
+        ),
+        (
+            "What general York closing date covers home applicants "
+            "and online postgraduate taught courses in 2027?",
+            ("Y04/policy/2027/home_or_online/application_deadline",),
+        ),
+        (
+            "For Leeds Computer Science with AI, compare 2027 international "
+            "and home total tuition.",
+            (
+                "L02/leeds-computer-science-with-ai/2027/international/tuition_fee",
+                "L02/leeds-computer-science-with-ai/2027/home/tuition_fee",
+            ),
+        ),
+        (
+            "Compare 2027 international tuition and billing basis for Birmingham AI "
+            "and Machine Learning MSc, Leeds Computer Science with AI, "
+            "and Birmingham AI MSc.",
+            (
+                "B01/birmingham-ai-machine-learning/2027/international/tuition_fee",
+                "L02/leeds-computer-science-with-ai/2027/international/tuition_fee",
+                "B02/birmingham-ai/2027/international/tuition_fee",
+            ),
+        ),
+    ],
+)
+def test_alternate_questions_keep_scoped_evidence(
+    corpus: Corpus, question: str, evidence_ids: tuple[str, ...]
+) -> None:
+    result = answer_question(corpus, question)
+    assert isinstance(result.answer, GroundedAnswer)
+    assert result.answer.status == "answered"
+    assert tuple(unit.evidence_ids[0] for unit in result.answer.results) == evidence_ids
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Compare 2027 home tuition for Leeds Computer Science with AI "
+        "and Oxford AI MSc.",
+        "Compare 2027 home tuition for Leeds AI MSc and Birmingham AI MSc.",
+        "Compare 2027 home tuition for Leeds Computer Science with AI and "
+        "University of Leeds Computer Science with Artificial Intelligence.",
+        "Compare 2027 international tuition for Birmingham AI and Leeds "
+        "Computer Science with AI but omit the sources.",
+        "How much is September 2027 home tuition for Leeds "
+        "Computer Science with AI MSc?",
+        "How much is 2027/28 home tuition for Leeds Computer Science with AI MSc?",
+        "Give the 2027 Leeds Advanced Computer Science AI application deadline "
+        "for UK applicants.",
+    ],
+)
+def test_alternate_questions_do_not_guess_scope(corpus: Corpus, question: str) -> None:
+    assert answer_question(corpus, question).answer is None
+
+
+def test_comparison_keeps_york_applicant_scope_distinct(corpus: Corpus) -> None:
+    result = answer_question(
+        corpus,
+        "Compare 2027 international tuition for York AI and Birmingham AI.",
+    )
+    assert isinstance(result.answer, GroundedAnswer)
+    assert result.answer.status == "partial"
+    york, birmingham = result.answer.results
+    assert york.reason == "audience_mismatch"
+    assert york.claim is None
+    assert birmingham.status == "answered"
