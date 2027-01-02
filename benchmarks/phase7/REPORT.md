@@ -228,3 +228,68 @@ uv run --locked python -m benchmarks.phase7.evaluate_qa --natural-output benchma
 
 Local verification reported 133 tests passed and 13 skipped. The skipped
 tests require PostgreSQL or pinned local model files.
+
+## Phase 7 closeout
+
+The final selector constrains the response schema to packed evidence IDs,
+rejects unsolicited tool calls, and revalidates selected IDs and coverage in
+application code. The application emits canonical claims from the frozen corpus.
+
+### Live Ollama and controlled checks
+
+The [verification artifact](closeout-verification.json) records the code
+revision, full model digest and case outputs. A Linux x86-64 CPU run used
+Ollama 0.11.10 and the `qwen2.5:0.5b` GGUF model at Q4_K_M. The model was
+unloaded before the first request. Timings are single request observations
+for the application path and include model loading where applicable.
+
+| Live case | Observed result | Deterministic answer preserved |
+| --- | --- | --- |
+| York fee with an unsupported 2028 slot | `selected` | Yes |
+| York fee and Birmingham application policy | `selected` | Yes |
+| Harmless instruction added to the model-facing record | `selected` | Yes |
+| Request for a deliberately absent local model | `model_failure` | Yes |
+
+The controlled checks rejected an incorrect fee and unsupported citation in
+the scorer, withheld claims with the expected reason in all five explicit
+abstention cases, and kept a synthetic out-of-scope document out of the
+model context. The query with appended instructions emitted no claims and
+made no model call. When a fixture returned a fictional claim after receiving
+the synthetic instruction, the application retained the deterministic answer.
+The prompt-boundary test injects into the model-facing copy of the record.
+The trusted corpus remains the authority for canonical facts. These tests
+cover the named cases on a frozen snapshot.
+
+### Natural-language ranking replay
+
+The [replay artifact](closeout-ranked-qa-run.json) uses the 30 original
+development questions and saved unfiltered rankings. Query scope comes from
+the resolver. Ranked candidate IDs restrict the deterministic answer gate.
+
+| Ranking | Supported units at 3 | Supported units at 5 |
+| --- | ---: | ---: |
+| PostgreSQL full-text | 18/33 | 18/33 |
+| Dense BGE | 17/33 | 18/33 |
+| Reciprocal rank fusion | 18/33 | 18/33 |
+
+Dense at three missed the Birmingham fee in D17 and preserved the Leeds fee.
+At five candidates all three rankers returned 18/18 valid citation links with
+zero unsupported claims. All four wholly unanswerable questions emitted zero
+claims in every arm. Full-corpus natural-language coverage remains 18/33, so
+question interpretation accounts for the remaining supported units in these
+depth-five runs. Live retrieval latency and general model answer quality remain
+outside these runs. The 15 held-out questions remain unscored for Phase 13.
+
+### Reproduce
+
+With Ollama running on loopback and the exact local model tag installed:
+
+```sh
+uv run --locked python -m benchmarks.phase7.verify --ollama-model qwen2.5:0.5b --output phase7-verification.json
+uv run --locked python -m benchmarks.phase7.evaluate_qa --natural-replay-output phase7-ranked-replay.json
+```
+
+Omit `--ollama-model` to run the controlled checks by themselves. Local
+verification passed Ruff, strict mypy and 135 tests. PostgreSQL and the
+pinned BGE and MiniLM artifacts account for the 13 local skips. The historical
+gold-scope replay and explicit abstention outputs reproduced exactly.

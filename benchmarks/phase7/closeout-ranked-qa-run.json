@@ -1,0 +1,6473 @@
+{
+  "experiment": "phase7-qa-natural-unfiltered-replay-v1",
+  "corpus_id": "5cb36b3a4512df1caf96f1511b2c1584ba4d0c5a69df692ace0b07b2dff27d6a",
+  "development_sha256": "eab361633bd98992c285311ee520884d2d6aac0d4eae8cfa1b4d1bff3ae8d86d",
+  "python": "3.12.14",
+  "source_sha256": {
+    "university_intelligence/qa/__init__.py": "48b2d80d890152a172eb6d521aa66f6b8c5c8512f57c90d2bc9489364101aea0",
+    "university_intelligence/qa/__main__.py": "d0fdd45cf474a2b49af5fe484e3d3e1fa840352b700eeba6c7e6f488cf2a3eb3",
+    "university_intelligence/qa/context.py": "cc7d7d982d8ee33379e264034a23f7f923ce089750dc72c42130acfb054082d4",
+    "university_intelligence/qa/evaluate.py": "d1a4ee25c1ad571e6690cb1940a2bc8ce057d40c4c37a3ebf358af762193edcd",
+    "university_intelligence/qa/grounded.py": "e53df9631533a527154b5f7833a18e2741f9f496d6790699e1b2b275b60f63e6",
+    "university_intelligence/qa/model_answer.py": "fd037acf65aaf127562ae1cbc53946fa535499b083dbdda7563db95ddf7a88f3",
+    "university_intelligence/qa/ollama.py": "c9bff594cff4fa30a1ec36525f3c18cae2fa8594f97a4b69fededae0533b4061",
+    "university_intelligence/qa/question_answer.py": "d931b0bf8479fb135ec391fd3cb04f252d04e86a74a0751c2790d0153d607229",
+    "university_intelligence/qa/questions.py": "9898e7f236c8e40292a51319645aaf103b02a24f5c8c089420b067a6a6dac86f",
+    "benchmarks/phase7/evaluate_qa.py": "f64c770a19c2d437e7202d5d562e9ee3df1dd8523b6bed181bf4d5d5362bbd7e"
+  },
+  "ranking_artifacts": {
+    "fts": {
+      "file": "phase6/fts-run.json",
+      "sha256": "b1df47247b7238d61dbe27442f02eda919bd6bd294a01a2d4f7c0c8ea2a12e4c"
+    },
+    "dense": {
+      "file": "phase6/dense-run.json",
+      "sha256": "0eba44361bd7231f3a3a7cdf8e4dd0cfdf9a79a3cded78324f11b0edd26aeff5"
+    },
+    "rrf": {
+      "file": "phase6/rrf-10-run.json",
+      "sha256": "7e978ae4461282116db0bab8ab4d5e65b6e48db13a45b3675d17d97f6d00f8d2"
+    }
+  },
+  "held_out_scored": false,
+  "arms": {
+    "fts@3": {
+      "mode": "natural",
+      "depth": 3,
+      "resolution_counts": {
+        "unsupported": 15,
+        "resolved": 14,
+        "partial": 1
+      },
+      "no_claim_wholly_unanswerable": 4,
+      "strict_fully_answerable_item_accuracy": {
+        "numerator": 14,
+        "denominator": 24,
+        "value": 0.583333
+      },
+      "overall": {
+        "questions": 30,
+        "supported_unit_correctness": {
+          "numerator": 18,
+          "denominator": 33,
+          "value": 0.545455
+        },
+        "complete_supported_questions": {
+          "numerator": 15,
+          "denominator": 26,
+          "value": 0.576923
+        },
+        "false_abstention_or_unresolved": {
+          "numerator": 15,
+          "denominator": 33,
+          "value": 0.454545
+        },
+        "citation_precision": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "citation_coverage": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "exact_canonical_faithfulness": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "unsupported_claim_rate": {
+          "numerator": 0,
+          "denominator": 18,
+          "value": 0.0
+        },
+        "relevant_claim_rate": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        }
+      },
+      "by_category": {
+        "comparison": {
+          "questions": 6,
+          "supported_unit_correctness": {
+            "numerator": 6,
+            "denominator": 13,
+            "value": 0.461538
+          },
+          "complete_supported_questions": {
+            "numerator": 3,
+            "denominator": 6,
+            "value": 0.5
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 7,
+            "denominator": 13,
+            "value": 0.538462
+          },
+          "citation_precision": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 6,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          }
+        },
+        "conflicting_premise": {
+          "questions": 1,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "direct": {
+          "questions": 8,
+          "supported_unit_correctness": {
+            "numerator": 5,
+            "denominator": 8,
+            "value": 0.625
+          },
+          "complete_supported_questions": {
+            "numerator": 5,
+            "denominator": 8,
+            "value": 0.625
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 3,
+            "denominator": 8,
+            "value": 0.375
+          },
+          "citation_precision": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          }
+        },
+        "eligibility_missing": {
+          "questions": 1,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "exact_amount": {
+          "questions": 5,
+          "supported_unit_correctness": {
+            "numerator": 3,
+            "denominator": 5,
+            "value": 0.6
+          },
+          "complete_supported_questions": {
+            "numerator": 3,
+            "denominator": 5,
+            "value": 0.6
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 2,
+            "denominator": 5,
+            "value": 0.4
+          },
+          "citation_precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          }
+        },
+        "missing": {
+          "questions": 2,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "paraphrase": {
+          "questions": 4,
+          "supported_unit_correctness": {
+            "numerator": 3,
+            "denominator": 4,
+            "value": 0.75
+          },
+          "complete_supported_questions": {
+            "numerator": 3,
+            "denominator": 4,
+            "value": 0.75
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 4,
+            "value": 0.25
+          },
+          "citation_precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          }
+        },
+        "partial": {
+          "questions": 2,
+          "supported_unit_correctness": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5
+          },
+          "complete_supported_questions": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5
+          },
+          "citation_precision": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          }
+        },
+        "wrong_year": {
+          "questions": 1,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        }
+      },
+      "by_university": {
+        "birmingham": {
+          "questions": 8,
+          "supported_unit_correctness": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.857143
+          },
+          "complete_supported_questions": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.857143
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 7,
+            "value": 0.142857
+          },
+          "citation_precision": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 6,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          }
+        },
+        "cross": {
+          "questions": 4,
+          "supported_unit_correctness": {
+            "numerator": 4,
+            "denominator": 9,
+            "value": 0.444444
+          },
+          "complete_supported_questions": {
+            "numerator": 2,
+            "denominator": 4,
+            "value": 0.5
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 5,
+            "denominator": 9,
+            "value": 0.555556
+          },
+          "citation_precision": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          }
+        },
+        "leeds": {
+          "questions": 12,
+          "supported_unit_correctness": {
+            "numerator": 7,
+            "denominator": 12,
+            "value": 0.583333
+          },
+          "complete_supported_questions": {
+            "numerator": 6,
+            "denominator": 10,
+            "value": 0.6
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 5,
+            "denominator": 12,
+            "value": 0.416667
+          },
+          "citation_precision": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 7,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          }
+        },
+        "york": {
+          "questions": 6,
+          "supported_unit_correctness": {
+            "numerator": 1,
+            "denominator": 5,
+            "value": 0.2
+          },
+          "complete_supported_questions": {
+            "numerator": 1,
+            "denominator": 5,
+            "value": 0.2
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 4,
+            "denominator": 5,
+            "value": 0.8
+          },
+          "citation_precision": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          }
+        }
+      },
+      "per_question": [
+        {
+          "id": "D01",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D02",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D03",
+          "resolution": "resolved",
+          "score": {
+            "required": 2,
+            "correct": 2,
+            "withheld": 0,
+            "claims": 2,
+            "faithful": 2,
+            "unsupported": 0,
+            "relevant_claims": 2,
+            "citation_links": 2,
+            "valid_links": 2
+          }
+        },
+        {
+          "id": "D04",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D05",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D06",
+          "resolution": "partial",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D07",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D08",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D09",
+          "resolution": "unsupported",
+          "score": {
+            "required": 2,
+            "correct": 0,
+            "withheld": 2,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D10",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D11",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D12",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D13",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D14",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D15",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D16",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D17",
+          "resolution": "resolved",
+          "score": {
+            "required": 2,
+            "correct": 2,
+            "withheld": 0,
+            "claims": 2,
+            "faithful": 2,
+            "unsupported": 0,
+            "relevant_claims": 2,
+            "citation_links": 2,
+            "valid_links": 2
+          }
+        },
+        {
+          "id": "D18",
+          "resolution": "resolved",
+          "score": {
+            "required": 2,
+            "correct": 2,
+            "withheld": 0,
+            "claims": 2,
+            "faithful": 2,
+            "unsupported": 0,
+            "relevant_claims": 2,
+            "citation_links": 2,
+            "valid_links": 2
+          }
+        },
+        {
+          "id": "D19",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D20",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D21",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D22",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D23",
+          "resolution": "unsupported",
+          "score": {
+            "required": 2,
+            "correct": 0,
+            "withheld": 2,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D24",
+          "resolution": "unsupported",
+          "score": {
+            "required": 3,
+            "correct": 0,
+            "withheld": 3,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D25",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D26",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D27",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D28",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D29",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D30",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        }
+      ]
+    },
+    "fts@5": {
+      "mode": "natural",
+      "depth": 5,
+      "resolution_counts": {
+        "unsupported": 15,
+        "resolved": 14,
+        "partial": 1
+      },
+      "no_claim_wholly_unanswerable": 4,
+      "strict_fully_answerable_item_accuracy": {
+        "numerator": 14,
+        "denominator": 24,
+        "value": 0.583333
+      },
+      "overall": {
+        "questions": 30,
+        "supported_unit_correctness": {
+          "numerator": 18,
+          "denominator": 33,
+          "value": 0.545455
+        },
+        "complete_supported_questions": {
+          "numerator": 15,
+          "denominator": 26,
+          "value": 0.576923
+        },
+        "false_abstention_or_unresolved": {
+          "numerator": 15,
+          "denominator": 33,
+          "value": 0.454545
+        },
+        "citation_precision": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "citation_coverage": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "exact_canonical_faithfulness": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "unsupported_claim_rate": {
+          "numerator": 0,
+          "denominator": 18,
+          "value": 0.0
+        },
+        "relevant_claim_rate": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        }
+      },
+      "by_category": {
+        "comparison": {
+          "questions": 6,
+          "supported_unit_correctness": {
+            "numerator": 6,
+            "denominator": 13,
+            "value": 0.461538
+          },
+          "complete_supported_questions": {
+            "numerator": 3,
+            "denominator": 6,
+            "value": 0.5
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 7,
+            "denominator": 13,
+            "value": 0.538462
+          },
+          "citation_precision": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 6,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          }
+        },
+        "conflicting_premise": {
+          "questions": 1,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "direct": {
+          "questions": 8,
+          "supported_unit_correctness": {
+            "numerator": 5,
+            "denominator": 8,
+            "value": 0.625
+          },
+          "complete_supported_questions": {
+            "numerator": 5,
+            "denominator": 8,
+            "value": 0.625
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 3,
+            "denominator": 8,
+            "value": 0.375
+          },
+          "citation_precision": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          }
+        },
+        "eligibility_missing": {
+          "questions": 1,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "exact_amount": {
+          "questions": 5,
+          "supported_unit_correctness": {
+            "numerator": 3,
+            "denominator": 5,
+            "value": 0.6
+          },
+          "complete_supported_questions": {
+            "numerator": 3,
+            "denominator": 5,
+            "value": 0.6
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 2,
+            "denominator": 5,
+            "value": 0.4
+          },
+          "citation_precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          }
+        },
+        "missing": {
+          "questions": 2,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "paraphrase": {
+          "questions": 4,
+          "supported_unit_correctness": {
+            "numerator": 3,
+            "denominator": 4,
+            "value": 0.75
+          },
+          "complete_supported_questions": {
+            "numerator": 3,
+            "denominator": 4,
+            "value": 0.75
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 4,
+            "value": 0.25
+          },
+          "citation_precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          }
+        },
+        "partial": {
+          "questions": 2,
+          "supported_unit_correctness": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5
+          },
+          "complete_supported_questions": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5
+          },
+          "citation_precision": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          }
+        },
+        "wrong_year": {
+          "questions": 1,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        }
+      },
+      "by_university": {
+        "birmingham": {
+          "questions": 8,
+          "supported_unit_correctness": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.857143
+          },
+          "complete_supported_questions": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.857143
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 7,
+            "value": 0.142857
+          },
+          "citation_precision": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 6,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          }
+        },
+        "cross": {
+          "questions": 4,
+          "supported_unit_correctness": {
+            "numerator": 4,
+            "denominator": 9,
+            "value": 0.444444
+          },
+          "complete_supported_questions": {
+            "numerator": 2,
+            "denominator": 4,
+            "value": 0.5
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 5,
+            "denominator": 9,
+            "value": 0.555556
+          },
+          "citation_precision": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          }
+        },
+        "leeds": {
+          "questions": 12,
+          "supported_unit_correctness": {
+            "numerator": 7,
+            "denominator": 12,
+            "value": 0.583333
+          },
+          "complete_supported_questions": {
+            "numerator": 6,
+            "denominator": 10,
+            "value": 0.6
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 5,
+            "denominator": 12,
+            "value": 0.416667
+          },
+          "citation_precision": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 7,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          }
+        },
+        "york": {
+          "questions": 6,
+          "supported_unit_correctness": {
+            "numerator": 1,
+            "denominator": 5,
+            "value": 0.2
+          },
+          "complete_supported_questions": {
+            "numerator": 1,
+            "denominator": 5,
+            "value": 0.2
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 4,
+            "denominator": 5,
+            "value": 0.8
+          },
+          "citation_precision": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          }
+        }
+      },
+      "per_question": [
+        {
+          "id": "D01",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D02",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D03",
+          "resolution": "resolved",
+          "score": {
+            "required": 2,
+            "correct": 2,
+            "withheld": 0,
+            "claims": 2,
+            "faithful": 2,
+            "unsupported": 0,
+            "relevant_claims": 2,
+            "citation_links": 2,
+            "valid_links": 2
+          }
+        },
+        {
+          "id": "D04",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D05",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D06",
+          "resolution": "partial",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D07",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D08",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D09",
+          "resolution": "unsupported",
+          "score": {
+            "required": 2,
+            "correct": 0,
+            "withheld": 2,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D10",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D11",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D12",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D13",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D14",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D15",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D16",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D17",
+          "resolution": "resolved",
+          "score": {
+            "required": 2,
+            "correct": 2,
+            "withheld": 0,
+            "claims": 2,
+            "faithful": 2,
+            "unsupported": 0,
+            "relevant_claims": 2,
+            "citation_links": 2,
+            "valid_links": 2
+          }
+        },
+        {
+          "id": "D18",
+          "resolution": "resolved",
+          "score": {
+            "required": 2,
+            "correct": 2,
+            "withheld": 0,
+            "claims": 2,
+            "faithful": 2,
+            "unsupported": 0,
+            "relevant_claims": 2,
+            "citation_links": 2,
+            "valid_links": 2
+          }
+        },
+        {
+          "id": "D19",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D20",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D21",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D22",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D23",
+          "resolution": "unsupported",
+          "score": {
+            "required": 2,
+            "correct": 0,
+            "withheld": 2,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D24",
+          "resolution": "unsupported",
+          "score": {
+            "required": 3,
+            "correct": 0,
+            "withheld": 3,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D25",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D26",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D27",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D28",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D29",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D30",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        }
+      ]
+    },
+    "dense@3": {
+      "mode": "natural",
+      "depth": 3,
+      "resolution_counts": {
+        "unsupported": 15,
+        "resolved": 14,
+        "partial": 1
+      },
+      "no_claim_wholly_unanswerable": 4,
+      "strict_fully_answerable_item_accuracy": {
+        "numerator": 13,
+        "denominator": 24,
+        "value": 0.541667
+      },
+      "overall": {
+        "questions": 30,
+        "supported_unit_correctness": {
+          "numerator": 17,
+          "denominator": 33,
+          "value": 0.515152
+        },
+        "complete_supported_questions": {
+          "numerator": 14,
+          "denominator": 26,
+          "value": 0.538462
+        },
+        "false_abstention_or_unresolved": {
+          "numerator": 16,
+          "denominator": 33,
+          "value": 0.484848
+        },
+        "citation_precision": {
+          "numerator": 17,
+          "denominator": 17,
+          "value": 1.0
+        },
+        "citation_coverage": {
+          "numerator": 17,
+          "denominator": 17,
+          "value": 1.0
+        },
+        "exact_canonical_faithfulness": {
+          "numerator": 17,
+          "denominator": 17,
+          "value": 1.0
+        },
+        "unsupported_claim_rate": {
+          "numerator": 0,
+          "denominator": 17,
+          "value": 0.0
+        },
+        "relevant_claim_rate": {
+          "numerator": 17,
+          "denominator": 17,
+          "value": 1.0
+        }
+      },
+      "by_category": {
+        "comparison": {
+          "questions": 6,
+          "supported_unit_correctness": {
+            "numerator": 5,
+            "denominator": 13,
+            "value": 0.384615
+          },
+          "complete_supported_questions": {
+            "numerator": 2,
+            "denominator": 6,
+            "value": 0.333333
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 8,
+            "denominator": 13,
+            "value": 0.615385
+          },
+          "citation_precision": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          }
+        },
+        "conflicting_premise": {
+          "questions": 1,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "direct": {
+          "questions": 8,
+          "supported_unit_correctness": {
+            "numerator": 5,
+            "denominator": 8,
+            "value": 0.625
+          },
+          "complete_supported_questions": {
+            "numerator": 5,
+            "denominator": 8,
+            "value": 0.625
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 3,
+            "denominator": 8,
+            "value": 0.375
+          },
+          "citation_precision": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          }
+        },
+        "eligibility_missing": {
+          "questions": 1,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "exact_amount": {
+          "questions": 5,
+          "supported_unit_correctness": {
+            "numerator": 3,
+            "denominator": 5,
+            "value": 0.6
+          },
+          "complete_supported_questions": {
+            "numerator": 3,
+            "denominator": 5,
+            "value": 0.6
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 2,
+            "denominator": 5,
+            "value": 0.4
+          },
+          "citation_precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          }
+        },
+        "missing": {
+          "questions": 2,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "paraphrase": {
+          "questions": 4,
+          "supported_unit_correctness": {
+            "numerator": 3,
+            "denominator": 4,
+            "value": 0.75
+          },
+          "complete_supported_questions": {
+            "numerator": 3,
+            "denominator": 4,
+            "value": 0.75
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 4,
+            "value": 0.25
+          },
+          "citation_precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          }
+        },
+        "partial": {
+          "questions": 2,
+          "supported_unit_correctness": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5
+          },
+          "complete_supported_questions": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5
+          },
+          "citation_precision": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          }
+        },
+        "wrong_year": {
+          "questions": 1,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        }
+      },
+      "by_university": {
+        "birmingham": {
+          "questions": 8,
+          "supported_unit_correctness": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.857143
+          },
+          "complete_supported_questions": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.857143
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 7,
+            "value": 0.142857
+          },
+          "citation_precision": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 6,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          }
+        },
+        "cross": {
+          "questions": 4,
+          "supported_unit_correctness": {
+            "numerator": 3,
+            "denominator": 9,
+            "value": 0.333333
+          },
+          "complete_supported_questions": {
+            "numerator": 1,
+            "denominator": 4,
+            "value": 0.25
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 6,
+            "denominator": 9,
+            "value": 0.666667
+          },
+          "citation_precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          }
+        },
+        "leeds": {
+          "questions": 12,
+          "supported_unit_correctness": {
+            "numerator": 7,
+            "denominator": 12,
+            "value": 0.583333
+          },
+          "complete_supported_questions": {
+            "numerator": 6,
+            "denominator": 10,
+            "value": 0.6
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 5,
+            "denominator": 12,
+            "value": 0.416667
+          },
+          "citation_precision": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 7,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          }
+        },
+        "york": {
+          "questions": 6,
+          "supported_unit_correctness": {
+            "numerator": 1,
+            "denominator": 5,
+            "value": 0.2
+          },
+          "complete_supported_questions": {
+            "numerator": 1,
+            "denominator": 5,
+            "value": 0.2
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 4,
+            "denominator": 5,
+            "value": 0.8
+          },
+          "citation_precision": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          }
+        }
+      },
+      "per_question": [
+        {
+          "id": "D01",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D02",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D03",
+          "resolution": "resolved",
+          "score": {
+            "required": 2,
+            "correct": 2,
+            "withheld": 0,
+            "claims": 2,
+            "faithful": 2,
+            "unsupported": 0,
+            "relevant_claims": 2,
+            "citation_links": 2,
+            "valid_links": 2
+          }
+        },
+        {
+          "id": "D04",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D05",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D06",
+          "resolution": "partial",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D07",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D08",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D09",
+          "resolution": "unsupported",
+          "score": {
+            "required": 2,
+            "correct": 0,
+            "withheld": 2,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D10",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D11",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D12",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D13",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D14",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D15",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D16",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D17",
+          "resolution": "resolved",
+          "score": {
+            "required": 2,
+            "correct": 1,
+            "withheld": 1,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D18",
+          "resolution": "resolved",
+          "score": {
+            "required": 2,
+            "correct": 2,
+            "withheld": 0,
+            "claims": 2,
+            "faithful": 2,
+            "unsupported": 0,
+            "relevant_claims": 2,
+            "citation_links": 2,
+            "valid_links": 2
+          }
+        },
+        {
+          "id": "D19",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D20",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D21",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D22",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D23",
+          "resolution": "unsupported",
+          "score": {
+            "required": 2,
+            "correct": 0,
+            "withheld": 2,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D24",
+          "resolution": "unsupported",
+          "score": {
+            "required": 3,
+            "correct": 0,
+            "withheld": 3,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D25",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D26",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D27",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D28",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D29",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D30",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        }
+      ]
+    },
+    "dense@5": {
+      "mode": "natural",
+      "depth": 5,
+      "resolution_counts": {
+        "unsupported": 15,
+        "resolved": 14,
+        "partial": 1
+      },
+      "no_claim_wholly_unanswerable": 4,
+      "strict_fully_answerable_item_accuracy": {
+        "numerator": 14,
+        "denominator": 24,
+        "value": 0.583333
+      },
+      "overall": {
+        "questions": 30,
+        "supported_unit_correctness": {
+          "numerator": 18,
+          "denominator": 33,
+          "value": 0.545455
+        },
+        "complete_supported_questions": {
+          "numerator": 15,
+          "denominator": 26,
+          "value": 0.576923
+        },
+        "false_abstention_or_unresolved": {
+          "numerator": 15,
+          "denominator": 33,
+          "value": 0.454545
+        },
+        "citation_precision": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "citation_coverage": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "exact_canonical_faithfulness": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "unsupported_claim_rate": {
+          "numerator": 0,
+          "denominator": 18,
+          "value": 0.0
+        },
+        "relevant_claim_rate": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        }
+      },
+      "by_category": {
+        "comparison": {
+          "questions": 6,
+          "supported_unit_correctness": {
+            "numerator": 6,
+            "denominator": 13,
+            "value": 0.461538
+          },
+          "complete_supported_questions": {
+            "numerator": 3,
+            "denominator": 6,
+            "value": 0.5
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 7,
+            "denominator": 13,
+            "value": 0.538462
+          },
+          "citation_precision": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 6,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          }
+        },
+        "conflicting_premise": {
+          "questions": 1,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "direct": {
+          "questions": 8,
+          "supported_unit_correctness": {
+            "numerator": 5,
+            "denominator": 8,
+            "value": 0.625
+          },
+          "complete_supported_questions": {
+            "numerator": 5,
+            "denominator": 8,
+            "value": 0.625
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 3,
+            "denominator": 8,
+            "value": 0.375
+          },
+          "citation_precision": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          }
+        },
+        "eligibility_missing": {
+          "questions": 1,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "exact_amount": {
+          "questions": 5,
+          "supported_unit_correctness": {
+            "numerator": 3,
+            "denominator": 5,
+            "value": 0.6
+          },
+          "complete_supported_questions": {
+            "numerator": 3,
+            "denominator": 5,
+            "value": 0.6
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 2,
+            "denominator": 5,
+            "value": 0.4
+          },
+          "citation_precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          }
+        },
+        "missing": {
+          "questions": 2,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "paraphrase": {
+          "questions": 4,
+          "supported_unit_correctness": {
+            "numerator": 3,
+            "denominator": 4,
+            "value": 0.75
+          },
+          "complete_supported_questions": {
+            "numerator": 3,
+            "denominator": 4,
+            "value": 0.75
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 4,
+            "value": 0.25
+          },
+          "citation_precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          }
+        },
+        "partial": {
+          "questions": 2,
+          "supported_unit_correctness": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5
+          },
+          "complete_supported_questions": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5
+          },
+          "citation_precision": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          }
+        },
+        "wrong_year": {
+          "questions": 1,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        }
+      },
+      "by_university": {
+        "birmingham": {
+          "questions": 8,
+          "supported_unit_correctness": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.857143
+          },
+          "complete_supported_questions": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.857143
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 7,
+            "value": 0.142857
+          },
+          "citation_precision": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 6,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          }
+        },
+        "cross": {
+          "questions": 4,
+          "supported_unit_correctness": {
+            "numerator": 4,
+            "denominator": 9,
+            "value": 0.444444
+          },
+          "complete_supported_questions": {
+            "numerator": 2,
+            "denominator": 4,
+            "value": 0.5
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 5,
+            "denominator": 9,
+            "value": 0.555556
+          },
+          "citation_precision": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          }
+        },
+        "leeds": {
+          "questions": 12,
+          "supported_unit_correctness": {
+            "numerator": 7,
+            "denominator": 12,
+            "value": 0.583333
+          },
+          "complete_supported_questions": {
+            "numerator": 6,
+            "denominator": 10,
+            "value": 0.6
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 5,
+            "denominator": 12,
+            "value": 0.416667
+          },
+          "citation_precision": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 7,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          }
+        },
+        "york": {
+          "questions": 6,
+          "supported_unit_correctness": {
+            "numerator": 1,
+            "denominator": 5,
+            "value": 0.2
+          },
+          "complete_supported_questions": {
+            "numerator": 1,
+            "denominator": 5,
+            "value": 0.2
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 4,
+            "denominator": 5,
+            "value": 0.8
+          },
+          "citation_precision": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          }
+        }
+      },
+      "per_question": [
+        {
+          "id": "D01",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D02",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D03",
+          "resolution": "resolved",
+          "score": {
+            "required": 2,
+            "correct": 2,
+            "withheld": 0,
+            "claims": 2,
+            "faithful": 2,
+            "unsupported": 0,
+            "relevant_claims": 2,
+            "citation_links": 2,
+            "valid_links": 2
+          }
+        },
+        {
+          "id": "D04",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D05",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D06",
+          "resolution": "partial",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D07",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D08",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D09",
+          "resolution": "unsupported",
+          "score": {
+            "required": 2,
+            "correct": 0,
+            "withheld": 2,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D10",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D11",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D12",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D13",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D14",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D15",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D16",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D17",
+          "resolution": "resolved",
+          "score": {
+            "required": 2,
+            "correct": 2,
+            "withheld": 0,
+            "claims": 2,
+            "faithful": 2,
+            "unsupported": 0,
+            "relevant_claims": 2,
+            "citation_links": 2,
+            "valid_links": 2
+          }
+        },
+        {
+          "id": "D18",
+          "resolution": "resolved",
+          "score": {
+            "required": 2,
+            "correct": 2,
+            "withheld": 0,
+            "claims": 2,
+            "faithful": 2,
+            "unsupported": 0,
+            "relevant_claims": 2,
+            "citation_links": 2,
+            "valid_links": 2
+          }
+        },
+        {
+          "id": "D19",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D20",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D21",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D22",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D23",
+          "resolution": "unsupported",
+          "score": {
+            "required": 2,
+            "correct": 0,
+            "withheld": 2,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D24",
+          "resolution": "unsupported",
+          "score": {
+            "required": 3,
+            "correct": 0,
+            "withheld": 3,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D25",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D26",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D27",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D28",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D29",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D30",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        }
+      ]
+    },
+    "rrf@3": {
+      "mode": "natural",
+      "depth": 3,
+      "resolution_counts": {
+        "unsupported": 15,
+        "resolved": 14,
+        "partial": 1
+      },
+      "no_claim_wholly_unanswerable": 4,
+      "strict_fully_answerable_item_accuracy": {
+        "numerator": 14,
+        "denominator": 24,
+        "value": 0.583333
+      },
+      "overall": {
+        "questions": 30,
+        "supported_unit_correctness": {
+          "numerator": 18,
+          "denominator": 33,
+          "value": 0.545455
+        },
+        "complete_supported_questions": {
+          "numerator": 15,
+          "denominator": 26,
+          "value": 0.576923
+        },
+        "false_abstention_or_unresolved": {
+          "numerator": 15,
+          "denominator": 33,
+          "value": 0.454545
+        },
+        "citation_precision": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "citation_coverage": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "exact_canonical_faithfulness": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "unsupported_claim_rate": {
+          "numerator": 0,
+          "denominator": 18,
+          "value": 0.0
+        },
+        "relevant_claim_rate": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        }
+      },
+      "by_category": {
+        "comparison": {
+          "questions": 6,
+          "supported_unit_correctness": {
+            "numerator": 6,
+            "denominator": 13,
+            "value": 0.461538
+          },
+          "complete_supported_questions": {
+            "numerator": 3,
+            "denominator": 6,
+            "value": 0.5
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 7,
+            "denominator": 13,
+            "value": 0.538462
+          },
+          "citation_precision": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 6,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          }
+        },
+        "conflicting_premise": {
+          "questions": 1,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "direct": {
+          "questions": 8,
+          "supported_unit_correctness": {
+            "numerator": 5,
+            "denominator": 8,
+            "value": 0.625
+          },
+          "complete_supported_questions": {
+            "numerator": 5,
+            "denominator": 8,
+            "value": 0.625
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 3,
+            "denominator": 8,
+            "value": 0.375
+          },
+          "citation_precision": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          }
+        },
+        "eligibility_missing": {
+          "questions": 1,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "exact_amount": {
+          "questions": 5,
+          "supported_unit_correctness": {
+            "numerator": 3,
+            "denominator": 5,
+            "value": 0.6
+          },
+          "complete_supported_questions": {
+            "numerator": 3,
+            "denominator": 5,
+            "value": 0.6
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 2,
+            "denominator": 5,
+            "value": 0.4
+          },
+          "citation_precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          }
+        },
+        "missing": {
+          "questions": 2,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "paraphrase": {
+          "questions": 4,
+          "supported_unit_correctness": {
+            "numerator": 3,
+            "denominator": 4,
+            "value": 0.75
+          },
+          "complete_supported_questions": {
+            "numerator": 3,
+            "denominator": 4,
+            "value": 0.75
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 4,
+            "value": 0.25
+          },
+          "citation_precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          }
+        },
+        "partial": {
+          "questions": 2,
+          "supported_unit_correctness": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5
+          },
+          "complete_supported_questions": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5
+          },
+          "citation_precision": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          }
+        },
+        "wrong_year": {
+          "questions": 1,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        }
+      },
+      "by_university": {
+        "birmingham": {
+          "questions": 8,
+          "supported_unit_correctness": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.857143
+          },
+          "complete_supported_questions": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.857143
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 7,
+            "value": 0.142857
+          },
+          "citation_precision": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 6,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          }
+        },
+        "cross": {
+          "questions": 4,
+          "supported_unit_correctness": {
+            "numerator": 4,
+            "denominator": 9,
+            "value": 0.444444
+          },
+          "complete_supported_questions": {
+            "numerator": 2,
+            "denominator": 4,
+            "value": 0.5
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 5,
+            "denominator": 9,
+            "value": 0.555556
+          },
+          "citation_precision": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          }
+        },
+        "leeds": {
+          "questions": 12,
+          "supported_unit_correctness": {
+            "numerator": 7,
+            "denominator": 12,
+            "value": 0.583333
+          },
+          "complete_supported_questions": {
+            "numerator": 6,
+            "denominator": 10,
+            "value": 0.6
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 5,
+            "denominator": 12,
+            "value": 0.416667
+          },
+          "citation_precision": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 7,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          }
+        },
+        "york": {
+          "questions": 6,
+          "supported_unit_correctness": {
+            "numerator": 1,
+            "denominator": 5,
+            "value": 0.2
+          },
+          "complete_supported_questions": {
+            "numerator": 1,
+            "denominator": 5,
+            "value": 0.2
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 4,
+            "denominator": 5,
+            "value": 0.8
+          },
+          "citation_precision": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          }
+        }
+      },
+      "per_question": [
+        {
+          "id": "D01",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D02",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D03",
+          "resolution": "resolved",
+          "score": {
+            "required": 2,
+            "correct": 2,
+            "withheld": 0,
+            "claims": 2,
+            "faithful": 2,
+            "unsupported": 0,
+            "relevant_claims": 2,
+            "citation_links": 2,
+            "valid_links": 2
+          }
+        },
+        {
+          "id": "D04",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D05",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D06",
+          "resolution": "partial",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D07",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D08",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D09",
+          "resolution": "unsupported",
+          "score": {
+            "required": 2,
+            "correct": 0,
+            "withheld": 2,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D10",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D11",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D12",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D13",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D14",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D15",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D16",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D17",
+          "resolution": "resolved",
+          "score": {
+            "required": 2,
+            "correct": 2,
+            "withheld": 0,
+            "claims": 2,
+            "faithful": 2,
+            "unsupported": 0,
+            "relevant_claims": 2,
+            "citation_links": 2,
+            "valid_links": 2
+          }
+        },
+        {
+          "id": "D18",
+          "resolution": "resolved",
+          "score": {
+            "required": 2,
+            "correct": 2,
+            "withheld": 0,
+            "claims": 2,
+            "faithful": 2,
+            "unsupported": 0,
+            "relevant_claims": 2,
+            "citation_links": 2,
+            "valid_links": 2
+          }
+        },
+        {
+          "id": "D19",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D20",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D21",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D22",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D23",
+          "resolution": "unsupported",
+          "score": {
+            "required": 2,
+            "correct": 0,
+            "withheld": 2,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D24",
+          "resolution": "unsupported",
+          "score": {
+            "required": 3,
+            "correct": 0,
+            "withheld": 3,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D25",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D26",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D27",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D28",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D29",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D30",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        }
+      ]
+    },
+    "rrf@5": {
+      "mode": "natural",
+      "depth": 5,
+      "resolution_counts": {
+        "unsupported": 15,
+        "resolved": 14,
+        "partial": 1
+      },
+      "no_claim_wholly_unanswerable": 4,
+      "strict_fully_answerable_item_accuracy": {
+        "numerator": 14,
+        "denominator": 24,
+        "value": 0.583333
+      },
+      "overall": {
+        "questions": 30,
+        "supported_unit_correctness": {
+          "numerator": 18,
+          "denominator": 33,
+          "value": 0.545455
+        },
+        "complete_supported_questions": {
+          "numerator": 15,
+          "denominator": 26,
+          "value": 0.576923
+        },
+        "false_abstention_or_unresolved": {
+          "numerator": 15,
+          "denominator": 33,
+          "value": 0.454545
+        },
+        "citation_precision": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "citation_coverage": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "exact_canonical_faithfulness": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        },
+        "unsupported_claim_rate": {
+          "numerator": 0,
+          "denominator": 18,
+          "value": 0.0
+        },
+        "relevant_claim_rate": {
+          "numerator": 18,
+          "denominator": 18,
+          "value": 1.0
+        }
+      },
+      "by_category": {
+        "comparison": {
+          "questions": 6,
+          "supported_unit_correctness": {
+            "numerator": 6,
+            "denominator": 13,
+            "value": 0.461538
+          },
+          "complete_supported_questions": {
+            "numerator": 3,
+            "denominator": 6,
+            "value": 0.5
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 7,
+            "denominator": 13,
+            "value": 0.538462
+          },
+          "citation_precision": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 6,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          }
+        },
+        "conflicting_premise": {
+          "questions": 1,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "direct": {
+          "questions": 8,
+          "supported_unit_correctness": {
+            "numerator": 5,
+            "denominator": 8,
+            "value": 0.625
+          },
+          "complete_supported_questions": {
+            "numerator": 5,
+            "denominator": 8,
+            "value": 0.625
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 3,
+            "denominator": 8,
+            "value": 0.375
+          },
+          "citation_precision": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0
+          }
+        },
+        "eligibility_missing": {
+          "questions": 1,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "exact_amount": {
+          "questions": 5,
+          "supported_unit_correctness": {
+            "numerator": 3,
+            "denominator": 5,
+            "value": 0.6
+          },
+          "complete_supported_questions": {
+            "numerator": 3,
+            "denominator": 5,
+            "value": 0.6
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 2,
+            "denominator": 5,
+            "value": 0.4
+          },
+          "citation_precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          }
+        },
+        "missing": {
+          "questions": 2,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "paraphrase": {
+          "questions": 4,
+          "supported_unit_correctness": {
+            "numerator": 3,
+            "denominator": 4,
+            "value": 0.75
+          },
+          "complete_supported_questions": {
+            "numerator": 3,
+            "denominator": 4,
+            "value": 0.75
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 4,
+            "value": 0.25
+          },
+          "citation_precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0
+          }
+        },
+        "partial": {
+          "questions": 2,
+          "supported_unit_correctness": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5
+          },
+          "complete_supported_questions": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5
+          },
+          "citation_precision": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          }
+        },
+        "wrong_year": {
+          "questions": 1,
+          "supported_unit_correctness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "complete_supported_questions": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "citation_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "relevant_claim_rate": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        }
+      },
+      "by_university": {
+        "birmingham": {
+          "questions": 8,
+          "supported_unit_correctness": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.857143
+          },
+          "complete_supported_questions": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.857143
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 1,
+            "denominator": 7,
+            "value": 0.142857
+          },
+          "citation_precision": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 6,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          }
+        },
+        "cross": {
+          "questions": 4,
+          "supported_unit_correctness": {
+            "numerator": 4,
+            "denominator": 9,
+            "value": 0.444444
+          },
+          "complete_supported_questions": {
+            "numerator": 2,
+            "denominator": 4,
+            "value": 0.5
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 5,
+            "denominator": 9,
+            "value": 0.555556
+          },
+          "citation_precision": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          }
+        },
+        "leeds": {
+          "questions": 12,
+          "supported_unit_correctness": {
+            "numerator": 7,
+            "denominator": 12,
+            "value": 0.583333
+          },
+          "complete_supported_questions": {
+            "numerator": 6,
+            "denominator": 10,
+            "value": 0.6
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 5,
+            "denominator": 12,
+            "value": 0.416667
+          },
+          "citation_precision": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 7,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0
+          }
+        },
+        "york": {
+          "questions": 6,
+          "supported_unit_correctness": {
+            "numerator": 1,
+            "denominator": 5,
+            "value": 0.2
+          },
+          "complete_supported_questions": {
+            "numerator": 1,
+            "denominator": 5,
+            "value": 0.2
+          },
+          "false_abstention_or_unresolved": {
+            "numerator": 4,
+            "denominator": 5,
+            "value": 0.8
+          },
+          "citation_precision": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "citation_coverage": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "exact_canonical_faithfulness": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "unsupported_claim_rate": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "relevant_claim_rate": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          }
+        }
+      },
+      "per_question": [
+        {
+          "id": "D01",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D02",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D03",
+          "resolution": "resolved",
+          "score": {
+            "required": 2,
+            "correct": 2,
+            "withheld": 0,
+            "claims": 2,
+            "faithful": 2,
+            "unsupported": 0,
+            "relevant_claims": 2,
+            "citation_links": 2,
+            "valid_links": 2
+          }
+        },
+        {
+          "id": "D04",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D05",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D06",
+          "resolution": "partial",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D07",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D08",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D09",
+          "resolution": "unsupported",
+          "score": {
+            "required": 2,
+            "correct": 0,
+            "withheld": 2,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D10",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D11",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D12",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D13",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D14",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D15",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D16",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D17",
+          "resolution": "resolved",
+          "score": {
+            "required": 2,
+            "correct": 2,
+            "withheld": 0,
+            "claims": 2,
+            "faithful": 2,
+            "unsupported": 0,
+            "relevant_claims": 2,
+            "citation_links": 2,
+            "valid_links": 2
+          }
+        },
+        {
+          "id": "D18",
+          "resolution": "resolved",
+          "score": {
+            "required": 2,
+            "correct": 2,
+            "withheld": 0,
+            "claims": 2,
+            "faithful": 2,
+            "unsupported": 0,
+            "relevant_claims": 2,
+            "citation_links": 2,
+            "valid_links": 2
+          }
+        },
+        {
+          "id": "D19",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D20",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D21",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D22",
+          "resolution": "resolved",
+          "score": {
+            "required": 1,
+            "correct": 1,
+            "withheld": 0,
+            "claims": 1,
+            "faithful": 1,
+            "unsupported": 0,
+            "relevant_claims": 1,
+            "citation_links": 1,
+            "valid_links": 1
+          }
+        },
+        {
+          "id": "D23",
+          "resolution": "unsupported",
+          "score": {
+            "required": 2,
+            "correct": 0,
+            "withheld": 2,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D24",
+          "resolution": "unsupported",
+          "score": {
+            "required": 3,
+            "correct": 0,
+            "withheld": 3,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D25",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D26",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D27",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D28",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D29",
+          "resolution": "unsupported",
+          "score": {
+            "required": 0,
+            "correct": 0,
+            "withheld": 0,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        },
+        {
+          "id": "D30",
+          "resolution": "unsupported",
+          "score": {
+            "required": 1,
+            "correct": 0,
+            "withheld": 1,
+            "claims": 0,
+            "faithful": 0,
+            "unsupported": 0,
+            "relevant_claims": 0,
+            "citation_links": 0,
+            "valid_links": 0
+          }
+        }
+      ]
+    }
+  }
+}

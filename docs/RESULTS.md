@@ -1,6 +1,6 @@
 # Research and engineering results
 
-**Status as of 30 December 2026:** phases 0-6 complete; Phase 7 in progress.
+**Status as of 2 January 2027:** phases 0–7 complete.
 The project uses 25 registered official sources from Leeds, Birmingham and
 York, with seven fact-extraction sources and a frozen 17-passage evidence
 corpus. The retrieval benchmark contains 30 development questions, including
@@ -37,17 +37,13 @@ consulting the individual protocols.
 
 ## Grounded QA
 
-[Phase 7 functional verification report and raw artifacts](../benchmarks/phase7/REPORT.md).
-The deterministic baseline answers a supported 2027 fee slot, abstains for
-2028, and preserves provenance. The optional local model selects evidence
-rather than generating factual prose. Controlled HTTP fixtures demonstrate
-valid selection and deterministic fallback; real model inference is not yet
-verified because the local Ollama endpoint timed out.
-
-65 regression tests passed with 12 skipped and the crashing native ONNX
-encoder test module excluded. The earlier Phase 6 full Linux integration
-suite passed 59 tests, including actual PostgreSQL and pinned model runs.
-These are distinct test runs and must not be added together.
+The [Phase 7 closeout](../benchmarks/phase7/REPORT.md#phase-7-closeout) verifies
+canonical claims, scoped citations, explicit abstention, and fallback with
+both controlled fixtures and live Ollama 0.11.10 using Qwen2.5 0.5B. The
+deterministic natural-language baseline answered 18/33 supported units. That
+coverage held at five candidates for all three replayed unfiltered rankers.
+The local suite passed 135 tests with 13 optional database or model tests
+skipped. The 15 held-out questions remain reserved for Phase 13.
 
 ## Artifact index
 

@@ -321,3 +321,16 @@
   sets with 18/18 valid citation links on the frozen development benchmark.
   Four wholly unanswerable questions emitted zero claims. The held-out set
   remains unscored.
+
+## 2 January 2027 - Phase 7 closeout
+
+- **Changes** — restricted the Ollama response schema to the packed evidence
+  IDs and rejected unsolicited tool calls. Added replay of unfiltered rankings
+  through the natural-language answer path and verification of wrong claims,
+  unsupported citations, synthetic instructions and model failure.
+- **Results** — the live Ollama CPU run preserved the deterministic answer in
+  all four cases. In development replay, all three rankers retained 18/33
+  supported units at five candidates. Dense retained 17/33 at three.
+- **Checks** — 135 local tests passed and 13 optional tests were skipped. The
+  saved gold-scope and abstention results reproduced. Phase 13 retains the
+  held-out questions and release evaluation.
