@@ -233,3 +233,17 @@ The expanded grammar also accepts additional phrasings for tuition, billing
 basis, application deadlines and general postgraduate taught application fees.
 See the [development results](benchmarks/phase7/REPORT.md#increment-75---expanded-question-coverage)
 for coverage and remaining gaps.
+
+### Increment 7.6 - Published IELTS requirements
+
+Ask for overall or component scores, or compare published requirements.
+
+```sh
+uv run --locked python -m university_intelligence.qa benchmarks/phase4/corpus.json --question "Compare IELTS requirements for Leeds Computer Science with AI and Birmingham AI."
+```
+
+If you omit the year, each programme must have exactly one applicable year
+scope in the snapshot. The reply carries the source dates or undated scopes
+for each result. A question about an English-medium degree waiver can return
+the published IELTS scores and flag the waiver question as unresolved.
+See the [development results](benchmarks/phase7/REPORT.md#increment-76---published-ielts-requirements).

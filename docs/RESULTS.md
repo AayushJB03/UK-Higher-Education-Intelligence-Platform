@@ -97,3 +97,11 @@ correct supported units**, **9/26 complete supported question sets**, and
 **11/11 valid citation links**. All four wholly unanswerable questions emitted
 zero claims. The held-out set remains unscored. See the
 [Phase 7.5 benchmark](../benchmarks/phase7/REPORT.md#increment-75---expanded-question-coverage).
+
+## Published IELTS requirements
+
+The IELTS resolver raised development coverage to **18/33 correct supported
+units** and **15/26 complete supported question sets**, with **18/18 valid
+citation links**. The results include five newly complete fully answerable
+questions and the supported scores for one compound question. See the
+[Phase 7.6 benchmark](../benchmarks/phase7/REPORT.md#increment-76---published-ielts-requirements).

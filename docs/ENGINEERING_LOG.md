@@ -309,3 +309,15 @@
 - **Checks** — 121 tests passed and 13 skipped on Linux. The new cases cover
   multi-programme evidence, applicant scope, repeated or unknown programmes,
   ambiguous dates, and unrecognized instructions.
+
+## 2 January 2027 - Published IELTS requirements
+
+- **Changes** — added overall and component score queries, IELTS comparisons,
+  and a response that flags the waiver clause while citing published scores.
+- **Scope** — yearless questions use a unique applicant-unspecified published
+  scope per programme. Ambiguous years require clarification, and the normal
+  evidence gate still handles conflicting or unretrieved evidence.
+- **Results** — 18/33 supported units and 15/26 complete supported question
+  sets with 18/18 valid citation links on the frozen development benchmark.
+  Four wholly unanswerable questions emitted zero claims. The held-out set
+  remains unscored.

@@ -194,3 +194,37 @@ uv run --locked python -m benchmarks.phase7.evaluate_qa --natural-output benchma
 Verification on Linux reported 121 tests passed and 13 skipped. The run
 included native ONNX module collection. PostgreSQL and real-model integration
 checks require their respective runtime dependencies.
+
+## Increment 7.6 - Published IELTS requirements
+
+The resolver accepts questions about overall and component scores and
+comparisons of named programmes. For questions without an explicit year it
+uses a single published scope per programme from applicant-unspecified IELTS
+evidence in the frozen snapshot. Multiple year scopes prompt clarification,
+even if retrieval returns evidence from only one year. Dated and undated
+records retain their own scope. The answer gate still checks conflicting
+evidence and retrieval candidate IDs. For a compound question about scores
+and a degree taught in English, the response cites the scores and flags the
+waiver clause as unresolved.
+
+| Metric on the original development questions | Increment 7.5 | Increment 7.6 |
+| --- | ---: | ---: |
+| Supported units answered correctly | 11/33 | 18/33 |
+| Complete supported question sets | 9/26 | 15/26 |
+| Strict accuracy on fully answerable questions | 9/24 | 14/24 |
+| Valid claim-to-citation links | 11/11 | 18/18 |
+| Unsupported claims | 0/11 | 0/18 |
+| Wholly unanswerable questions with no emitted claims | 4/4 | 4/4 |
+
+The seven additional supported units came from D04, D05, D06, D13, D14 and
+D18. D06 remains partially answerable because its waiver clause is unresolved.
+The same development questions informed the implementation. The held-out set
+remains unscored. Reproduce the [IELTS development run](development-qa-ielts-run.json)
+using the original frozen corpus.
+
+```sh
+uv run --locked python -m benchmarks.phase7.evaluate_qa --natural-output benchmarks/phase7/development-qa-ielts-run.json
+```
+
+Local verification reported 133 tests passed and 13 skipped. The skipped
+tests require PostgreSQL or pinned local model files.
