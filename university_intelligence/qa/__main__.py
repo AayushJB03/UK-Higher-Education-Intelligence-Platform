@@ -17,7 +17,8 @@ def main() -> int:
     parser.add_argument("corpus", type=Path)
     parser.add_argument("request", type=Path, nargs="?")
     parser.add_argument(
-        "--question", help="resolve a single natural-language fact request"
+        "--question",
+        help="resolve a natural-language fact request or supported comparison",
     )
     parser.add_argument("--candidate", action="append", help="restrict evidence by ID")
     parser.add_argument("--ollama-model", help="use an installed local model")

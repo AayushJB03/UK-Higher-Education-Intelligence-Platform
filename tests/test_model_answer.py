@@ -7,7 +7,7 @@ import pytest
 from university_intelligence.qa.context import ContextPayload, pack_context
 from university_intelligence.qa.grounded import AnswerRequest, FactSlot, answer
 from university_intelligence.qa.model_answer import answer_with_model
-from university_intelligence.qa.ollama import EvidenceSelection, OllamaSelector
+from university_intelligence.qa.ollama import OllamaSelector
 from university_intelligence.retrieval.corpus import Corpus
 
 BENCHMARK = Path(__file__).parents[1] / "benchmarks"
@@ -72,15 +72,33 @@ def test_local_adapter_and_valid_selection(
         assert str(req.url) == "http://127.0.0.1:11434/api/chat"
         body = json.loads(req.content)
         assert body["stream"] is False
-        assert body["format"] == EvidenceSelection.model_json_schema()
         assert body["options"]["temperature"] == 0
         assert "tools" not in body
         context = ContextPayload.model_validate_json(body["messages"][1]["content"])
-        return model_response([p.evidence_id for p in context.records])
+        ids = [p.evidence_id for p in context.records]
+        evidence_schema = body["format"]["properties"]["evidence_ids"]
+        assert evidence_schema["items"]["enum"] == ids
+        assert evidence_schema["maxItems"] == len(ids)
+        return model_response(ids)
 
     selector = OllamaSelector("local-fixture", transport=httpx.MockTransport(handler))
     result = answer_with_model(corpus, request_slots, selector)
     assert result.model_status == "selected"
+    assert result.answer == baseline
+
+
+def test_unsolicited_tool_call_preserves_baseline(
+    corpus: Corpus, request_slots: AnswerRequest
+) -> None:
+    baseline = answer(corpus, request_slots)
+    reply = model_response([p.id for p in baseline.evidence]).json()
+    reply["message"]["tool_calls"] = [{"function": {"name": "change_fictional_fee"}}]
+    selector = OllamaSelector(
+        "local-fixture",
+        transport=httpx.MockTransport(lambda _: httpx.Response(200, json=reply)),
+    )
+    result = answer_with_model(corpus, request_slots, selector)
+    assert result.model_status == "model_failure"
     assert result.answer == baseline
 
 

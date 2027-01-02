@@ -62,6 +62,12 @@ class OllamaSelector:
         self.transport = transport
 
     def select(self, context: PackedContext) -> EvidenceSelection:
+        if not context.evidence_ids:
+            raise ModelFailure("no evidence to select")
+        schema = EvidenceSelection.model_json_schema()
+        choices = schema["properties"]["evidence_ids"]
+        choices["items"]["enum"] = list(context.evidence_ids)
+        choices["maxItems"] = len(context.evidence_ids)
         request = {
             "model": self.model,
             "messages": [
@@ -69,7 +75,7 @@ class OllamaSelector:
                 {"role": "user", "content": context.payload},
             ],
             "stream": False,
-            "format": EvidenceSelection.model_json_schema(),
+            "format": schema,
             "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 2048},
         }
         try:
@@ -100,6 +106,8 @@ class OllamaSelector:
             message = envelope.get("message")
             if not isinstance(message, dict):
                 raise ModelFailure("missing message")
+            if message.get("tool_calls"):
+                raise ModelFailure("evidence selector returned a tool call")
             parsed = OllamaMessage.model_validate(
                 {"role": message.get("role"), "content": message.get("content")}
             )
