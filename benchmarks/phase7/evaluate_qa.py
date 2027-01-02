@@ -2,6 +2,7 @@
 
 import json
 import platform
+from argparse import ArgumentParser
 from hashlib import sha256
 from pathlib import Path
 
@@ -80,15 +81,54 @@ def abstention_cases(corpus: Corpus) -> dict[str, object]:
     }
 
 
+def write_artifact(path: Path, output: dict[str, object]) -> None:
+    path.write_text(
+        json.dumps(output, ensure_ascii=True, indent=2) + "\n", encoding="utf-8"
+    )
+
+
 def main() -> None:
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--natural-output", type=Path, help="write only the natural-language run"
+    )
+    args = parser.parse_args()
     corpus = Corpus.model_validate_json(
         (HERE.parent / "phase4/corpus.json").read_bytes()
     )
     dataset = Dataset.model_validate_json(
         (HERE.parent / "phase4/development.json").read_bytes()
     )
+    root = HERE.parent.parent
+    source_paths = [
+        *sorted((root / "university_intelligence/qa").glob("*.py")),
+        Path(__file__).resolve(),
+    ]
+    metadata = {
+        "corpus_id": corpus.id,
+        "development_sha256": sha256(dataset.model_dump_json().encode()).hexdigest(),
+        "python": platform.python_version(),
+        "source_sha256": {
+            p.relative_to(root).as_posix(): sha256(p.read_bytes()).hexdigest()
+            for p in source_paths
+        },
+    }
+    natural = evaluate(corpus, dataset, mode="natural")
+    if args.natural_output is not None:
+        write_artifact(
+            args.natural_output,
+            {
+                "experiment": "phase7-qa-development-natural-v1",
+                **metadata,
+                "held_out_scored": False,
+                "natural": natural,
+            },
+        )
+        print("natural_original", json.dumps(natural["overall"]))
+        return
+
     arms = {
-        "natural_original": evaluate(corpus, dataset, mode="natural"),
+        "natural_original": natural,
         "oracle_scope_all_evidence": evaluate(corpus, dataset, mode="gold_scope"),
     }
     artifact_hashes = {}
@@ -103,21 +143,10 @@ def main() -> None:
             arms[f"{label}@{depth}"] = evaluate(
                 corpus, dataset, mode="gold_scope", ranking=ranking, depth=depth
             )
-    root = HERE.parent.parent
-    source_paths = [
-        *sorted((root / "university_intelligence/qa").glob("*.py")),
-        Path(__file__).resolve(),
-    ]
     abstention = abstention_cases(corpus)
-    output = {
+    output: dict[str, object] = {
         "experiment": "phase7-qa-development-v1",
-        "corpus_id": corpus.id,
-        "development_sha256": sha256(dataset.model_dump_json().encode()).hexdigest(),
-        "python": platform.python_version(),
-        "source_sha256": {
-            p.relative_to(root).as_posix(): sha256(p.read_bytes()).hexdigest()
-            for p in source_paths
-        },
+        **metadata,
         "ranking_artifacts": artifact_hashes,
         "protocol": {
             "natural": "Original development text, no supplied scope or candidate IDs",
@@ -129,9 +158,7 @@ def main() -> None:
         "arms": arms,
         "abstention": abstention,
     }
-    (HERE / "development-qa-run.json").write_text(
-        json.dumps(output, ensure_ascii=True, indent=2) + "\n", encoding="utf-8"
-    )
+    write_artifact(HERE / "development-qa-run.json", output)
     for name, data in arms.items():
         print(name, json.dumps(data["overall"]))
     print(

@@ -218,3 +218,18 @@ natural-language baseline, gold-scope diagnostic replay, explicit
 abstention tests and exact citation metrics. The original development
 questions exposed zero grammar coverage. Gold-scope replay measures
 answer-gate behaviour, not unrestricted natural-language QA accuracy.
+
+### Increment 7.5 - Tuition comparisons and broader question phrasing
+
+Questions can request multiple programme fees for a shared year and applicant
+category, or compare home and international rates for one programme. Each
+requested fee receives its own evidence-backed result or abstention.
+
+```sh
+uv run --locked python -m university_intelligence.qa benchmarks/phase4/corpus.json --question "Compare 2027 international tuition for Leeds Advanced Computer Science AI and Birmingham AI and Machine Learning MSc."
+```
+
+The expanded grammar also accepts additional phrasings for tuition, billing
+basis, application deadlines and general postgraduate taught application fees.
+See the [development results](benchmarks/phase7/REPORT.md#increment-75---expanded-question-coverage)
+for coverage and remaining gaps.

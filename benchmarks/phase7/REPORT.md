@@ -157,3 +157,40 @@ No live LLM, retrieval runtime or held-out score was measured.
 The next priority is to improve natural-language scope resolution and
 measure the development improvement against this frozen baseline without
 weakening ambiguity or unsupported-fact safeguards.
+
+## Increment 7.5 - Expanded question coverage
+
+The resolver accepts additional scoped tuition and deadline forms, a general
+postgraduate taught application fee question, and comparisons of tuition
+across named programmes or between home and international rates. It returns
+separate evidence-backed results for the requested slots. A general application
+fee question can match undated policy evidence, which carries no guarantee of
+current applicability.
+
+| Metric on the original development questions | Increment 7.4 | Increment 7.5 |
+| --- | ---: | ---: |
+| Supported units answered correctly | 0/33 | 11/33 |
+| Complete supported question sets | 0/26 | 9/26 |
+| Strict accuracy on fully answerable questions | 0/24 | 9/24 |
+| Valid claim-to-citation links | Undefined | 11/11 |
+| Unsupported claims | 0 emitted claims | 0/11 |
+| Wholly unanswerable questions with no emitted claims | 4/4 | 4/4 |
+
+The same 30 development questions informed the parser changes and measured
+their effect. These results measure development coverage. The 15 held-out
+questions remain unscored. The remaining 21 questions were unsupported by the
+grammar. They include unsupported qualification and scholarship requests,
+questions with missing scope, date ranges or intake months, and more complex
+comparisons. The four wholly unanswerable questions produced no claims, but
+the run did not score correct-reason abstention.
+
+Reproduce the [natural-language run](development-qa-expanded-run.json) against
+the frozen corpus, without replaying rankings or changing the earlier artifact.
+
+```sh
+uv run --locked python -m benchmarks.phase7.evaluate_qa --natural-output benchmarks/phase7/development-qa-expanded-run.json
+```
+
+Verification on Linux reported 121 tests passed and 13 skipped. The run
+included native ONNX module collection. PostgreSQL and real-model integration
+checks require their respective runtime dependencies.

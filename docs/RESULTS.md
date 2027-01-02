@@ -89,3 +89,11 @@ question sets. With gold scopes and saved scoped dense candidates at depth
 abstention cases passed. These diagnostic scores are not natural-language
 QA accuracy. The held-out dataset was not evaluated. Latest regression:
 103 passed, 12 skipped with the native ONNX module excluded.
+
+## Expanded natural-language QA
+
+With the broader grammar, the same development questions yielded **11/33
+correct supported units**, **9/26 complete supported question sets**, and
+**11/11 valid citation links**. All four wholly unanswerable questions emitted
+zero claims. The held-out set remains unscored. See the
+[Phase 7.5 benchmark](../benchmarks/phase7/REPORT.md#increment-75---expanded-question-coverage).

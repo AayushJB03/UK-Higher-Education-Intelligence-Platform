@@ -296,3 +296,16 @@
 - **Limits** - gold scope is derived from gold IDs. Undefined citation
   metrics when no claims emitted. No held-out score or live inference
   results. Parser coverage is the next priority.
+
+## 2 January 2027 - Expanded natural-language question coverage
+
+- **Changes** — extended the resolver with additional tuition, billing basis,
+  deadline and policy question forms. Tuition comparisons request separate
+  evidence slots for each programme or fee rate and retain the existing
+  evidence checks for each slot.
+- **Results** — 11/33 correct supported units and 9/26 complete supported
+  question sets, with 11/11 valid citation links. The new development artifact
+  records per-question results. The held-out set remains unscored.
+- **Checks** — 121 tests passed and 13 skipped on Linux. The new cases cover
+  multi-programme evidence, applicant scope, repeated or unknown programmes,
+  ambiguous dates, and unrecognized instructions.
